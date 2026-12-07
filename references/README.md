@@ -137,4 +137,4 @@ It checks:
 
 Results: `runs/eval/results.md` and `runs/eval/results.json`.
 
-The smoke scripts assume the repository is at `/workspace` (`/workspace/uap` for UAP, which imports itself as the package `uap`) and, for FFB, that the scripts are in `/workspace/src`. The DeepLIFT smoke test uses an installed `deeplift` package if there is one, else the code in `/workspace`.
+The smoke scripts assume the repository is at `/workspace` (`/workspace/uap` for UAP, which imports itself as the package `uap`) and, for FFB, that the scripts are in `/workspace/src`. The DeepLIFT smoke test finds the repository at `/workspace` or `/workspace/deeplift`, and uses an installed `deeplift` package if there is one, else that code.

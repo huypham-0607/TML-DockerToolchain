@@ -13,8 +13,10 @@ genomics-style model (one-hot DNA -> Conv1D -> Dense -> sigmoid):
   4. the repository's own test suite (tests/, 53 tests), run with unittest in a scratch directory
      so the .h5 files the tests write do not land in the repository.
 
-The repository is expected at /workspace. An installed `deeplift` package (pip install .) is used
-first; otherwise /workspace is put on the path, as the repository's .travis.yml does.
+The repository is expected at /workspace (the reference image) or /workspace/deeplift (the
+pipeline's layout for a repository that imports itself as a package). An installed `deeplift`
+package (pip install .) is used first; otherwise the repository is put on the path, as its
+.travis.yml does.
 """
 import contextlib
 import glob
@@ -24,7 +26,7 @@ import subprocess
 import sys
 import tempfile
 
-REPO = "/workspace"
+REPO = "/workspace/deeplift" if os.path.isdir("/workspace/deeplift/tests") else "/workspace"
 os.environ.setdefault("KERAS_BACKEND", "tensorflow")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 os.environ.setdefault("MPLBACKEND", "Agg")

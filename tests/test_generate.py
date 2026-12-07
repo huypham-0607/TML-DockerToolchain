@@ -319,3 +319,71 @@ class TestSetuptools(GenerateCase):
         self.assertIn('RUN pip install "setuptools<70"', lines)
         self.assertLess(lines.index('RUN pip install "setuptools<70"'), lines.index("COPY . /workspace"))
         self.assertTrue(any("pkg_resources" in n for n in notes))
+
+
+class TestResolvedFrameworkVersions(GenerateCase):
+    """deeplift: setup.py says tensorflow>=1.7 and the README "tested with Keras 2.2.4 & tensorflow
+    1.14.0". Unpinned, pip installed TensorFlow 2.11 and Keras 2.11, and the code failed."""
+
+    DEEPLIFT = {
+        "setup.py": "from setuptools import setup\nsetup(name='deeplift', install_requires=['numpy>=1.9'],\n"
+                    "      extras_require={'tensorflow': ['tensorflow>=1.7']})\n",
+        "README.md": "# DeepLIFT\n**This version has been tested with Keras 2.2.4 & tensorflow 1.14.0**\n"
+                     "Earlier, autoconversion was tested using keras 2.0.\n",
+        "deeplift/models.py": "import numpy as np\nimport tensorflow as tf\nimport yaml\n",
+        "tests/test_a.py": "import keras\nimport h5py\n",
+    }
+
+    def install_line(self, text):
+        return next(x for x in text.splitlines() if '"tensorflow' in x)
+
+    def test_documented_version_and_companions(self):
+        text, _, notes = self.gen("deeplift", self.DEEPLIFT)
+        self.assertIn("FROM python:3.7-slim", text)
+        self.assertEqual(self.install_line(text),
+                         'RUN pip install "tensorflow==1.14.0" "protobuf<3.20" "h5py<3" "keras==2.2.4"')
+        self.assertIn(f"RUN pip freeze | grep -iE '^(tensorflow|protobuf|h5py|keras)==' > {generate.FRAMEWORK_CONSTRAINTS}", text)
+        guess = next(x for x in text.splitlines() if x.startswith("RUN for p in"))
+        self.assertIn(f"-c {generate.FRAMEWORK_CONSTRAINTS}", guess)
+        for pinned in ("keras", "h5py", "tensorflow"):
+            self.assertNotIn(f" {pinned} ", f" {guess.split(';')[0]} ")      # not guessed again, unpinned
+        self.assertTrue(any(n.startswith("tensorflow==1.14.0:") and "README.md" in n for n in notes))
+        self.assertTrue(any(n.startswith("keras==2.2.4: named in the documentation") for n in notes))
+
+    def test_keras_range_when_the_documentation_names_none(self):
+        repo = {**self.DEEPLIFT, "README.md": "Tested with tensorflow 1.15.0.\n"}
+        text, _, _ = self.gen("tf115", repo)
+        self.assertIn('"tensorflow==1.15.0" "protobuf<3.20" "h5py<3" "keras>=2.2.4,<2.4"', text)
+
+    def test_no_keras_pin_without_keras(self):
+        repo = {k: v for k, v in self.DEEPLIFT.items() if k != "tests/test_a.py"}
+        text, _, _ = self.gen("nokeras", repo)
+        self.assertEqual(self.install_line(text), 'RUN pip install "tensorflow==1.14.0" "protobuf<3.20" "h5py<3"')
+
+    def test_versions_the_repository_pins_are_kept(self):
+        text, _, _ = self.gen("pinned", {"requirements.txt": "tensorflow==1.14.0\nprotobuf==3.8.0\nkeras==2.2.5\n",
+                                         "a.py": "import keras\n"})
+        self.assertEqual(self.install_line(text), 'RUN pip install "tensorflow==1.14.0" "h5py<3"')
+        self.assertIn(f"pip install -r /tmp/requirements-src-0.txt -c {generate.FRAMEWORK_CONSTRAINTS}", text)
+
+    def test_new_tensorflow_gets_no_companions(self):
+        text, _, _ = self.gen("tf2", {"requirements.txt": "tensorflow==2.12.0\n", "a.py": "import keras\n"})
+        self.assertEqual(self.install_line(text), 'RUN pip install "tensorflow==2.12.0"')
+        self.assertNotIn(generate.FRAMEWORK_CONSTRAINTS, text)
+
+    def test_documented_version_outside_the_declared_range_is_not_used(self):
+        text, _, _ = self.gen("range", {"requirements.txt": "tensorflow>=2.0\n",
+                                        "README.md": "Tested with tensorflow 1.14.0\n", "a.py": "import tensorflow\n"})
+        self.assertEqual(self.install_line(text), 'RUN pip install "tensorflow"')
+
+    def test_documented_torch_version_for_unpinned_torch(self):
+        text, _, _ = self.gen("torchdoc", {"requirements.txt": "torch\n", "README.md": "Requires PyTorch 1.13.1\n",
+                                           "a.py": "import torch\n"})
+        self.assertIn(f'{CPU_INDEX} "torch==1.13.1"', text)
+        self.assertIn('"numpy<2"', text)
+
+    def test_companion_rules(self):
+        pins, _ = generate.tensorflow_companions("2.5.0", {}, ["keras"], [])
+        self.assertEqual(pins, ["protobuf<3.20"])           # h5py 3 works from TF 2.4; no keras table entry
+        pins, _ = generate.tensorflow_companions("1.14.0", {}, ["keras"], ["2.0", "2.2.4", "2.3.1"])
+        self.assertEqual(pins[-1], "keras==2.3.1")           # the newest documented version in range
