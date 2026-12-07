@@ -23,7 +23,7 @@ The reference images (tml-ref/<name>:latest) come from references/run.sh. Withou
 python / torch columns show the pipeline's versions only.
 
 Usage:
-    uv run python -m scripts.evaluate                    # template mode, all four
+    uv run python -m scripts.evaluate                    # template mode, all of them
     uv run python -m scripts.evaluate ffb ep_bnp         # some of them
     uv run python -m scripts.evaluate --agent ffb        # full agent on FFB
     uv run python -m scripts.evaluate --agent --model qwen3.6:27b ffb   # the same, another LLM
@@ -212,10 +212,12 @@ def compare(field_name: str, got: dict, want: dict) -> str:
     if not want:
         return f"{g}" if g else "missing"
     w = want.get(field_name) if field_name == "python" else public(want.get(field_name))
+    if g is None and w is None:
+        return "n/a"   # in neither image: deeplift uses TensorFlow, not torch
     if g == w:
         return f"{g} ✅"
     # a different version is not a failure (the smoke test decides): no ❌, only the reference's version
-    return f"{g or 'missing'} (ref {w})"
+    return f"{g or 'missing'} (ref {w or 'none'})"
 
 
 # ---------------------------------------------------------------- one repository

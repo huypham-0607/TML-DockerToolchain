@@ -35,6 +35,7 @@ PYTORCH_INDEX = "https://download.pytorch.org/whl"
 PYPI = "https://pypi.org/simple"
 TORCH_BUILD_ENV = "TML_TORCH_BUILD"
 TORCH_CONSTRAINTS = "/tmp/torch-constraints.txt"   # the torch-family versions installed first
+FRAMEWORK_CONSTRAINTS = "/tmp/framework-constraints.txt"   # tensorflow and the companions pinned with it
 
 # Installed first in every image: research code and its older dependencies often import
 # pkg_resources, which setuptools 81 removed (pkg_resources.packaging went in 70). The Adversarial
@@ -155,6 +156,83 @@ def _sh_quote(text: str) -> str:
     return "'" + text.replace("'", "'\\''") + "'"
 
 
+# Environment field whose resolved version (section D: config, docs, compatibility tables) is used
+# for a framework that the dependency files list without an exact pin
+RESOLVED_FIELD = {"torch": "torch", "tensorflow": "tensorflow", "jax": "jax"}
+
+
+def resolved_version(name: str, env, deps) -> str | None:
+    """The version section D resolved for framework `name`, if every declared range allows it.
+
+    deeplift: setup.py says tensorflow>=1.7 and the README "tested with tensorflow 1.14.0". Unpinned,
+    pip installs the newest TensorFlow for the image's Python (2.11 on 3.7), which the code cannot use.
+    """
+    from ..repo.environment import satisfies
+
+    fld = RESOLVED_FIELD.get(name)
+    value = env.resolved[fld].value if fld and fld in env.resolved else None
+    if not value:
+        return None
+    specs = [d.spec for d in deps.get(name) if d.spec]
+    return value if all(satisfies(value, spec) for spec in specs) else None
+
+
+# tensorflow major.minor -> the standalone keras releases that work with it. Before TensorFlow 2.6
+# declared keras itself, `pip install keras` took the newest keras, which needs the newest TensorFlow.
+# Keras 2.3.0 was the last multi-backend release, for TensorFlow 1.14, 1.15 and 2.0; 2.2.4 is what
+# TensorFlow 1.14 code was usually written for (deeplift: "tested with Keras 2.2.4 & tensorflow 1.14.0").
+TF_KERAS = {"1.14": ">=2.2.4,<2.4", "1.15": ">=2.2.4,<2.4", "2.0": ">=2.3.0,<2.4"}
+
+
+def doc_versions(root: Path, doc_files: list[str], package: str) -> list[str]:
+    """Versions of `package` named in the documentation: "Keras 2.2.4", "keras==2.2.4"."""
+    rx = re.compile(rf"\b{re.escape(package)}\s*(?:version\s*)?(?:==|=|:|v)?\s*(\d+\.\d+(?:\.\d+)?)\b", re.I)
+    found: list[str] = []
+    for rel in doc_files:
+        try:
+            text = (root / rel).read_text(errors="replace")
+        except OSError:
+            continue
+        found += [v for v in rx.findall(text) if v not in found]
+    return found
+
+
+def tensorflow_companions(tf_version: str, packages: dict[str, str | None], imports: list[str],
+                          docs: list[str]) -> tuple[list[str], list[str]]:
+    """Pins installed with an old TensorFlow, so that pip does not pair it with newer packages it
+    cannot import or use. Returns (pins, notes). A version the repository pins itself is kept.
+
+    Each rule was checked on TensorFlow 1.14 (deeplift):
+      protobuf<3.20  TensorFlow before 2.9 does not import with protobuf 4 ("Descriptors cannot be
+                     created directly"); 2.9 and later declare the cap themselves.
+      h5py<3         keras.models.load_model fails with h5py 3 in Keras before 2.4 and TensorFlow
+                     before 2.4 ("'str' object has no attribute 'decode'").
+      keras          standalone keras that matches TensorFlow (TF_KERAS), when the code imports keras;
+                     a version named in the documentation is used if it is in that range.
+    """
+    from ..repo.environment import satisfies, _vtuple
+
+    v = _vtuple(tf_version)
+    pins, notes = [], []
+    if v < (2, 9) and not packages.get("protobuf"):
+        pins.append("protobuf<3.20")
+        notes.append(f"protobuf<3.20: tensorflow {tf_version} does not import with protobuf 4")
+    if v < (2, 4) and not packages.get("h5py"):
+        pins.append("h5py<3")
+        notes.append(f"h5py<3: Keras with tensorflow {tf_version} cannot load saved models with h5py 3")
+    keras_range = TF_KERAS.get(_major_minor(tf_version))
+    if keras_range and ("keras" in imports or "keras" in packages) and not packages.get("keras"):
+        stated = [d for d in docs if satisfies(d, keras_range)]
+        if stated:
+            pins.append(f"keras=={max(stated, key=_vtuple)}")
+            notes.append(f"keras=={max(stated, key=_vtuple)}: named in the documentation, works with tensorflow {tf_version}")
+        else:
+            pins.append(f"keras{keras_range}")
+            notes.append(f"keras{keras_range}: the standalone keras releases for tensorflow {tf_version} "
+                         "(unpinned, pip installs a keras that needs the newest TensorFlow)")
+    return pins, notes
+
+
 def _old_torch(torch_pins: list[str]) -> bool:
     """True if torch is pinned below 2.3: those builds break with numpy 2."""
     for pin in torch_pins:
@@ -241,6 +319,14 @@ def generate_dockerfile(repo_path: str | Path, torch_build: str | None = None) -
         notes.append(f"Python version not found; defaulting to {DEFAULT_PYTHON}")
 
     packages = deps.packages()
+    # a framework listed without an exact pin (or only imported) gets the version section D resolved
+    # from the documentation and compatibility tables, when the declared range allows it
+    for name in RESOLVED_FIELD:
+        if (name in packages or name in env.imports) and not packages.get(name):
+            if version := resolved_version(name, env, deps):
+                packages[name] = version
+                notes.append(f"{name}=={version}: the dependency files do not pin {name}; "
+                             f"version from {', '.join(env.resolved[RESOLVED_FIELD[name]].sources) or 'the documentation'}")
     torch_pins, local_tags, other_pins = [], [], []
     for name, version in packages.items():
         if name in TORCH_FAMILY:
@@ -257,7 +343,14 @@ def generate_dockerfile(repo_path: str | Path, torch_build: str | None = None) -
     torch_pins.sort(key=lambda pin: TORCH_FAMILY.index(pin.split("==")[0]))
     torch_pins, companion_notes = fix_companions(torch_pins)
     notes += companion_notes
-    guessed = guessed_packages(env.imports, packages)
+    tf_pin = next((p for p in other_pins if p.startswith("tensorflow==")), None)
+    tf_companions: list[str] = []
+    if tf_pin:
+        docs = doc_versions(root, profile.documentation.doc_files, "keras")
+        tf_companions, tf_notes = tensorflow_companions(tf_pin.split("==")[1], packages, env.imports, docs)
+        notes += tf_notes
+    # packages pinned with a framework are not guessed again (keras)
+    guessed = guessed_packages(env.imports, {**packages, **{re.split(r"[=<>!~]", p)[0]: None for p in tf_companions}})
 
     reqs = [f for f in deps.files if Path(f).name == "requirements.txt"]
     installable = (root / "setup.py").is_file() or (root / "pyproject.toml").is_file()
@@ -310,11 +403,15 @@ def generate_dockerfile(repo_path: str | Path, torch_build: str | None = None) -
                          "the PyTorch index: installed without the suffix from the index above, and filtered out "
                          "of requirements files")
     if other_pins:
-        lines.append("RUN pip install " + " ".join(f'"{p}"' for p in other_pins))
+        lines.append("RUN pip install " + " ".join(f'"{p}"' for p in other_pins + tf_companions))
+    if tf_companions:
+        # like torch: later installs (requirements, guessed imports, the repository) must keep these
+        names = "|".join(["tensorflow"] + [re.split(r"[=<>!~]", p)[0] for p in tf_companions])
+        lines.append(f"RUN pip freeze | grep -iE '^({names})==' > {FRAMEWORK_CONSTRAINTS}")
 
     # Requirements files are installed BEFORE the repository is copied in, when they do not refer to
     # its files: then a rebuild after a change to a later line reuses the cached install layers.
-    constraint = f" -c {TORCH_CONSTRAINTS}" if torch_pins else ""
+    constraint = (f" -c {TORCH_CONSTRAINTS}" if torch_pins else "") + (f" -c {FRAMEWORK_CONSTRAINTS}" if tf_companions else "")
     early, late = [], []
     for i, r in enumerate(reqs):
         try:
@@ -333,7 +430,7 @@ def generate_dockerfile(repo_path: str | Path, torch_build: str | None = None) -
         if torch_pins:
             install = f"RUN grep -viE '{TORCH_LINE_RE}' {source} > {filtered}; pip install -r {filtered}{constraint}"
         else:
-            install = f"RUN pip install -r {source}"
+            install = f"RUN pip install -r {source}{constraint}"
         needs_source = any(NEEDS_SOURCE_RE.match(x) for x in (cleaned or text.splitlines()))
         if needs_source:
             # includes and local paths resolve against the repository: install from its own copy

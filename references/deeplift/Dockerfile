@@ -1,4 +1,11 @@
-FROM python:3.7-slim-bullseye
+# DeepLIFT: https://github.com/kundajelab/deeplift (commit 0201a21, version 0.6.13.0)
+# The README says this version was tested with Keras 2.2.4 and TensorFlow 1.14.0, and setup.py lists
+# only numpy. TensorFlow 1.14 has wheels up to Python 3.7, so the image is Python 3.7; numpy 1.16,
+# h5py 2.10 and protobuf 3.19 are from the same period (TensorFlow 1.x does not import with protobuf 4).
+# pytest and nose: the repository's tests (tests/; one file imports nose.tools).
+# Debian bookworm: bullseye reached end of life in August 2026 and its security packages 404.
+# CPU only: TensorFlow 1.14 GPU needs the separate tensorflow-gpu package and CUDA 10.0.
+FROM python:3.7-slim-bookworm
 ENV KERAS_BACKEND=tensorflow TF_CPP_MIN_LOG_LEVEL=2 MPLBACKEND=Agg
 RUN apt-get update && \
     apt-get install -y --no-install-recommends git libgomp1 && \

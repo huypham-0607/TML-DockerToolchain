@@ -1,6 +1,6 @@
 # Reference Dockerfiles
 
-Hand-made Dockerfiles for the four trustworthy-ML repositories the toolchain targets.
+Hand-made Dockerfiles for the six trustworthy-ML repositories the toolchain targets.
 Each one is a known-good answer to compare the pipeline's generated Dockerfile against.
 
 | Folder | Repository | Commit | Python | torch | Runs on CPU? |
@@ -9,6 +9,8 @@ Each one is a known-good answer to compare the pipeline's generated Dockerfile a
 | `ffb/` | [ahxt/fair_fairness_benchmark](https://github.com/ahxt/fair_fairness_benchmark) | `394f020` | 3.8 | 1.13.1 | Mostly. ERM and the Diff* methods run on CPU. HSIC and PR do not: `src/loss.py` calls `.cuda()` directly. |
 | `ep_bnp/` | [RJ-T/NIPS2022_EP_BNP](https://github.com/RJ-T/NIPS2022_EP_BNP) | `af5150d` | 3.8 | 1.12.1 | Training yes (`--device cpu`). Defenses no: `defense.py` calls `.cuda()`. |
 | `uap/` | [faiimea/UAP](https://github.com/faiimea/UAP) | `9f66dd0` | 3.8 | 2.2.0 | Models and ART attacks yes. `main.py` no: it needs files from the authors' machine. |
+| `cert_watermark/` | [arpitbansal297/Certified_Watermarks](https://github.com/arpitbansal297/Certified_Watermarks) | `411e00e` | 3.8 | 1.11.0 | No: every script calls `.cuda()`, already when it imports the models. With `.cuda()` patched out (the smoke test does), training, attacks and the certificate run. |
+| `deeplift/` | [kundajelab/deeplift](https://github.com/kundajelab/deeplift) | `0201a21` | 3.7 | none (TensorFlow 1.14, Keras 2.2.4) | Yes. A library: conversion, scores and its own tests all run on CPU. |
 
 Each folder has:
 
@@ -20,8 +22,8 @@ Each folder has:
 You need Docker and a few GB of free disk per image. With the CUDA builds of PyTorch the images were 3 to 9 GB each. The default CPU builds are much smaller.
 
 ```bash
-references/run.sh ffb        # one of: ipmix, ffb, ep_bnp, uap
-references/run.sh all        # all four
+references/run.sh ffb        # one of: ipmix, ffb, ep_bnp, uap, cert_watermark, deeplift
+references/run.sh all        # all six
 CLEAN=1 references/run.sh all   # remove each image after its smoke test
 ```
 
@@ -29,7 +31,7 @@ CLEAN=1 references/run.sh all   # remove each image after its smoke test
 
 **How the repository gets into the image:**
 
-- **`ffb`, `ep_bnp`, `uap`:** the Dockerfile clones the repository itself (`git clone`, then `git checkout` of the pinned commit). The Dockerfile works on its own, without a local clone:
+- **`ffb`, `ep_bnp`, `uap`, `cert_watermark`, `deeplift`:** the Dockerfile clones the repository itself (`git clone`, then `git checkout` of the pinned commit). The Dockerfile works on its own, without a local clone:
 
   ```bash
   docker build -t tml-ref/ffb references/ffb
@@ -47,7 +49,8 @@ For an NVIDIA GPU host, pass the CUDA index:
 BUILD_ARGS="--build-arg TORCH_INDEX_URL=https://download.pytorch.org/whl/cu118" references/run.sh ipmix
 ```
 
-Use `cu116` for `ffb` and `ep_bnp`: torch 1.12 and 1.13 have no `cu118` builds.
+Use `cu116` for `ffb` and `ep_bnp`: torch 1.12 and 1.13 have no `cu118` builds. Use `cu113` for `cert_watermark` (torch 1.11).
+`deeplift` has no torch and no build argument: TensorFlow 1.14 on CPU.
 
 ### Run the real code
 
@@ -65,6 +68,14 @@ docker run --rm tml-ref/ep_bnp python train.py --device cpu --epochs 1 \
 # IPMix: needs an NVIDIA GPU (build with the CUDA index), the mixing set from the README, and CIFAR.
 docker run --rm --gpus all -v "$PWD/data:/data" tml-ref/ipmix \
     python cifar.py --dataset cifar10 --data-path /data --mixing-set /data/mixing_set --model wrn --no-jsd
+
+# Certified Watermarks: needs an NVIDIA GPU (build with the cu113 index). Downloads MNIST into ./data.
+# Then attack and certify the checkpoint it writes to ./models (use cifar10_certify.py: mnist_certify.py is broken).
+docker run --rm --gpus all -v "$PWD/data:/workspace/data" -v "$PWD/models:/workspace/models" tml-ref/cert_watermark \
+    python mnist.py --watermarkType textoverlay --epochs 100
+
+# DeepLIFT: the repository's own test suite, as its .travis.yml runs it (53 tests, about 2 minutes on CPU)
+docker run --rm tml-ref/deeplift python -m pytest -q tests
 ```
 
 ## Problems found in the repositories
@@ -91,6 +102,21 @@ These problems are the things the agent has to get right, so they are also the t
 | UAP | `main.py` loads checkpoints and pickles from `/home/fazhong/studio/uap/...`. | None. Those files are not public. |
 | UAP | `train/model_structure.get_model` lists about 45 networks, but most import names that the repo's `models/` package does not define. Of the 12 tested, only `resnet18` and `resnet34` build. | None (code bug). The smoke test reports which names work. |
 | UAP | ART 1.17.1 does `from pkg_resources import packaging`, which setuptools 70 and later removed, so `import art.estimators` fails. | `setuptools<70`. |
+| Certified Watermarks | No requirements file. | Versions chosen from the 2022 release date. scipy for the `*_certify.py` scripts. |
+| Certified Watermarks | Each `Nets/*_models.py` ends with a call to `test()`, which runs a model with `.cuda()`. So every script stops at import on a machine without a GPU (`RuntimeError: Found no NVIDIA driver`), before any argument is read. | None possible without changing code. The smoke test makes `.cuda()` a no-op. |
+| Certified Watermarks | Every train, test and attack loop calls `.cuda()` directly. | None possible without changing code. Real runs need a GPU. |
+| Certified Watermarks | Every script downloads MNIST or CIFAR into `./data` when it starts, and each watermark builder (`watermarks/*.py`) downloads its dataset again. | None. Mount the data at `/workspace/data`. The smoke test uses small random stand-ins. |
+| Certified Watermarks | Paths are relative to the current directory: `verdana.ttf` (text-overlay watermark) is read from it, and checkpoints are written to `./models`, which is not in the repository and which the scripts do not create (`torch.save` fails). | `WORKDIR /workspace` and `mkdir -p models`. |
+| Certified Watermarks | `mnist_certify.py` was not updated like `cifar10_certify.py`: no `--times` option and no `certify()`, numpy or scipy, so it fails with `AttributeError: 'Namespace' object has no attribute 'times'`. | None (code bug). The smoke test reports it and runs `cifar10_certify.py` instead. |
+| Certified Watermarks | `cifar100_certify.py` counts predictions in `classes = [0] * 11` for a 100-class model (`IndexError`), and also lacks `certify()`, numpy and scipy. | None (code bug). The smoke test reports it. |
+| Certified Watermarks | `*_attack.py`: `--attack finetune` selects the fine-tuning data split, but the function is `test_fine_tune`, so it fails with `NameError`. `--attack fine_tune` runs, but fine-tunes on the first half of the training set, the half the watermarked model was trained on. | None (code bug). The smoke test reports the `NameError`. |
+| Certified Watermarks | `certify()` fails with `UnboundLocalError` for epsilon 2.0 when `--times` is below 44. | None. The smoke test uses `--times 100`; the defaults are 1000 (CIFAR-10) and 100 (CIFAR-100). |
+| Certified Watermarks | The `noise` watermark is drawn with `torch.randn` and no seed is set anywhere, so the attack and certify scripts rebuild a different noise watermark from the one the model was trained on. | None (code bug). Use `textoverlay` or `unrelated`, which are deterministic. |
+| DeepLIFT | The library uses TensorFlow 1 graph APIs at the top level (`tf.Session`, `tf.placeholder`), which TensorFlow 2 only keeps under `tf.compat.v1`. The README says this version was tested with Keras 2.2.4 and TensorFlow 1.14.0. | TensorFlow 1.14.0 and Keras 2.2.4, so Python 3.7: TensorFlow 1.14 has no wheels for newer Python. |
+| DeepLIFT | `setup.py` lists only numpy, but `deeplift/models.py` imports `yaml` and the Keras converter imports `h5py`. TensorFlow is an optional extra; Keras (needed to make and save the models it converts) is not listed. | `pyyaml`, `h5py`, `tensorflow` and `keras` installed explicitly. |
+| DeepLIFT | TensorFlow 1.x does not import with protobuf 4. | `protobuf==3.19.6`. |
+| DeepLIFT | The conversion tests write `.h5` files to the current directory. | Run the tests from a writable directory. The smoke test uses a scratch directory. |
+| DeepLIFT | One test file imports `nose` (`nose.tools.raises`), which is not a dependency. | `nose` installed with `pytest`. Without it, the smoke test reports that one file as skipped. |
 
 ## Compare against the pipeline
 
@@ -111,4 +137,4 @@ It checks:
 
 Results: `runs/eval/results.md` and `runs/eval/results.json`.
 
-The smoke scripts assume the repository is at `/workspace` (`/workspace/uap` for UAP, which imports itself as the package `uap`) and, for FFB, that the scripts are in `/workspace/src`.
+The smoke scripts assume the repository is at `/workspace` (`/workspace/uap` for UAP, which imports itself as the package `uap`) and, for FFB, that the scripts are in `/workspace/src`. The DeepLIFT smoke test finds the repository at `/workspace` or `/workspace/deeplift`, and uses an installed `deeplift` package if there is one, else that code.
