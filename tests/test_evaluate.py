@@ -18,9 +18,9 @@ from tests.lifecycle.samples import requires_docker
 
 
 class TestHelpers(unittest.TestCase):
-    def test_repos_file_lists_the_four_references(self):
+    def test_repos_file_lists_the_references(self):
         repos = ev.read_repos()
-        self.assertEqual(list(repos), ["ipmix", "ffb", "ep_bnp", "uap"])
+        self.assertEqual(list(repos), ["ipmix", "ffb", "ep_bnp", "uap", "cert_watermark", "deeplift"])
         for name, (url, commit) in repos.items():
             self.assertTrue(url.startswith("https://github.com/"), name)
             self.assertRegex(commit, r"^[0-9a-f]{40}$")
@@ -41,6 +41,9 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(ev.compare("torchvision", {"torchvision": None}, ref), "missing (ref 0.14.1)")
         self.assertEqual(ev.compare("torch", {"torch": "2.0.1"}, {}), "2.0.1")                   # no reference image
         self.assertEqual(ev.compare("torch", {}, ref), "-")                                       # nothing built
+        no_torch = {"python": "3.7", "torch": None, "torchvision": None}                          # deeplift: TensorFlow
+        self.assertEqual(ev.compare("torch", no_torch, no_torch), "n/a")
+        self.assertEqual(ev.compare("torch", {"torch": "2.0.1"}, no_torch), "2.0.1 (ref none)")
 
     def test_report(self):
         rs = [ev.Result("ffb", "template", built=True, smoke_passed=True, versions={"python": "3.8"}),

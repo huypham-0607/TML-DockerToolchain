@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Builds one hand-made reference image and runs its CPU smoke test.
 #
-#   references/run.sh ipmix            # or: ffb, ep_bnp, uap, all
+#   references/run.sh ipmix            # or: ffb, ep_bnp, uap, cert_watermark, deeplift, all
 #   KEEP=1 references/run.sh ffb       # keep the image afterwards (default: keep)
 #   CLEAN=1 references/run.sh ffb      # remove the image after the smoke test
 #
-# ffb, ep_bnp and uap: the Dockerfile clones the repository at the pinned commit itself.
+# ffb, ep_bnp, uap, cert_watermark and deeplift: the Dockerfile clones the repository at the pinned commit itself.
 # ipmix: the repository is cloned into references/.repos/ipmix (git-ignored) first, and that
 # clone is the build context (its Dockerfile uses COPY .).
 # Repository URLs and pinned commits come from references/repos.txt.
@@ -55,5 +55,5 @@ run_one() {
 if [[ "${1:-}" == "all" ]]; then
   for n in "${NAMES[@]}"; do run_one "$n"; done
 else
-  run_one "${1:?usage: references/run.sh <ipmix|ffb|ep_bnp|uap|all>}"
+  run_one "${1:?usage: references/run.sh <ipmix|ffb|ep_bnp|uap|cert_watermark|deeplift|all>}"
 fi
