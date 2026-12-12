@@ -1,6 +1,6 @@
 # Reference Dockerfiles
 
-Hand-made Dockerfiles for the six trustworthy-ML repositories the toolchain targets.
+Hand-made Dockerfiles for the seven trustworthy-ML repositories the toolchain targets.
 Each one is a known-good answer to compare the pipeline's generated Dockerfile against.
 
 | Folder | Repository | Commit | Python | torch | Runs on CPU? |
@@ -11,6 +11,7 @@ Each one is a known-good answer to compare the pipeline's generated Dockerfile a
 | `uap/` | [faiimea/UAP](https://github.com/faiimea/UAP) | `9f66dd0` | 3.8 | 2.2.0 | Models and ART attacks yes. `main.py` no: it needs files from the authors' machine. |
 | `cert_watermark/` | [arpitbansal297/Certified_Watermarks](https://github.com/arpitbansal297/Certified_Watermarks) | `411e00e` | 3.8 | 1.11.0 | No: every script calls `.cuda()`, already when it imports the models. With `.cuda()` patched out (the smoke test does), training, attacks and the certificate run. |
 | `deeplift/` | [kundajelab/deeplift](https://github.com/kundajelab/deeplift) | `0201a21` | 3.7 | none (TensorFlow 1.14, Keras 2.2.4) | Yes. A library: conversion, scores and its own tests all run on CPU. |
+| `optimized_preprocessing/` | [fair-preprocessing/nips2017](https://github.com/fair-preprocessing/nips2017) | `8b29775` | 2.7 | none (cvxpy 0.4.11, scikit-learn 0.19) | Yes. Jupyter notebooks with no GPU code; the data ships with the repository. |
 
 Each folder has:
 
@@ -22,8 +23,8 @@ Each folder has:
 You need Docker and a few GB of free disk per image. With the CUDA builds of PyTorch the images were 3 to 9 GB each. The default CPU builds are much smaller.
 
 ```bash
-references/run.sh ffb        # one of: ipmix, ffb, ep_bnp, uap, cert_watermark, deeplift
-references/run.sh all        # all six
+references/run.sh ffb        # one of the names in repos.txt
+references/run.sh all        # all of them
 CLEAN=1 references/run.sh all   # remove each image after its smoke test
 ```
 
@@ -38,7 +39,7 @@ CLEAN=1 references/run.sh all   # remove each image after its smoke test
   docker run --rm -i --network none tml-ref/ffb python - < references/ffb/smoke.py
   ```
 
-- **`ipmix`:** the Dockerfile copies a local clone (`COPY . /workspace`). `run.sh` first clones the repository at the pinned commit into `references/.repos/ipmix` (Git ignores this folder) and uses that clone as the build context.
+- **`ipmix`, `optimized_preprocessing`:** the Dockerfile copies a local clone (`COPY . /workspace`, `COPY . .` into `/app`). `run.sh` first clones the repository at the pinned commit into `references/.repos/<name>` (Git ignores this folder) and uses that clone as the build context.
 
 ### Torch build: CPU or GPU
 
@@ -51,6 +52,7 @@ BUILD_ARGS="--build-arg TORCH_INDEX_URL=https://download.pytorch.org/whl/cu118" 
 
 Use `cu116` for `ffb` and `ep_bnp`: torch 1.12 and 1.13 have no `cu118` builds. Use `cu113` for `cert_watermark` (torch 1.11).
 `deeplift` has no torch and no build argument: TensorFlow 1.14 on CPU.
+`optimized_preprocessing` has no torch and no build argument: Python 2.7, CPU only.
 
 ### Run the real code
 
@@ -76,6 +78,11 @@ docker run --rm --gpus all -v "$PWD/data:/workspace/data" -v "$PWD/models:/works
 
 # DeepLIFT: the repository's own test suite, as its .travis.yml runs it (53 tests, about 2 minutes on CPU)
 docker run --rm tml-ref/deeplift python -m pytest -q tests
+
+# Optimized Pre-Processing: the notebooks, as the README says (the data is in the repository).
+# Open http://127.0.0.1:8888 with the token it prints, then Adult/code or compas/code.
+docker run --rm -p 127.0.0.1:8888:8888 tml-ref/optimized_preprocessing \
+    jupyter notebook --ip 0.0.0.0 --no-browser --allow-root
 ```
 
 ## Problems found in the repositories
@@ -117,6 +124,12 @@ These problems are the things the agent has to get right, so they are also the t
 | DeepLIFT | TensorFlow 1.x does not import with protobuf 4. | `protobuf==3.19.6`. |
 | DeepLIFT | The conversion tests write `.h5` files to the current directory. | Run the tests from a writable directory. The smoke test uses a scratch directory. |
 | DeepLIFT | One test file imports `nose` (`nose.tools.raises`), which is not a dependency. | `nose` installed with `pytest`. Without it, the smoke test reports that one file as skipped. |
+| Optimized Pre-Processing | No requirements file: the README names only CVXPY and Jupyter. The code is Python 2 (print statements in `DTools2.py` and `DTools3.py`; the notebooks' kernel is python2 2.7.13). | Python 2.7 on Ubuntu 20.04, versions from late 2017. cvxpy 0.4.11: the code uses the 0.4 API (`sum_entries`, `mul_elemwise`). |
+| Optimized Pre-Processing | The Compas notebook solves with `solver='CBC'`, which cvxpy reaches through `cylp`, a C++ extension that builds against COIN-OR CBC and links zlib. | `coinor-libcbc-dev` and `zlib1g-dev`. Without zlib the build fails: `/usr/bin/ld: cannot find -lz`. |
+| Optimized Pre-Processing | The `ecos` 2.0.7.post1 wheel on PyPI was built against a newer numpy than 1.13 (`module compiled against API version 0xc but this version of numpy is 0xb`). `import ecos` fails, and with it cvxpy's default solver, which the Adult notebook uses. | `ecos` built from source (`--no-binary ecos`) before the other packages. |
+| Optimized Pre-Processing | The `run_classifiers_preprocessed.ipynb` notebooks import `DTools`, but the repository has only `DTools2.py` (Compas) and `DTools3.py` (Adult). | Copied to `DTools.py` in each folder. |
+| Optimized Pre-Processing | The plot cell of both `run_classifiers_preprocessed.ipynb` notebooks uses results that the notebook never computes (`RF_mean1`, `LRdisc_mean2`, ...): the lines that make them are commented out, so in a fresh kernel the cell fails with `NameError`. | None (code bug). The smoke test reports it and runs the comparison with the notebook's own functions. |
+| Optimized Pre-Processing | `Generate_*_Data.ipynb` write their CSVs to `../experiment_data*/`, over the results that the repository ships. | None. The smoke test works on a copy. |
 
 ## Compare against the pipeline
 
@@ -138,3 +151,4 @@ It checks:
 Results: `runs/eval/results.md` and `runs/eval/results.json`.
 
 The smoke scripts assume the repository is at `/workspace` (`/workspace/uap` for UAP, which imports itself as the package `uap`) and, for FFB, that the scripts are in `/workspace/src`. The DeepLIFT smoke test finds the repository at `/workspace` or `/workspace/deeplift`, and uses an installed `deeplift` package if there is one, else that code.
+The Optimized Pre-Processing smoke test looks for the repository's files in the current directory, `/app` (the reference image), `/workspace` and similar places, then searches the file system, so any layout works. It runs under Python 2 and 3, so a Python 3 image fails with a clear message.

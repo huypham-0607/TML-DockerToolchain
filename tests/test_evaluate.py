@@ -6,6 +6,7 @@
     probe and the smoke-test runner against them.
 """
 
+import re
 import subprocess
 import tempfile
 import unittest
@@ -20,7 +21,8 @@ from tests.lifecycle.samples import requires_docker
 class TestHelpers(unittest.TestCase):
     def test_repos_file_lists_the_references(self):
         repos = ev.read_repos()
-        self.assertEqual(list(repos), ["ipmix", "ffb", "ep_bnp", "uap", "cert_watermark", "deeplift"])
+        self.assertEqual(list(repos), ["ipmix", "ffb", "ep_bnp", "uap", "cert_watermark", "deeplift",
+                                       "optimized_preprocessing"])
         for name, (url, commit) in repos.items():
             self.assertTrue(url.startswith("https://github.com/"), name)
             self.assertRegex(commit, r"^[0-9a-f]{40}$")
@@ -32,6 +34,12 @@ class TestHelpers(unittest.TestCase):
             if "git clone" in text:
                 self.assertIn(url, text, name)
                 self.assertIn(commit, text, name)
+
+    def test_every_dockerfile_gets_the_repository(self):
+        # run.sh uses a local clone as the build context only when the Dockerfile starts a line with "COPY . "
+        for name in ev.read_repos():
+            text = (ev.REFERENCES / name / "Dockerfile").read_text()
+            self.assertTrue("git clone" in text or re.search(r"^COPY \. ", text, re.M), name)
 
     def test_compare(self):
         ref = {"python": "3.8", "torch": "1.13.1+cpu", "torchvision": "0.14.1+cpu"}

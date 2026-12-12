@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Builds one hand-made reference image and runs its CPU smoke test.
 #
-#   references/run.sh ipmix            # or: ffb, ep_bnp, uap, cert_watermark, deeplift, all
+#   references/run.sh ipmix            # or any other name in repos.txt, or all
 #   KEEP=1 references/run.sh ffb       # keep the image afterwards (default: keep)
 #   CLEAN=1 references/run.sh ffb      # remove the image after the smoke test
 #
 # ffb, ep_bnp, uap, cert_watermark and deeplift: the Dockerfile clones the repository at the pinned commit itself.
-# ipmix: the repository is cloned into references/.repos/ipmix (git-ignored) first, and that
-# clone is the build context (its Dockerfile uses COPY .).
+# ipmix and optimized_preprocessing: the repository is cloned into references/.repos/<name>
+# (git-ignored) first, and that clone is the build context (the Dockerfile uses COPY .).
 # Repository URLs and pinned commits come from references/repos.txt.
 # Extra `docker build` arguments can go in BUILD_ARGS, e.g.
 #   BUILD_ARGS="--build-arg TORCH_INDEX_URL=https://download.pytorch.org/whl/cu118" references/run.sh ipmix
@@ -55,5 +55,5 @@ run_one() {
 if [[ "${1:-}" == "all" ]]; then
   for n in "${NAMES[@]}"; do run_one "$n"; done
 else
-  run_one "${1:?usage: references/run.sh <ipmix|ffb|ep_bnp|uap|cert_watermark|deeplift|all>}"
+  run_one "${1:?usage: references/run.sh <name|all>, names: ${NAMES[*]}}"
 fi
