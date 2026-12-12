@@ -22,7 +22,7 @@ class TestHelpers(unittest.TestCase):
     def test_repos_file_lists_the_references(self):
         repos = ev.read_repos()
         self.assertEqual(list(repos), ["ipmix", "ffb", "ep_bnp", "uap", "cert_watermark", "deeplift",
-                                       "optimized_preprocessing", "protopnet"])
+                                       "optimized_preprocessing", "protopnet", "spectral_signatures"])
         for name, (url, commit) in repos.items():
             self.assertTrue(url.startswith("https://github.com/"), name)
             self.assertRegex(commit, r"^[0-9a-f]{40}$")

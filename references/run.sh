@@ -6,8 +6,8 @@
 #   CLEAN=1 references/run.sh ffb      # remove the image after the smoke test
 #
 # ffb, ep_bnp, uap, cert_watermark and deeplift: the Dockerfile clones the repository at the pinned commit itself.
-# ipmix, optimized_preprocessing and protopnet: the repository is cloned into references/.repos/<name>
-# (git-ignored) first, and that clone is the build context (the Dockerfile uses COPY .).
+# ipmix, optimized_preprocessing, protopnet and spectral_signatures: the repository is cloned into
+# references/.repos/<name> (git-ignored) first, and that clone is the build context (the Dockerfile uses COPY .).
 # Repository URLs and pinned commits come from references/repos.txt.
 # Extra `docker build` arguments can go in BUILD_ARGS, e.g.
 #   BUILD_ARGS="--build-arg TORCH_INDEX_URL=https://download.pytorch.org/whl/cu118" references/run.sh ipmix

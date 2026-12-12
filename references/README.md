@@ -1,6 +1,6 @@
 # Reference Dockerfiles
 
-Hand-made Dockerfiles for the eight trustworthy-ML repositories the toolchain targets.
+Hand-made Dockerfiles for the nine trustworthy-ML repositories the toolchain targets.
 Each one is a known-good answer to compare the pipeline's generated Dockerfile against.
 
 | Folder | Repository | Commit | Python | torch | Runs on CPU? |
@@ -13,6 +13,7 @@ Each one is a known-good answer to compare the pipeline's generated Dockerfile a
 | `deeplift/` | [kundajelab/deeplift](https://github.com/kundajelab/deeplift) | `0201a21` | 3.7 | none (TensorFlow 1.14, Keras 2.2.4) | Yes. A library: conversion, scores and its own tests all run on CPU. |
 | `optimized_preprocessing/` | [fair-preprocessing/nips2017](https://github.com/fair-preprocessing/nips2017) | `8b29775` | 2.7 | none (cvxpy 0.4.11, scikit-learn 0.19) | Yes. Jupyter notebooks with no GPU code; the data ships with the repository. |
 | `protopnet/` | [cfchen-duke/ProtoPNet](https://github.com/cfchen-duke/ProtoPNet) | `81bf2b7` | 3.10 | 2.3.1 (CUDA 12.1 build, from the base image) | No: every script calls `.cuda()`. With `.cuda()` patched out (the smoke test does), training, push, pruning and both analyses run. |
+| `spectral_signatures/` | [MadryLab/backdoor_data_poisoning](https://github.com/MadryLab/backdoor_data_poisoning) | `c15096f` | 3.8 | none (TensorFlow 1.15.5, NVIDIA's build) | Yes. TensorFlow places the ops itself. Training for the config's 80,000 steps is slow on CPU. |
 
 Each folder has:
 
@@ -40,7 +41,7 @@ CLEAN=1 references/run.sh all   # remove each image after its smoke test
   docker run --rm -i --network none tml-ref/ffb python - < references/ffb/smoke.py
   ```
 
-- **`ipmix`, `optimized_preprocessing`, `protopnet`:** the Dockerfile copies a local clone (`COPY . /workspace`; `COPY . .` into `/app` for the other two). `run.sh` first clones the repository at the pinned commit into `references/.repos/<name>` (Git ignores this folder) and uses that clone as the build context.
+- **`ipmix`, `optimized_preprocessing`, `protopnet`, `spectral_signatures`:** the Dockerfile copies a local clone (`COPY . /workspace`; `COPY . .` into `/app` for the other three). `run.sh` first clones the repository at the pinned commit into `references/.repos/<name>` (Git ignores this folder) and uses that clone as the build context.
 
 ### Torch build: CPU or GPU
 
@@ -55,6 +56,7 @@ Use `cu116` for `ffb` and `ep_bnp`: torch 1.12 and 1.13 have no `cu118` builds. 
 `deeplift` has no torch and no build argument: TensorFlow 1.14 on CPU.
 `optimized_preprocessing` has no torch and no build argument: Python 2.7, CPU only.
 `protopnet` has no build argument either: its base image, `pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime`, already has the CUDA build (12.7 GB image). torch 2.3.1 supports GPUs up to sm_90, so not the RTX 50 series.
+`spectral_signatures` has no torch and no build argument: NVIDIA's TensorFlow 1 container (`nvcr.io/nvidia/tensorflow:23.03-tf1-py3`, 24.8 GB image) has the CUDA build and also runs on CPU.
 
 ### Run the real code
 
@@ -86,6 +88,12 @@ docker run --rm tml-ref/deeplift python -m pytest -q tests
 # repository has no script for that; see its README.txt). Then augment, and train with settings.py.
 docker run --rm --gpus all --shm-size 8g -v "$PWD/datasets:/app/datasets" -v "$PWD/saved_models:/app/saved_models" \
     tml-ref/protopnet bash -c "python img_aug.py && python main.py"
+
+# Spectral Signatures: CIFAR-10, python version (https://www.cs.toronto.edu/~kriz/cifar.html): put the files of
+# its cifar-10-batches-py folder in ./cifar10 (config.json reads /scratch/datasets/cifar10). train.py trains
+# (80,000 steps), compute_corr.py flags examples into output/removed_inds.npy; train.py again retrains without them.
+docker run --rm --gpus all -v "$PWD/cifar10:/scratch/datasets/cifar10" -v "$PWD/output:/app/output" \
+    tml-ref/spectral_signatures bash -c "python train.py && python compute_corr.py"
 
 # Optimized Pre-Processing: the notebooks, as the README says (the data is in the repository).
 # Open http://127.0.0.1:8888 with the token it prints, then Adult/code or compas/code.
@@ -146,6 +154,10 @@ These problems are the things the agent has to get right, so they are also the t
 | ProtoPNet | Training settings (paths, backbone, prototype count, epochs) are module-level variables in `settings.py`, not arguments. | None. The smoke test writes its own `settings.py`. |
 | ProtoPNet | `local_analysis.py` hard-codes the top `k = 50` classes (CUB has 200), so it stops at `torch.topk` on a dataset with fewer classes, after its most-activated-prototypes part. | None (code limitation). The smoke test reports it. |
 | ProtoPNet | The README's data steps 3 and 4 (crop CUB with `bounding_boxes.txt`, split with `train_test_split.txt`) have no script in the repository, and `combine_models.ipynb` needs Jupyter, which is not a prerequisite. | None. Jupyter is not in the image. |
+| Spectral Signatures | No requirements file, and the README names no packages. The code is TensorFlow 1 (`tf.contrib.slim`, `tf.Session`, `tf.placeholder`); `tf.contrib` does not exist in TensorFlow 2. TensorFlow 1.15 on PyPI has wheels only for Python 3.7 and older. | NVIDIA's TensorFlow 1 container: TensorFlow 1.15.5, Python 3.8, CUDA 12.1. |
+| Spectral Signatures | `config.json` reads CIFAR-10 from `/scratch/datasets/cifar10`, a path on the authors' machines, and no script downloads it. | None. Mount the data at that path. The smoke test writes random stand-ins and its own config. |
+| Spectral Signatures | Paths are relative to the current directory: the default config (`-c config.json`), the output directory (`output/`) and `job_result.json`. | `WORKDIR /app`. The smoke test runs the scripts from a scratch directory with `-c`. |
+| Spectral Signatures | `dataset_input.py` hard-codes five training files of 10,000 images, and counts the poisoned images left as the indices at or above `50000 - poison_eps`. | None (code limitation). The CIFAR-10 files fit. The smoke test writes stand-ins of the same size. |
 
 ## Compare against the pipeline
 
@@ -167,6 +179,13 @@ It checks:
 Results: `runs/eval/results.md` and `runs/eval/results.json`.
 
 The smoke scripts assume the repository is at `/workspace` (`/workspace/uap` for UAP, which imports itself as the package `uap`) and, for FFB, that the scripts are in `/workspace/src`. The DeepLIFT smoke test finds the repository at `/workspace` or `/workspace/deeplift`, and uses an installed `deeplift` package if there is one, else that code.
-The Optimized Pre-Processing and ProtoPNet smoke tests look for the repository's files in the current directory, `/app` (the reference image), `/workspace` and similar places, then search the file system, so any layout works. The Optimized Pre-Processing test runs under Python 2 and 3, so a Python 3 image fails with a clear message.
+The Optimized Pre-Processing, ProtoPNet and Spectral Signatures smoke tests look for the repository's files in the current directory, `/app` (the reference image), `/workspace` and similar places, then search the file system, so any layout works. The Optimized Pre-Processing test runs under Python 2 and 3, so a Python 3 image fails with a clear message. The Spectral Signatures test fails with a clear message on TensorFlow 2.
 
-**Package comparison for images on a framework base image.** The ProtoPNet reference starts from `pytorch/pytorch`, a conda image, so its `pip list` (111 packages) also has the base image's own packages: conda and its tools, IPython, hypothesis and others that the repository does not use. Against it, a pipeline image built from `python:3.x` with pip scores a low "same" percentage even when every package the code imports matches. For ProtoPNet, compare torch, torchvision and the packages in the "different version" list rather than the percentage.
+**Package comparison for images on a framework base image.** Two references start from a large framework image, so their `pip list` also has the base image's own packages, which the repository does not use:
+
+- ProtoPNet: `pytorch/pytorch`, a conda image (111 packages: conda and its tools, IPython, hypothesis and others).
+- Spectral Signatures: NVIDIA's TensorFlow container (171 packages: RAPIDS (`cudf`, `cuml`, `cugraph`, `dask`), Horovod, DALI, TensorRT, JupyterLab, xgboost and others).
+
+Against them, a pipeline image built from `python:3.x` with pip scores a low "same" percentage even when every package the code imports matches. For these two, compare the framework version and the packages in the "different version" list rather than the percentage.
+
+**Versions for the TensorFlow repositories.** The version check compares Python, torch and torchvision only. For DeepLIFT and Spectral Signatures, the TensorFlow version is in the package comparison. For Spectral Signatures, Python 3.8 with TensorFlow 1.15 exists only in NVIDIA's builds. A pipeline image with Python 3.7 and `tensorflow==1.15.5` from PyPI is also a correct answer, but its Python cell shows a mismatch: check the smoke test result.

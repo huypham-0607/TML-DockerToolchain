@@ -10,3 +10,4 @@ cert_watermark          https://github.com/arpitbansal297/Certified_Watermarks  
 deeplift                https://github.com/kundajelab/deeplift                  0201a218965a263b9dd353099feacbb6f6db0051
 optimized_preprocessing https://github.com/fair-preprocessing/nips2017          8b2977501d38fd09e65e544c49efd77e7e4b99d3
 protopnet               https://github.com/cfchen-duke/ProtoPNet                81bf2b70cb60e4f36e25e8be386eb616b7459321
+spectral_signatures     https://github.com/MadryLab/backdoor_data_poisoning     c15096fdd79836e3e94a5cab54d50fe97a9c140f
