@@ -1,6 +1,6 @@
 # Reference Dockerfiles
 
-Hand-made Dockerfiles for the seven trustworthy-ML repositories the toolchain targets.
+Hand-made Dockerfiles for the eight trustworthy-ML repositories the toolchain targets.
 Each one is a known-good answer to compare the pipeline's generated Dockerfile against.
 
 | Folder | Repository | Commit | Python | torch | Runs on CPU? |
@@ -12,6 +12,7 @@ Each one is a known-good answer to compare the pipeline's generated Dockerfile a
 | `cert_watermark/` | [arpitbansal297/Certified_Watermarks](https://github.com/arpitbansal297/Certified_Watermarks) | `411e00e` | 3.8 | 1.11.0 | No: every script calls `.cuda()`, already when it imports the models. With `.cuda()` patched out (the smoke test does), training, attacks and the certificate run. |
 | `deeplift/` | [kundajelab/deeplift](https://github.com/kundajelab/deeplift) | `0201a21` | 3.7 | none (TensorFlow 1.14, Keras 2.2.4) | Yes. A library: conversion, scores and its own tests all run on CPU. |
 | `optimized_preprocessing/` | [fair-preprocessing/nips2017](https://github.com/fair-preprocessing/nips2017) | `8b29775` | 2.7 | none (cvxpy 0.4.11, scikit-learn 0.19) | Yes. Jupyter notebooks with no GPU code; the data ships with the repository. |
+| `protopnet/` | [cfchen-duke/ProtoPNet](https://github.com/cfchen-duke/ProtoPNet) | `81bf2b7` | 3.10 | 2.3.1 (CUDA 12.1 build, from the base image) | No: every script calls `.cuda()`. With `.cuda()` patched out (the smoke test does), training, push, pruning and both analyses run. |
 
 Each folder has:
 
@@ -39,7 +40,7 @@ CLEAN=1 references/run.sh all   # remove each image after its smoke test
   docker run --rm -i --network none tml-ref/ffb python - < references/ffb/smoke.py
   ```
 
-- **`ipmix`, `optimized_preprocessing`:** the Dockerfile copies a local clone (`COPY . /workspace`, `COPY . .` into `/app`). `run.sh` first clones the repository at the pinned commit into `references/.repos/<name>` (Git ignores this folder) and uses that clone as the build context.
+- **`ipmix`, `optimized_preprocessing`, `protopnet`:** the Dockerfile copies a local clone (`COPY . /workspace`; `COPY . .` into `/app` for the other two). `run.sh` first clones the repository at the pinned commit into `references/.repos/<name>` (Git ignores this folder) and uses that clone as the build context.
 
 ### Torch build: CPU or GPU
 
@@ -53,6 +54,7 @@ BUILD_ARGS="--build-arg TORCH_INDEX_URL=https://download.pytorch.org/whl/cu118" 
 Use `cu116` for `ffb` and `ep_bnp`: torch 1.12 and 1.13 have no `cu118` builds. Use `cu113` for `cert_watermark` (torch 1.11).
 `deeplift` has no torch and no build argument: TensorFlow 1.14 on CPU.
 `optimized_preprocessing` has no torch and no build argument: Python 2.7, CPU only.
+`protopnet` has no build argument either: its base image, `pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime`, already has the CUDA build (12.7 GB image). torch 2.3.1 supports GPUs up to sm_90, so not the RTX 50 series.
 
 ### Run the real code
 
@@ -78,6 +80,12 @@ docker run --rm --gpus all -v "$PWD/data:/workspace/data" -v "$PWD/models:/works
 
 # DeepLIFT: the repository's own test suite, as its .travis.yml runs it (53 tests, about 2 minutes on CPU)
 docker run --rm tml-ref/deeplift python -m pytest -q tests
+
+# ProtoPNet: needs an NVIDIA GPU (sm_90 or older) and CUB-200-2011, cropped with bounding_boxes.txt and
+# split with train_test_split.txt into ./datasets/cub200_cropped/{train_cropped,test_cropped} (the
+# repository has no script for that; see its README.txt). Then augment, and train with settings.py.
+docker run --rm --gpus all --shm-size 8g -v "$PWD/datasets:/app/datasets" -v "$PWD/saved_models:/app/saved_models" \
+    tml-ref/protopnet bash -c "python img_aug.py && python main.py"
 
 # Optimized Pre-Processing: the notebooks, as the README says (the data is in the repository).
 # Open http://127.0.0.1:8888 with the token it prints, then Adult/code or compas/code.
@@ -130,6 +138,14 @@ These problems are the things the agent has to get right, so they are also the t
 | Optimized Pre-Processing | The `run_classifiers_preprocessed.ipynb` notebooks import `DTools`, but the repository has only `DTools2.py` (Compas) and `DTools3.py` (Adult). | Copied to `DTools.py` in each folder. |
 | Optimized Pre-Processing | The plot cell of both `run_classifiers_preprocessed.ipynb` notebooks uses results that the notebook never computes (`RF_mean1`, `LRdisc_mean2`, ...): the lines that make them are commented out, so in a fresh kernel the cell fails with `NameError`. | None (code bug). The smoke test reports it and runs the comparison with the notebook's own functions. |
 | Optimized Pre-Processing | `Generate_*_Data.ipynb` write their CSVs to `../experiment_data*/`, over the results that the repository ships. | None. The smoke test works on a copy. |
+| ProtoPNet | No requirements file: the README lists PyTorch, NumPy, cv2 and Augmentor, without versions. | `pytorch/pytorch:2.3.1` base image (Python 3.10, CUDA 12.1); numpy 1.26, OpenCV 4.10 (headless), Augmentor 0.2.12. |
+| ProtoPNet | Every script calls `.cuda()` directly, and `main.py` wraps the model in `DataParallel` for multi-GPU training. | None possible without changing code. Real runs need an NVIDIA GPU. The smoke test makes `.cuda()` a no-op. |
+| ProtoPNet | The backbones load ImageNet weights from `download.pytorch.org` when `main.py` builds the model (`pretrained=True`). | None. Real runs need the network. The smoke test gives the download random weights. |
+| ProtoPNet | `img_aug.py` passes a relative output directory to Augmentor, which resolves it against each class's source folder. The first pipeline writes into `train_cropped/<class>/datasets/...`, the next finds no images there and stops with `IndexError: There are no images in the pipeline`, and `train_cropped_augmented/` stays empty. | `sed` makes the dataset path absolute. The smoke test reports the bug if an image does not fix it. |
+| ProtoPNet | The scripts save whole models (`torch.save(model)`) and load them with `torch.load(path)`. torch 2.6 and later load weights only by default, so `run_pruning.py`, `global_analysis.py` and `local_analysis.py` fail there. | torch 2.3.1. The smoke test says so if a load fails this way. |
+| ProtoPNet | Training settings (paths, backbone, prototype count, epochs) are module-level variables in `settings.py`, not arguments. | None. The smoke test writes its own `settings.py`. |
+| ProtoPNet | `local_analysis.py` hard-codes the top `k = 50` classes (CUB has 200), so it stops at `torch.topk` on a dataset with fewer classes, after its most-activated-prototypes part. | None (code limitation). The smoke test reports it. |
+| ProtoPNet | The README's data steps 3 and 4 (crop CUB with `bounding_boxes.txt`, split with `train_test_split.txt`) have no script in the repository, and `combine_models.ipynb` needs Jupyter, which is not a prerequisite. | None. Jupyter is not in the image. |
 
 ## Compare against the pipeline
 
@@ -151,4 +167,6 @@ It checks:
 Results: `runs/eval/results.md` and `runs/eval/results.json`.
 
 The smoke scripts assume the repository is at `/workspace` (`/workspace/uap` for UAP, which imports itself as the package `uap`) and, for FFB, that the scripts are in `/workspace/src`. The DeepLIFT smoke test finds the repository at `/workspace` or `/workspace/deeplift`, and uses an installed `deeplift` package if there is one, else that code.
-The Optimized Pre-Processing smoke test looks for the repository's files in the current directory, `/app` (the reference image), `/workspace` and similar places, then searches the file system, so any layout works. It runs under Python 2 and 3, so a Python 3 image fails with a clear message.
+The Optimized Pre-Processing and ProtoPNet smoke tests look for the repository's files in the current directory, `/app` (the reference image), `/workspace` and similar places, then search the file system, so any layout works. The Optimized Pre-Processing test runs under Python 2 and 3, so a Python 3 image fails with a clear message.
+
+**Package comparison for images on a framework base image.** The ProtoPNet reference starts from `pytorch/pytorch`, a conda image, so its `pip list` (111 packages) also has the base image's own packages: conda and its tools, IPython, hypothesis and others that the repository does not use. Against it, a pipeline image built from `python:3.x` with pip scores a low "same" percentage even when every package the code imports matches. For ProtoPNet, compare torch, torchvision and the packages in the "different version" list rather than the percentage.

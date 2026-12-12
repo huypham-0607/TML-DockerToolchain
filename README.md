@@ -190,7 +190,7 @@ Sections:
 | `scripts/smoke_test.py` | Checks the configuration, the LLM endpoint, tool calling, and one agent inspection. |
 | `scripts/run_agent.py` | Runs the agent and prints every step. |
 | `scripts/evaluate.py` | Scores the pipeline against the reference Dockerfiles. Refer to [Evaluation](#evaluation-against-the-reference-dockerfiles). |
-| `references/` | Hand-made reference Dockerfiles and CPU smoke tests for the seven target repositories. Refer to `references/README.md`. |
+| `references/` | Hand-made reference Dockerfiles and CPU smoke tests for the eight target repositories. Refer to `references/README.md`. |
 | `src/lifecycle/tools.py` | The six lifecycle tools: `provision_container`, `container_status`, `container_logs`, `diagnose_container`, `stop_container`, `destroy_container`. |
 | `src/execution/tools.py` | The tool `run_command_in_container`. |
 | `pyproject.toml`, `uv.lock`, `.python-version` | Project metadata, locked dependencies, and the Python version. |
@@ -253,7 +253,7 @@ Repositories that pin no version get the newest PyTorch, and work. To use the CP
 
 ## Evaluation Against the Reference Dockerfiles
 
-`references/` has a hand-made Dockerfile for each of the seven target repositories (IPMix, Fair Fairness Benchmark, EP/BNP, UAP, Certified Watermarks, DeepLIFT, Optimized Pre-Processing), with a CPU smoke test (`smoke.py`) that runs the repository's own code without a GPU, a dataset or the network. `references/README.md` lists the problems in each repository that the Dockerfiles had to work around: the cases the pipeline must handle.
+`references/` has a hand-made Dockerfile for each of the eight target repositories (IPMix, Fair Fairness Benchmark, EP/BNP, UAP, Certified Watermarks, DeepLIFT, Optimized Pre-Processing, ProtoPNet), with a CPU smoke test (`smoke.py`) that runs the repository's own code without a GPU, a dataset or the network. `references/README.md` lists the problems in each repository that the Dockerfiles had to work around: the cases the pipeline must handle.
 
 1. Build and test the references (once):
 
@@ -386,9 +386,9 @@ TML-DockerToolchain/
 │   ├── run_agent.py   run the agent and print every step
 │   └── evaluate.py    score the pipeline against references/
 ├── references/        hand-made reference Dockerfiles and smoke tests
-│   ├── repos.txt      the seven repositories and their pinned commits
+│   ├── repos.txt      the eight repositories and their pinned commits
 │   ├── run.sh         build and smoke-test a reference
-│   └── ipmix/ ffb/ ep_bnp/ uap/ cert_watermark/ deeplift/ optimized_preprocessing/
+│   └── ipmix/ ffb/ ep_bnp/ uap/ cert_watermark/ deeplift/ optimized_preprocessing/ protopnet/
 ├── runs/              generated Dockerfiles, build logs, evaluation results (Git ignores it)
 └── tests/
 ```
@@ -460,7 +460,7 @@ Repository → Dockerfile → successful image build → container starts → ar
 
 ## Next Steps
 
-- **Run the full agent on the seven reference repositories** (`scripts/evaluate.py --agent`) and record the results.
+- **Run the full agent on the eight reference repositories** (`scripts/evaluate.py --agent`) and record the results.
 - **Test the CUDA builds on a GPU host (RCAC):** IPMix training, the EP/BNP defenses, the FFB HSIC / PR methods and all of Certified Watermarks call `.cuda()` directly and cannot run on CPU.
 - **A CUDA base-image template** (`nvidia/cuda:<ver>-devel`) for repositories that compile CUDA code.
 - **Prefer the repository's own Dockerfile** when it has one (the agent is told to try it first; the template still ignores it).

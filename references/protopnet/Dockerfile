@@ -1,3 +1,15 @@
+# ProtoPNet, "This Looks Like That" (NeurIPS 2019): https://github.com/cfchen-duke/ProtoPNet (commit 81bf2b7)
+# The README lists the prerequisites PyTorch, NumPy, cv2 and Augmentor, without versions, and
+# no requirements file. Base: pytorch/pytorch 2.3.1 with CUDA 12.1 (Python 3.10, torchvision 0.18.1),
+# so the CUDA build is in the image and there is no TORCH_INDEX_URL argument. Every script calls
+# .cuda(), so real runs need an NVIDIA GPU. torch 2.3.1 has kernels up to sm_90: it does not run on
+# RTX 50-series GPUs (sm_120).
+# torch must stay below 2.6: the scripts save whole models (torch.save(model)) and load them with
+# torch.load(path), which torch 2.6 and later refuse by default (weights_only=True).
+# opencv-python-headless: push.py and the analysis scripts use cv2, without a display.
+# img_aug.py: the sed makes the dataset path absolute. Augmentor resolves a relative output
+# directory against each class's source folder, so the unchanged script writes into
+# train_cropped/<class>/... and then stops with "IndexError: There are no images in the pipeline".
 FROM pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime
 WORKDIR /app
 RUN apt-get update && \
