@@ -1,0 +1,191 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.05kB done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 0.1s
+
+#3 [1/8] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#3 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [2/8] RUN apt-get update && apt-get install -y --no-install-recommends build-essential git     && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/8] WORKDIR /workspace
+#6 CACHED
+
+#7 [4/8] RUN pip install "setuptools<70"
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 114.58MB 0.4s done
+#8 DONE 0.4s
+
+#9 [ 5/10] RUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple "torch==2.2.0" "torchvision==0.17.*"
+#9 0.606 Looking in indexes: https://download.pytorch.org/whl/cpu, https://pypi.org/simple
+#9 1.272 Collecting torch==2.2.0
+#9 1.459   Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.2.0%2Bcpu-cp310-cp310-linux_x86_64.whl (186.7 MB)
+#9 12.20      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 186.7/186.7 MB 14.1 MB/s eta 0:00:00
+#9 12.72 Collecting torchvision==0.17.*
+#9 12.74   Downloading https://download-r2.pytorch.org/whl/cpu/torchvision-0.17.2%2Bcpu-cp310-cp310-linux_x86_64.whl (1.6 MB)
+#9 12.86      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 13.8 MB/s eta 0:00:00
+#9 13.01 Collecting filelock
+#9 13.10   Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+#9 13.17      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.0/133.0 kB 1.8 MB/s eta 0:00:00
+#9 13.27 Collecting sympy
+#9 13.29   Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+#9 14.81      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 4.2 MB/s eta 0:00:00
+#9 14.89 Collecting jinja2
+#9 14.91   Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 14.92      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 13.9 MB/s eta 0:00:00
+#9 15.01 Collecting typing-extensions>=4.8.0
+#9 15.03   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 15.04      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 6.9 MB/s eta 0:00:00
+#9 15.19 Collecting fsspec
+#9 15.21   Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+#9 15.24      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 8.7 MB/s eta 0:00:00
+#9 15.35 Collecting networkx
+#9 15.36   Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+#9 15.62      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 6.6 MB/s eta 0:00:00
+#9 16.67 Collecting pillow!=8.3.*,>=5.3.0
+#9 16.69   Downloading pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+#9 17.95      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 5.5 MB/s eta 0:00:00
+#9 19.23 Collecting numpy
+#9 19.24   Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+#9 20.63      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 12.6 MB/s eta 0:00:00
+#9 20.67 Collecting torchvision==0.17.*
+#9 20.68   Downloading torchvision-0.17.2-cp310-cp310-manylinux1_x86_64.whl (6.9 MB)
+#9 21.19      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 13.7 MB/s eta 0:00:00
+#9 21.23   Downloading https://download-r2.pytorch.org/whl/cpu/torchvision-0.17.1%2Bcpu-cp310-cp310-linux_x86_64.whl (1.6 MB)
+#9 21.31      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 20.1 MB/s eta 0:00:00
+#9 21.34   Downloading torchvision-0.17.1-cp310-cp310-manylinux1_x86_64.whl (6.9 MB)
+#9 21.80      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 15.3 MB/s eta 0:00:00
+#9 21.84   Downloading https://download-r2.pytorch.org/whl/cpu/torchvision-0.17.0%2Bcpu-cp310-cp310-linux_x86_64.whl (1.6 MB)
+#9 21.91      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 23.6 MB/s eta 0:00:00
+#9 22.01 Collecting requests
+#9 22.02   Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#9 22.02      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 202.2 MB/s eta 0:00:00
+#9 22.44 Collecting MarkupSafe>=2.0
+#9 22.46   Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+#9 23.04 Collecting charset_normalizer<4,>=2
+#9 23.05   Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#9 23.07      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.9/263.9 kB 21.1 MB/s eta 0:00:00
+#9 23.15 Collecting urllib3<3,>=1.26
+#9 23.17   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#9 23.18      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 58.5 MB/s eta 0:00:00
+#9 23.23 Collecting idna<4,>=2.5
+#9 23.24   Downloading idna-3.22-py3-none-any.whl (70 kB)
+#9 23.25      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 18.0 MB/s eta 0:00:00
+#9 23.32 Collecting certifi>=2023.5.7
+#9 23.33   Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#9 23.34      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 27.4 MB/s eta 0:00:00
+#9 23.43 Collecting mpmath<1.4,>=1.1.0
+#9 23.44   Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+#9 23.47      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 22.7 MB/s eta 0:00:00
+#9 23.97 Installing collected packages: mpmath, urllib3, typing-extensions, sympy, pillow, numpy, networkx, MarkupSafe, idna, fsspec, filelock, charset_normalizer, certifi, requests, jinja2, torch, torchvision
+#9 43.32 Successfully installed MarkupSafe-3.0.4 certifi-2026.11.20 charset_normalizer-3.5.3 filelock-4.1.0 fsspec-2026.9.0 idna-3.22 jinja2-3.1.6 mpmath-1.3.0 networkx-3.4.2 numpy-2.2.6 pillow-12.3.0 requests-2.34.2 sympy-1.14.0 torch-2.2.0+cpu torchvision-0.17.0+cpu typing-extensions-4.16.0 urllib3-2.8.0
+#9 43.32 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 43.85 
+#9 43.85 [notice] A new release of pip is available: 23.0.1 -> 26.3.1
+#9 43.85 [notice] To update, run: pip install --upgrade pip
+#9 DONE 44.9s
+
+#10 [ 6/10] RUN pip freeze | grep -iE '^(torch|torchvision|torchaudio)==' > /tmp/torch-constraints.txt
+#10 DONE 3.0s
+
+#11 [ 7/10] RUN printf '%s\n' 'adversarial_robustness_toolbox==1.17.1' 'matplotlib==3.7.5' 'numpy==1.24.3' 'Pillow==10.2.0' 'scikit_learn==1.3.2' 'torch==2.2.0' 'torchvision==0.16.0' 'tqdm==4.66.1' > /tmp/requirements-src-0.txt
+#11 DONE 0.8s
+
+#12 [ 8/10] RUN grep -viE '^\s*(torch|torchvision|torchaudio)\s*($|[=<>!~;\[])' /tmp/requirements-src-0.txt > /tmp/requirements-0.txt; pip install -r /tmp/requirements-0.txt -c /tmp/torch-constraints.txt
+#12 1.939 Collecting adversarial_robustness_toolbox==1.17.1
+#12 2.034   Downloading adversarial_robustness_toolbox-1.17.1-py3-none-any.whl (1.7 MB)
+#12 2.170      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 14.0 MB/s eta 0:00:00
+#12 2.769 Collecting matplotlib==3.7.5
+#12 2.825   Downloading matplotlib-3.7.5-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
+#12 3.593      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 17.2 MB/s eta 0:00:00
+#12 4.439 Collecting numpy==1.24.3
+#12 4.454   Downloading numpy-1.24.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.3 MB)
+#12 5.514      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 20.2 MB/s eta 0:00:00
+#12 6.213 Collecting Pillow==10.2.0
+#12 6.241   Downloading pillow-10.2.0-cp310-cp310-manylinux_2_28_x86_64.whl (4.5 MB)
+#12 6.466      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 20.4 MB/s eta 0:00:00
+#12 6.750 Collecting scikit_learn==1.3.2
+#12 6.778   Downloading scikit_learn-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.8 MB)
+#12 7.274      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 22.3 MB/s eta 0:00:00
+#12 7.468 Collecting tqdm==4.66.1
+#12 7.485   Downloading tqdm-4.66.1-py3-none-any.whl (78 kB)
+#12 7.490      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.3/78.3 kB 160.7 MB/s eta 0:00:00
+#12 8.142 Collecting scipy>=1.4.1
+#12 8.155   Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+#12 9.925      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 22.8 MB/s eta 0:00:00
+#12 9.981 Requirement already satisfied: setuptools in /usr/local/lib/python3.10/site-packages (from adversarial_robustness_toolbox==1.17.1->-r /tmp/requirements-0.txt (line 1)) (69.5.1)
+#12 10.01 Collecting six
+#12 10.03   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#12 10.12 Collecting pyparsing>=2.3.1
+#12 10.13   Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#12 10.13      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 36.8 MB/s eta 0:00:00
+#12 10.61 Collecting fonttools>=4.22.0
+#12 10.62   Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+#12 10.83      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 25.4 MB/s eta 0:00:00
+#12 11.04 Collecting contourpy>=1.0.1
+#12 11.05   Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+#12 11.06      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.0/325.0 kB 34.4 MB/s eta 0:00:00
+#12 11.06 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from matplotlib==3.7.5->-r /tmp/requirements-0.txt (line 2)) (26.3)
+#12 11.10 Collecting python-dateutil>=2.7
+#12 11.11   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#12 11.11      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 73.3 MB/s eta 0:00:00
+#12 11.32 Collecting kiwisolver>=1.0.1
+#12 11.34   Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+#12 11.41      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 23.9 MB/s eta 0:00:00
+#12 11.46 Collecting cycler>=0.10
+#12 11.47   Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#12 11.64 Collecting joblib>=1.1.1
+#12 11.66   Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#12 11.67      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 33.8 MB/s eta 0:00:00
+#12 11.71 Collecting threadpoolctl>=2.0.0
+#12 11.72   Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#12 11.85 Collecting cloudpickle>=3.0
+#12 11.86   Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#12 11.91 Collecting tzdata
+#12 11.92   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#12 11.94      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 34.9 MB/s eta 0:00:00
+#12 12.46 Installing collected packages: tzdata, tqdm, threadpoolctl, six, pyparsing, Pillow, numpy, kiwisolver, fonttools, cycler, cloudpickle, scipy, python-dateutil, joblib, contourpy, scikit_learn, matplotlib, adversarial_robustness_toolbox
+#12 12.72   Attempting uninstall: Pillow
+#12 12.72     Found existing installation: pillow 12.3.0
+#12 12.74     Uninstalling pillow-12.3.0:
+#12 12.78       Successfully uninstalled pillow-12.3.0
+#12 13.07   Attempting uninstall: numpy
+#12 13.07     Found existing installation: numpy 2.2.6
+#12 13.23     Uninstalling numpy-2.2.6:
+#12 13.54       Successfully uninstalled numpy-2.2.6
+#12 24.94 Successfully installed Pillow-10.2.0 adversarial_robustness_toolbox-1.17.1 cloudpickle-3.1.3 contourpy-1.3.2 cycler-0.12.1 fonttools-4.65.0 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.7.5 numpy-1.24.3 pyparsing-3.3.3 python-dateutil-3.0.0 scikit_learn-1.3.2 scipy-1.15.3 six-1.17.0 threadpoolctl-3.8.0 tqdm-4.66.1 tzdata-2026.6
+#12 24.94 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#12 25.06 
+#12 25.06 [notice] A new release of pip is available: 23.0.1 -> 26.3.1
+#12 25.06 [notice] To update, run: pip install --upgrade pip
+#12 DONE 25.6s
+
+#13 [ 9/10] COPY . /workspace/uap
+#13 DONE 0.2s
+
+#14 [10/10] WORKDIR /workspace/uap
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 38.3s done
+#15 exporting manifest sha256:9d0bb7638fd0e77b4dc84782b16f9aeff463697c9063f5d543ab779d357509cc done
+#15 exporting config sha256:e73b6b287f97f10a4468b9dae354a100e3b7b75ff96b25f770f26eaafd593b8b done
+#15 exporting attestation manifest sha256:8ec7d8868da5808364d9a772c9372a762af104b1696180b189c08eff9caca334 done
+#15 exporting manifest list sha256:0146ca08f1e0c08db57b6255509c52688334c13251d731bba71ebd56a8a343c1 done
+#15 naming to docker.io/tml-eval/uap:template done
+#15 unpacking to docker.io/tml-eval/uap:template
+#15 unpacking to docker.io/tml-eval/uap:template 7.6s done
+#15 DONE 46.0s

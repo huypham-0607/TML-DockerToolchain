@@ -1,0 +1,410 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 482B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 0.2s
+
+#3 [ 1/10] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#3 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#3 DONE 0.0s
+
+#4 [2/5] WORKDIR /workspace
+#4 CACHED
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 2.91kB done
+#6 DONE 0.0s
+
+#7 [3/5] RUN pip install --index-url https://download.pytorch.org/whl/cu128 --extra-index-url https://pypi.org/simple     torch==2.7.1 torchvision==0.22.1
+#7 1.175 Looking in indexes: https://download.pytorch.org/whl/cu128, https://pypi.org/simple
+#7 1.621 Collecting torch==2.7.1
+#7 1.621   Obtaining dependency information for torch==2.7.1 from https://download-r2.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl.metadata
+#7 1.705   Downloading https://download-r2.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (29 kB)
+#7 1.899 Collecting torchvision==0.22.1
+#7 1.899   Obtaining dependency information for torchvision==0.22.1 from https://download-r2.pytorch.org/whl/cu128/torchvision-0.22.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl.metadata
+#7 1.929   Downloading https://download-r2.pytorch.org/whl/cu128/torchvision-0.22.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+#7 2.010 Collecting nvidia-cuda-cupti-cu12==12.8.57
+#7 2.086   Downloading nvidia_cuda_cupti_cu12-12.8.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.2 MB)
+#7 3.867      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 5.8 MB/s eta 0:00:00
+#7 3.931 Collecting nvidia-cuda-runtime-cu12==12.8.57
+#7 3.951   Downloading nvidia_cuda_runtime_cu12-12.8.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (954 kB)
+#7 4.085      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 954.8/954.8 kB 7.2 MB/s eta 0:00:00
+#7 4.170 Collecting nvidia-cudnn-cu12==9.7.1.26
+#7 4.203   Downloading nvidia_cudnn_cu12-9.7.1.26-py3-none-manylinux_2_27_x86_64.whl (726.9 MB)
+#7 104.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 726.9/726.9 MB 10.1 MB/s eta 0:00:00
+#7 104.6 Collecting typing-extensions>=4.10.0
+#7 104.6   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#7 104.6      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 16.8 MB/s eta 0:00:00
+#7 104.6 Collecting nvidia-cusparse-cu12==12.5.7.53
+#7 104.7   Downloading nvidia_cusparse_cu12-12.5.7.53-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (292.1 MB)
+#7 139.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 292.1/292.1 MB 8.0 MB/s eta 0:00:00
+#7 139.8 Collecting sympy>=1.13.3
+#7 139.8   Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+#7 140.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 8.3 MB/s eta 0:00:00
+#7 140.6 Collecting jinja2
+#7 140.6   Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#7 140.6      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 7.6 MB/s eta 0:00:00
+#7 140.7 Collecting nvidia-cusolver-cu12==11.7.2.55
+#7 140.7   Downloading nvidia_cusolver_cu12-11.7.2.55-py3-none-manylinux_2_27_x86_64.whl (260.4 MB)
+#7 169.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 260.4/260.4 MB 9.8 MB/s eta 0:00:00
+#7 169.7 Collecting nvidia-cuda-nvrtc-cu12==12.8.61
+#7 169.7   Downloading nvidia_cuda_nvrtc_cu12-12.8.61-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (88.0 MB)
+#7 176.8      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.0/88.0 MB 14.2 MB/s eta 0:00:00
+#7 176.9 Collecting nvidia-cufft-cu12==11.3.3.41
+#7 176.9   Downloading nvidia_cufft_cu12-11.3.3.41-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (193.1 MB)
+#7 193.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 193.1/193.1 MB 10.8 MB/s eta 0:00:00
+#7 193.2 Collecting nvidia-nvtx-cu12==12.8.55
+#7 193.2   Downloading nvidia_nvtx_cu12-12.8.55-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (89 kB)
+#7 193.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 15.4 MB/s eta 0:00:00
+#7 193.3 Collecting nvidia-nvjitlink-cu12==12.8.61
+#7 193.3   Downloading nvidia_nvjitlink_cu12-12.8.61-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.2 MB)
+#7 197.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.2/39.2 MB 10.4 MB/s eta 0:00:00
+#7 197.2 Collecting triton==3.3.1
+#7 197.3   Downloading triton-3.3.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (155.6 MB)
+#7 216.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 MB 7.4 MB/s eta 0:00:00
+#7 216.8 Collecting nvidia-nccl-cu12==2.26.2
+#7 216.9   Downloading nvidia_nccl_cu12-2.26.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (201.3 MB)
+#7 237.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 201.3/201.3 MB 11.3 MB/s eta 0:00:00
+#7 237.2 Collecting networkx
+#7 237.2   Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+#7 237.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 14.0 MB/s eta 0:00:00
+#7 237.3 Collecting nvidia-cufile-cu12==1.13.0.11
+#7 237.4   Downloading nvidia_cufile_cu12-1.13.0.11-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+#7 237.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 13.1 MB/s eta 0:00:00
+#7 237.5 Collecting nvidia-cublas-cu12==12.8.3.14
+#7 237.5   Downloading nvidia_cublas_cu12-12.8.3.14-py3-none-manylinux_2_27_x86_64.whl (609.6 MB)
+#7 302.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 609.6/609.6 MB 7.2 MB/s eta 0:00:00
+#7 302.7 Collecting filelock
+#7 302.8   Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+#7 302.8      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.0/133.0 kB 15.8 MB/s eta 0:00:00
+#7 302.9 Collecting fsspec
+#7 302.9   Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+#7 302.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 14.0 MB/s eta 0:00:00
+#7 303.0 Collecting nvidia-curand-cu12==10.3.9.55
+#7 303.1   Downloading nvidia_curand_cu12-10.3.9.55-py3-none-manylinux_2_27_x86_64.whl (63.6 MB)
+#7 308.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.6/63.6 MB 13.3 MB/s eta 0:00:00
+#7 308.5 Collecting nvidia-cusparselt-cu12==0.6.3
+#7 308.5   Downloading nvidia_cusparselt_cu12-0.6.3-py3-none-manylinux2014_x86_64.whl (156.8 MB)
+#7 327.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 156.8/156.8 MB 6.5 MB/s eta 0:00:00
+#7 329.1 Collecting pillow!=8.3.*,>=5.3.0
+#7 329.1   Downloading pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+#7 331.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 3.0 MB/s eta 0:00:00
+#7 332.5 Collecting numpy
+#7 332.6   Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+#7 336.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 5.2 MB/s eta 0:00:00
+#7 336.6 Requirement already satisfied: setuptools>=40.8.0 in /usr/local/lib/python3.10/site-packages (from triton==3.3.1->torch==2.7.1) (79.0.1)
+#7 336.7 Collecting mpmath<1.4,>=1.1.0
+#7 336.7   Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+#7 336.8      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 17.4 MB/s eta 0:00:00
+#7 337.1 Collecting MarkupSafe>=2.0
+#7 337.2   Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+#7 337.2 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))': /whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl
+#7 337.5 Downloading https://download-r2.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl (1039.4 MB)
+#7 442.3    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 GB 12.0 MB/s eta 0:00:00
+#7 442.3 Downloading https://download-r2.pytorch.org/whl/cu128/torchvision-0.22.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl (8.7 MB)
+#7 442.9    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 14.9 MB/s eta 0:00:00
+#7 443.0 Downloading https://download-r2.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl (1039.4 MB)
+#7 555.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 GB 18.0 MB/s eta 0:00:00
+#7 557.7 Downloading https://download-r2.pytorch.org/whl/cu128/torchvision-0.22.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl (8.7 MB)
+#7 558.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 18.7 MB/s eta 0:00:00
+#7 558.5 Installing collected packages: nvidia-cusparselt-cu12, mpmath, typing-extensions, triton, sympy, pillow, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, MarkupSafe, fsspec, filelock, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, jinja2, nvidia-cusolver-cu12, torch, torchvision
+#7 609.7 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#7 609.7 Successfully installed MarkupSafe-3.0.4 filelock-4.1.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.4.2 numpy-2.2.6 nvidia-cublas-cu12-12.8.3.14 nvidia-cuda-cupti-cu12-12.8.57 nvidia-cuda-nvrtc-cu12-12.8.61 nvidia-cuda-runtime-cu12-12.8.57 nvidia-cudnn-cu12-9.7.1.26 nvidia-cufft-cu12-11.3.3.41 nvidia-cufile-cu12-1.13.0.11 nvidia-curand-cu12-10.3.9.55 nvidia-cusolver-cu12-11.7.2.55 nvidia-cusparse-cu12-12.5.7.53 nvidia-cusparselt-cu12-0.6.3 nvidia-nccl-cu12-2.26.2 nvidia-nvjitlink-cu12-12.8.61 nvidia-nvtx-cu12-12.8.55 pillow-12.3.0 sympy-1.14.0 torch-2.7.1+cu128 torchvision-0.22.1+cu128 triton-3.3.1 typing-extensions-4.16.0
+#7 610.0 
+#7 610.0 [notice] A new release of pip is available: 23.0.1 -> 26.3.1
+#7 610.0 [notice] To update, run: pip install --upgrade pip
+#7 DONE 610.7s
+
+#8 [4/5] RUN pip install 'numpy==1.26.4' 'opencv-python-headless<4.12' Pillow matplotlib Augmentor notebook ipykernel
+#8 0.997 Collecting numpy==1.26.4
+#8 1.090   Downloading numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+#8 2.930      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 13.7 MB/s eta 0:00:00
+#8 3.058 Collecting opencv-python-headless<4.12
+#8 3.073   Downloading opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (50.0 MB)
+#8 5.760      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.0/50.0 MB 16.9 MB/s eta 0:00:00
+#8 5.786 Requirement already satisfied: Pillow in /usr/local/lib/python3.10/site-packages (12.3.0)
+#8 6.058 Collecting matplotlib
+#8 6.083   Downloading matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.8 MB)
+#8 6.660      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 15.2 MB/s eta 0:00:00
+#8 6.702 Collecting Augmentor
+#8 6.715   Downloading Augmentor-0.2.12-py2.py3-none-any.whl (38 kB)
+#8 6.792 Collecting notebook
+#8 6.802   Downloading notebook-7.6.6-py3-none-any.whl (5.6 MB)
+#8 7.031      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 24.7 MB/s eta 0:00:00
+#8 7.088 Collecting ipykernel
+#8 7.100   Downloading ipykernel-7.3.0-py3-none-any.whl (120 kB)
+#8 7.106      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 120.6/120.6 kB 29.4 MB/s eta 0:00:00
+#8 7.461 Collecting fonttools>=4.22.0
+#8 7.481   Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+#8 7.808      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 16.1 MB/s eta 0:00:00
+#8 7.939 Collecting contourpy>=1.0.1
+#8 7.949   Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+#8 7.975      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.0/325.0 kB 18.0 MB/s eta 0:00:00
+#8 7.981 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from matplotlib) (26.3)
+#8 8.122 Collecting kiwisolver>=1.3.1
+#8 8.136   Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+#8 8.210      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 22.1 MB/s eta 0:00:00
+#8 8.238 Collecting python-dateutil>=2.7
+#8 8.249   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#8 8.253      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 30.0 MB/s eta 0:00:00
+#8 8.273 Collecting cycler>=0.10
+#8 8.283   Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#8 8.329 Collecting pyparsing>=3
+#8 8.339   Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#8 8.345      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 33.4 MB/s eta 0:00:00
+#8 8.452 Collecting tqdm>=4.9.0
+#8 8.481   Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+#8 8.483      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 51.6 MB/s eta 0:00:00
+#8 8.698 Collecting jupyterlab<4.7,>=4.6.7
+#8 8.744   Downloading jupyterlab-4.6.7-py3-none-any.whl (17.3 MB)
+#8 10.20      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 14.3 MB/s eta 0:00:00
+#8 10.32 Collecting tornado>=6.2.0
+#8 10.34   Downloading tornado-6.5.10-cp39-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (467 kB)
+#8 10.36      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 467.1/467.1 kB 19.5 MB/s eta 0:00:00
+#8 10.39 Collecting jupyter-builder<2,>=1.0.2
+#8 10.40   Downloading jupyter_builder-1.3.0-py3-none-any.whl (950 kB)
+#8 10.44      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 950.3/950.3 kB 23.0 MB/s eta 0:00:00
+#8 10.51 Collecting jupyter-server<3,>=2.19.0
+#8 10.52   Downloading jupyter_server-2.21.2-py3-none-any.whl (395 kB)
+#8 10.54      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 395.2/395.2 kB 20.4 MB/s eta 0:00:00
+#8 10.59 Collecting jupyterlab-server<3,>=2.28.0
+#8 10.61   Downloading jupyterlab_server-2.29.0-py3-none-any.whl (60 kB)
+#8 10.62      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.2/60.2 kB 28.1 MB/s eta 0:00:00
+#8 10.65 Collecting notebook-shim<0.3,>=0.2
+#8 10.66   Downloading notebook_shim-0.2.4-py3-none-any.whl (13 kB)
+#8 10.69 Collecting nest-asyncio2>=1.7.0
+#8 10.70   Downloading nest_asyncio2-1.7.4-py3-none-any.whl (8.5 kB)
+#8 10.72 Collecting matplotlib-inline>=0.1
+#8 10.73   Downloading matplotlib_inline-0.2.2-py3-none-any.whl (9.5 kB)
+#8 10.85 Collecting psutil>=5.7
+#8 10.86   Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+#8 10.87      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 23.1 MB/s eta 0:00:00
+#8 10.94 Collecting ipython>=7.23.1
+#8 10.95   Downloading ipython-8.39.0-py3-none-any.whl (831 kB)
+#8 11.00      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 831.8/831.8 kB 18.2 MB/s eta 0:00:00
+#8 11.07 Collecting comm>=0.1.1
+#8 11.09   Downloading comm-0.2.3-py3-none-any.whl (7.3 kB)
+#8 11.54 Collecting pyzmq>=25
+#8 11.56   Downloading pyzmq-27.3.0-cp310-cp310-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (874 kB)
+#8 11.63      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 874.9/874.9 kB 12.9 MB/s eta 0:00:00
+#8 11.70 Collecting jupyter-core!=6.0.*,>=5.1
+#8 11.75   Downloading jupyter_core-5.9.1-py3-none-any.whl (29 kB)
+#8 11.96 Collecting debugpy>=1.6.5
+#8 12.00   Downloading debugpy-1.8.22-cp310-cp310-manylinux_2_34_x86_64.whl (3.0 MB)
+#8 12.31      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 9.8 MB/s eta 0:00:00
+#8 12.39 Collecting jupyter-client>=8.9.0
+#8 12.42   Downloading jupyter_client-8.10.0-py3-none-any.whl (110 kB)
+#8 12.43      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.2/110.2 kB 13.1 MB/s eta 0:00:00
+#8 12.48 Collecting traitlets>=5.4.0
+#8 12.52   Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
+#8 12.52      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.2/86.2 kB 21.5 MB/s eta 0:00:00
+#8 12.68 Collecting stack_data
+#8 12.73   Downloading stack_data-0.6.3-py3-none-any.whl (24 kB)
+#8 12.82 Collecting prompt_toolkit<3.1.0,>=3.0.41
+#8 12.85   Downloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+#8 12.89      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 392.3/392.3 kB 10.6 MB/s eta 0:00:00
+#8 12.96 Collecting decorator
+#8 13.01   Downloading decorator-5.3.2-py3-none-any.whl (11 kB)
+#8 13.06 Collecting pexpect>4.3
+#8 13.10   Downloading pexpect-4.9.0-py2.py3-none-any.whl (63 kB)
+#8 13.10      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.8/63.8 kB 14.0 MB/s eta 0:00:00
+#8 13.11 Requirement already satisfied: typing_extensions>=4.6 in /usr/local/lib/python3.10/site-packages (from ipython>=7.23.1->ipykernel) (4.16.0)
+#8 13.16 Collecting jedi>=0.16
+#8 13.17   Downloading jedi-0.20.2-py2.py3-none-any.whl (4.9 MB)
+#8 13.62      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 10.8 MB/s eta 0:00:00
+#8 13.71 Collecting pygments>=2.4.0
+#8 13.76   Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#8 13.86      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 11.6 MB/s eta 0:00:00
+#8 13.91 Collecting exceptiongroup
+#8 13.94   Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+#8 14.03 Collecting tomli
+#8 14.04   Downloading tomli-2.5.0-py3-none-any.whl (14 kB)
+#8 14.11 Collecting platformdirs>=2.5
+#8 14.13   Downloading platformdirs-4.12.4-py3-none-any.whl (32 kB)
+#8 14.22 Collecting prometheus-client>=0.9
+#8 14.24   Downloading prometheus_client-0.26.0-py3-none-any.whl (64 kB)
+#8 14.25      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.5/64.5 kB 25.3 MB/s eta 0:00:00
+#8 14.25 Requirement already satisfied: jinja2>=3.0.3 in /usr/local/lib/python3.10/site-packages (from jupyter-server<3,>=2.19.0->notebook) (3.1.6)
+#8 14.29 Collecting overrides>=5.0
+#8 14.32   Downloading overrides-7.7.0-py3-none-any.whl (17 kB)
+#8 14.36 Collecting jupyter-server-terminals>=0.4.4
+#8 14.40   Downloading jupyter_server_terminals-0.5.4-py3-none-any.whl (13 kB)
+#8 14.48 Collecting websocket-client>=1.7
+#8 14.54   Downloading websocket_client-1.9.2-py3-none-any.whl (95 kB)
+#8 14.54      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.8/95.8 kB 28.7 MB/s eta 0:00:00
+#8 14.62 Collecting anyio>=3.1.0
+#8 14.65   Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 14.66      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 9.7 MB/s eta 0:00:00
+#8 14.74 Collecting argon2-cffi>=21.1
+#8 14.79   Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+#8 14.83 Collecting jupyter-events>=0.11.0
+#8 14.86   Downloading jupyter_events-0.12.1-py3-none-any.whl (19 kB)
+#8 14.92 Collecting nbconvert>=6.4.4
+#8 14.96   Downloading nbconvert-7.17.2-py3-none-any.whl (262 kB)
+#8 14.98      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 262.1/262.1 kB 13.6 MB/s eta 0:00:00
+#8 15.04 Collecting nbformat>=5.3.0
+#8 15.08   Downloading nbformat-5.11.1-py3-none-any.whl (79 kB)
+#8 15.09      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.8/79.8 kB 19.6 MB/s eta 0:00:00
+#8 15.14 Collecting terminado>=0.8.3
+#8 15.18   Downloading terminado-0.18.1-py3-none-any.whl (14 kB)
+#8 15.23 Collecting send2trash>=1.8.2
+#8 15.26   Downloading send2trash-2.2.0-py3-none-any.whl (17 kB)
+#8 15.36 Collecting httpx<1,>=0.25.0
+#8 15.41   Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#8 15.42      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 10.2 MB/s eta 0:00:00
+#8 15.49 Collecting jupyter-lsp>=2.0.0
+#8 15.54   Downloading jupyter_lsp-2.3.1-py3-none-any.whl (77 kB)
+#8 15.55      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.5/77.5 kB 15.7 MB/s eta 0:00:00
+#8 15.61 Collecting async-lru>=1.0.0
+#8 15.66   Downloading async_lru-2.4.0-py3-none-any.whl (10 kB)
+#8 15.75 Collecting json5>=0.9.0
+#8 15.80   Downloading json5-0.17.3-py3-none-any.whl (34 kB)
+#8 15.88 Collecting requests>=2.31
+#8 15.93   Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#8 15.93      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 19.5 MB/s eta 0:00:00
+#8 16.01 Collecting jsonschema>=4.18.0
+#8 16.05   Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#8 16.06      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 21.8 MB/s eta 0:00:00
+#8 16.12 Collecting babel>=2.10
+#8 16.16   Downloading babel-2.19.0-py3-none-any.whl (11.0 MB)
+#8 17.12      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.0/11.0 MB 11.4 MB/s eta 0:00:00
+#8 17.19 Collecting tzdata
+#8 17.20   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#8 17.22      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 16.7 MB/s eta 0:00:00
+#8 17.25 Collecting six>=1.6
+#8 17.26   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#8 17.30 Collecting idna>=2.8
+#8 17.31   Downloading idna-3.22-py3-none-any.whl (70 kB)
+#8 17.31      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 41.7 MB/s eta 0:00:00
+#8 17.35 Collecting argon2-cffi-bindings
+#8 17.36   Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+#8 17.47 Collecting certifi
+#8 17.48   Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#8 17.48      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 33.2 MB/s eta 0:00:00
+#8 17.51 Collecting httpcore==1.*
+#8 17.53   Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#8 17.53      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 30.6 MB/s eta 0:00:00
+#8 17.56 Collecting h11>=0.16
+#8 17.58   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 17.63 Collecting parso<0.9.0,>=0.8.7
+#8 17.65   Downloading parso-0.8.8-py2.py3-none-any.whl (107 kB)
+#8 17.65      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 107.2/107.2 kB 19.3 MB/s eta 0:00:00
+#8 17.66 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2>=3.0.3->jupyter-server<3,>=2.19.0->notebook) (3.0.4)
+#8 17.70 Collecting attrs>=22.2.0
+#8 17.71   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#8 17.71      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 29.9 MB/s eta 0:00:00
+#8 17.77 Collecting referencing>=0.28.4
+#8 17.79   Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#8 17.83 Collecting jsonschema-specifications>=2023.03.6
+#8 17.85   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#8 18.41 Collecting rpds-py>=0.25.0
+#8 18.46   Downloading rpds_py-0.30.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (390 kB)
+#8 18.49      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 390.5/390.5 kB 14.8 MB/s eta 0:00:00
+#8 18.57 Collecting python-json-logger>=2.0.4
+#8 18.62   Downloading python_json_logger-4.2.0-py3-none-any.whl (14 kB)
+#8 18.74 Collecting pyyaml>=5.3
+#8 18.78   Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (798 kB)
+#8 18.85      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 798.9/798.9 kB 12.6 MB/s eta 0:00:00
+#8 18.91 Collecting rfc3339-validator
+#8 18.96   Downloading rfc3339_validator-0.1.4-py2.py3-none-any.whl (3.5 kB)
+#8 19.00 Collecting rfc3986-validator>=0.1.1
+#8 19.03   Downloading rfc3986_validator-0.1.1-py2.py3-none-any.whl (4.2 kB)
+#8 19.14 Collecting bleach[css]!=5.0.0
+#8 19.17   Downloading bleach-6.4.0-py3-none-any.whl (165 kB)
+#8 19.19      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 165.1/165.1 kB 12.6 MB/s eta 0:00:00
+#8 19.23 Collecting jupyterlab-pygments
+#8 19.24   Downloading jupyterlab_pygments-0.3.0-py3-none-any.whl (15 kB)
+#8 19.27 Collecting beautifulsoup4
+#8 19.28   Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+#8 19.29      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 109.9/109.9 kB 24.5 MB/s eta 0:00:00
+#8 19.33 Collecting nbclient>=0.5.0
+#8 19.35   Downloading nbclient-0.11.0-py3-none-any.whl (25 kB)
+#8 19.38 Collecting mistune<4,>=2.0.3
+#8 19.41   Downloading mistune-3.4.0-py3-none-any.whl (70 kB)
+#8 19.41      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.4/70.4 kB 33.7 MB/s eta 0:00:00
+#8 19.46 Collecting defusedxml
+#8 19.48   Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+#8 19.54 Collecting pandocfilters>=1.4.1
+#8 19.58   Downloading pandocfilters-1.5.1-py2.py3-none-any.whl (8.7 kB)
+#8 19.67 Collecting fastjsonschema>=2.15
+#8 19.73   Downloading fastjsonschema-2.22.3-py3-none-any.whl (28 kB)
+#8 19.80 Collecting ptyprocess>=0.5
+#8 19.85   Downloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)
+#8 19.95 Collecting wcwidth>=0.1.4
+#8 20.01   Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)
+#8 20.09      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 827.3/827.3 kB 11.4 MB/s eta 0:00:00
+#8 20.50 Collecting charset_normalizer<4,>=2
+#8 20.51   Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#8 20.53      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.9/263.9 kB 16.1 MB/s eta 0:00:00
+#8 20.58 Collecting urllib3<3,>=1.26
+#8 20.60   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#8 20.60      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 30.8 MB/s eta 0:00:00
+#8 20.67 Collecting executing>=1.2.0
+#8 20.69   Downloading executing-2.3.0-py3-none-any.whl (29 kB)
+#8 20.72 Collecting pure-eval
+#8 20.75   Downloading pure_eval-0.2.4-py3-none-any.whl (11 kB)
+#8 20.78 Collecting asttokens>=2.1.0
+#8 20.80   Downloading asttokens-3.0.2-py3-none-any.whl (28 kB)
+#8 20.84 Collecting webencodings
+#8 20.87   Downloading webencodings-0.6.1-py3-none-any.whl (8.7 kB)
+#8 20.91 Collecting tinycss2>=1.1.0
+#8 20.94   Downloading tinycss2-1.5.1-py3-none-any.whl (28 kB)
+#8 21.02 Collecting jsonpointer>1.13
+#8 21.04   Downloading jsonpointer-3.12-py3-none-any.whl (10 kB)
+#8 21.07 Collecting uri-template
+#8 21.10   Downloading uri_template-1.3.0-py3-none-any.whl (11 kB)
+#8 21.14 Collecting fqdn
+#8 21.18   Downloading fqdn-1.6.0-py3-none-any.whl (12 kB)
+#8 21.25 Collecting webcolors>=24.6.0
+#8 21.32   Downloading webcolors-25.10.0-py3-none-any.whl (14 kB)
+#8 21.39 Collecting isoduration
+#8 21.45   Downloading isoduration-20.11.0-py3-none-any.whl (11 kB)
+#8 21.52 Collecting rfc3987-syntax>=1.1.0
+#8 21.58   Downloading rfc3987_syntax-1.1.0-py3-none-any.whl (8.0 kB)
+#8 21.95 Collecting cffi>=1.0.1
+#8 21.97   Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+#8 21.98      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.7/218.7 kB 15.2 MB/s eta 0:00:00
+#8 22.04 Collecting soupsieve>=1.6.1
+#8 22.06   Downloading soupsieve-2.10-py3-none-any.whl (38 kB)
+#8 22.13 Collecting pycparser
+#8 22.16   Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+#8 22.17      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.2/51.2 kB 21.4 MB/s eta 0:00:00
+#8 22.24 Collecting lark>=1.2.2
+#8 22.28   Downloading lark-1.3.1-py3-none-any.whl (113 kB)
+#8 22.28      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 113.2/113.2 kB 27.0 MB/s eta 0:00:00
+#8 22.41 Collecting arrow>=0.15.0
+#8 22.45   Downloading arrow-1.4.0-py3-none-any.whl (68 kB)
+#8 22.46      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.8/68.8 kB 29.0 MB/s eta 0:00:00
+#8 23.06 Installing collected packages: pure-eval, ptyprocess, websocket-client, webencodings, webcolors, wcwidth, urllib3, uri-template, tzdata, traitlets, tqdm, tornado, tomli, soupsieve, six, send2trash, rpds-py, rfc3986-validator, pyzmq, pyyaml, python-json-logger, pyparsing, pygments, pycparser, psutil, prometheus-client, platformdirs, pexpect, parso, pandocfilters, overrides, numpy, nest-asyncio2, mistune, lark, kiwisolver, jupyterlab-pygments, jsonpointer, json5, idna, h11, fqdn, fonttools, fastjsonschema, executing, exceptiongroup, defusedxml, decorator, debugpy, cycler, comm, charset_normalizer, certifi, babel, attrs, async-lru, asttokens, tinycss2, terminado, stack_data, rfc3987-syntax, rfc3339-validator, requests, referencing, python-dateutil, prompt_toolkit, opencv-python-headless, matplotlib-inline, jupyter-core, jedi, httpcore, contourpy, cffi, bleach, beautifulsoup4, Augmentor, anyio, matplotlib, jupyter-server-terminals, jupyter-client, jupyter-builder, jsonschema-specifications, ipython, httpx, arrow, argon2-cffi-bindings, jsonschema, isoduration, ipykernel, argon2-cffi, nbformat, nbclient, jupyter-events, nbconvert, jupyter-server, notebook-shim, jupyterlab-server, jupyter-lsp, jupyterlab, notebook
+#8 24.23   Attempting uninstall: numpy
+#8 24.23     Found existing installation: numpy 2.2.6
+#8 24.30     Uninstalling numpy-2.2.6:
+#8 24.75       Successfully uninstalled numpy-2.2.6
+#8 31.66 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 31.66 Successfully installed Augmentor-0.2.12 anyio-4.16.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 arrow-1.4.0 asttokens-3.0.2 async-lru-2.4.0 attrs-26.1.0 babel-2.19.0 beautifulsoup4-4.15.0 bleach-6.4.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 comm-0.2.3 contourpy-1.3.2 cycler-0.12.1 debugpy-1.8.22 decorator-5.3.2 defusedxml-0.7.1 exceptiongroup-1.3.2 executing-2.3.0 fastjsonschema-2.22.3 fonttools-4.65.0 fqdn-1.6.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 ipykernel-7.3.0 ipython-8.39.0 isoduration-20.11.0 jedi-0.20.2 json5-0.17.3 jsonpointer-3.12 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-builder-1.3.0 jupyter-client-8.10.0 jupyter-core-5.9.1 jupyter-events-0.12.1 jupyter-lsp-2.3.1 jupyter-server-2.21.2 jupyter-server-terminals-0.5.4 jupyterlab-4.6.7 jupyterlab-pygments-0.3.0 jupyterlab-server-2.29.0 kiwisolver-1.5.1 lark-1.3.1 matplotlib-3.10.9 matplotlib-inline-0.2.2 mistune-3.4.0 nbclient-0.11.0 nbconvert-7.17.2 nbformat-5.11.1 nest-asyncio2-1.7.4 notebook-7.6.6 notebook-shim-0.2.4 numpy-1.26.4 opencv-python-headless-4.11.0.86 overrides-7.7.0 pandocfilters-1.5.1 parso-0.8.8 pexpect-4.9.0 platformdirs-4.12.4 prometheus-client-0.26.0 prompt_toolkit-3.0.53 psutil-7.2.2 ptyprocess-0.7.0 pure-eval-0.2.4 pycparser-3.11 pygments-2.21.0 pyparsing-3.3.3 python-dateutil-3.0.0 python-json-logger-4.2.0 pyyaml-6.0.4 pyzmq-27.3.0 referencing-0.37.0 requests-2.34.2 rfc3339-validator-0.1.4 rfc3986-validator-0.1.1 rfc3987-syntax-1.1.0 rpds-py-0.30.0 send2trash-2.2.0 six-1.17.0 soupsieve-2.10 stack_data-0.6.3 terminado-0.18.1 tinycss2-1.5.1 tomli-2.5.0 tornado-6.5.10 tqdm-4.70.1 traitlets-5.16.1 tzdata-2026.6 uri-template-1.3.0 urllib3-2.8.0 wcwidth-0.9.6 webcolors-25.10.0 webencodings-0.6.1 websocket-client-1.9.2
+#8 32.05 
+#8 32.05 [notice] A new release of pip is available: 23.0.1 -> 26.3.1
+#8 32.05 [notice] To update, run: pip install --upgrade pip
+#8 DONE 32.7s
+
+#9 [5/5] COPY . /workspace
+#9 DONE 0.4s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 170.1s done
+#10 exporting manifest sha256:3a12641768bded6dc60d915d1eddb3f3f7a8ab2b4943153564e856c51ada4479 0.0s done
+#10 exporting config sha256:e9f7e3e9c4eb7f6a08ef785c3dc8df9176e7357f07640cc66ecbe6d1a68934e6 0.0s done
+#10 exporting attestation manifest sha256:1a6d690e88e06f65b3a553e74cc43c5aa6a8a92ea982152c71887dd92735e2bd done
+#10 exporting manifest list sha256:24c4692a4320f452a246741998421b961e3068223f533c3f2bcde1a1e532a6cf done
+#10 naming to docker.io/tml/protopnet:latest done
+#10 unpacking to docker.io/tml/protopnet:latest
+#10 unpacking to docker.io/tml/protopnet:latest 55.5s done
+#10 DONE 225.6s

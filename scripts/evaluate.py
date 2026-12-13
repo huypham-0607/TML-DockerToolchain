@@ -14,7 +14,8 @@ For each repository in references/repos.txt:
      packages every installed package (pip list) against the reference image: same version,
               different version, missing from the pipeline's image, or extra in it;
   4. add the rows to runs/eval/results.json (one row per repository, mode and model: a new run
-     replaces that row and keeps the others) and write runs/eval/results.md from all rows.
+     replaces that row and keeps the others) and write runs/eval/results.md from all rows, each
+     repository's rows together (template first, then each model).
 
 Other agents: --model runs the same tools with another LLM (LLM_MODEL), and --provider with another
 provider (LLM_PROVIDER: rcac, openai or anthropic). Each model keeps its own rows, so the table compares them.
@@ -415,8 +416,7 @@ def report(results: list[Result]) -> str:
         note = r.build_note
         if r.smoke_passed is False and r.smoke_tail:
             note += "; smoke: " + r.smoke_tail.strip().splitlines()[-1][:120]
-        mode = f"{r.mode} ({r.model})" if r.model else r.mode
-        rows.append(f"| {r.name} | {mode} | {'✅' if r.built else '❌'} | "
+        rows.append(f"| {r.name} | {_run(r)} | {'✅' if r.built else '❌'} | "
                     f"{compare('python', r.versions, r.reference_versions)} | "
                     f"{compare('torch', r.versions, r.reference_versions)} | "
                     f"{compare('torchvision', r.versions, r.reference_versions)} | "
@@ -424,21 +424,39 @@ def report(results: list[Result]) -> str:
                     f"{note.replace('|', '/')} |")
     passed = sum(1 for r in results if r.smoke_passed)
     text = "\n".join(rows) + f"\n\n**{passed} of {len(results)}** pipeline images pass the reference smoke test.\n"
+    runs: dict[str, list[Result]] = {}
+    for r in results:
+        runs.setdefault(_run(r), []).append(r)
+    if len(runs) > 1:
+        text += "\nPer run: " + ", ".join(f"{run} {sum(1 for r in rs if r.smoke_passed)}/{len(rs)}"
+                                         for run, rs in runs.items()) + ".\n"
     text += ("\n✅ = same version as the hand-made reference. \"(ref X)\" = the pipeline installed another version "
              "than the reference; that is not a failure: the smoke test shows whether the code runs.\n")
-    details = [package_details(r) for r in results if r.packages.get("reference")]
+    details, shown = [], {}
+    for r in results:
+        if not r.packages.get("reference"):
+            continue
+        # an agent that kept the template's Dockerfile has the same packages: say so, and still list them
+        twin = next((label for label, (name, packages) in shown.items() if name == r.name and packages == r.packages), None)
+        details.append(package_details(r, f", the same packages as {twin}" if twin else ""))
+        if not twin:
+            shown[_label(r)] = (r.name, r.packages)
     if details:
         text += "\n## Package differences from the reference image\n\n" + "\n".join(details)
     return text
 
 
+def _run(r: Result) -> str:
+    return f"{r.mode} ({r.model})" if r.model else r.mode
+
+
 def _label(r: Result) -> str:
-    return f"{r.name} / {r.mode}" + (f" ({r.model})" if r.model else "")
+    return f"{r.name} / {_run(r)}"
 
 
-def package_details(r: Result) -> str:
+def package_details(r: Result, note: str = "") -> str:
     c = r.packages
-    lines = [f"**{_label(r)}**: {packages_cell(c)}"]
+    lines = [f"**{_label(r)}**: {packages_cell(c)}{note}"]
     if c["different"]:
         lines.append("- different version (pipeline vs reference): "
                      + ", ".join(f"{n} {g} vs {w}" for n, (g, w) in sorted(c["different"].items())))
@@ -486,7 +504,8 @@ def merge(new: list[Result], path: Path) -> list[Result]:
     replaced = {(r.name, r.mode, r.model) for r in new}
     kept = [r for r in old if (r.name, r.mode, r.model) not in replaced]
     order = {n: i for i, n in enumerate(read_repos())}
-    return sorted(kept + new, key=lambda r: (r.mode, r.model, order.get(r.name, 99)))
+    # one repository's rows together: the template first, then each model
+    return sorted(kept + new, key=lambda r: (order.get(r.name, 99), r.name, r.mode != "template", r.model))
 
 
 def main(argv: list[str] | None = None) -> int:

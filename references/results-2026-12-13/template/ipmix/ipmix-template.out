@@ -1,0 +1,18 @@
+
+=== ipmix: https://github.com/hzlsaber/IPMix @ 050bcb6 (template)
+--- ipmix: generated /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ipmix/Dockerfile
+    note: setuptools<70: older code and packages import pkg_resources, which newer setuptools removed
+    note: torch: CPU build (https://download.pytorch.org/whl/cpu). Docker on this machine cannot attach an NVIDIA GPU, or TML_TORCH_BUILD=cpu. On a GPU host, use the CUDA index instead (for example https://download.pytorch.org/whl/cu118)
+    note: installed from imports that no dependency file declares (unpinned, best effort): Pillow cvxpy numpy. Pin them, or remove any that are not real dependencies
+    note: TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1: the code calls torch.load without weights_only (cifar.py:442, imagenet.py:452), and torch unpinned (the newest) loads only weights by default since 2.6, so whole saved models fail to load. This restores the old default: load only files you trust
+    note: code calls CUDA without checking for a GPU (cifar.py:222, cifar.py:223, cifar.py:227 ...): that code needs an NVIDIA GPU (run the container with --gpus all on a GPU host); the rest may run on CPU
+--- ipmix: smoke test in tml-eval/ipmix:template
+python 3.10.22 | torch 2.14.1+cpu | torchvision 0.29.2+cpu | numpy 2.2.6 | Pillow 12.3.0 | cuda available False
+Namespace(dataset='cifar100', data_path='/tmp', mixing_set='/tmp', model='wrn', epochs=100, learning_rate=0.1, batch_size=128, eval_batch_size=1000, momentum=0.9, decay=0.0005, layers=40, widen_factor=4, droprate=0.3, k=3, t=3, no_jsd=False, beta=3, aug_severity=3, save='./result', resume='', evaluate=False, print_freq=50, num_workers=4)
+ipmix augmentation ok: (3, 32, 32)
+model wrn forward ok
+model resnet18 forward ok (KNOWN REPO BUG: num_classes ignored, 100 outputs)
+model resnext29 forward ok
+model densenet forward ok
+training step ok, loss 2.392
+SMOKE OK

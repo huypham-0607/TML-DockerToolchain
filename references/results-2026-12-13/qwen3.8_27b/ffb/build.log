@@ -1,0 +1,340 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.02kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.8-slim
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 3.57kB done
+#4 DONE 0.0s
+
+#5 [ 1/10] FROM docker.io/library/python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f
+#5 resolve docker.io/library/python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f 0.0s done
+#5 DONE 0.0s
+
+#6 [ 2/10] RUN apt-get update && apt-get install -y --no-install-recommends build-essential git libtk8.6     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [ 3/10] WORKDIR /workspace
+#7 CACHED
+
+#8 [ 4/10] RUN pip install "setuptools<70"
+#8 CACHED
+
+#9 [ 5/10] RUN pip install --index-url https://download.pytorch.org/whl/cu116 --extra-index-url https://pypi.org/simple "torch==1.13.1" "torchvision==0.14.1" "torchaudio==0.13.1"
+#9 0.493 Looking in indexes: https://download.pytorch.org/whl/cu116, https://pypi.org/simple
+#9 0.917 Collecting torch==1.13.1
+#9 1.141   Downloading https://download-r2.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp38-cp38-linux_x86_64.whl (1977.9 MB)
+#9 121.8      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 GB 10.8 MB/s eta 0:00:00
+#9 123.0 Collecting torchvision==0.14.1
+#9 123.1   Downloading https://download-r2.pytorch.org/whl/cu116/torchvision-0.14.1%2Bcu116-cp38-cp38-linux_x86_64.whl (24.2 MB)
+#9 125.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.2/24.2 MB 10.2 MB/s eta 0:00:00
+#9 125.8 Collecting torchaudio==0.13.1
+#9 126.0   Downloading https://download-r2.pytorch.org/whl/cu116/torchaudio-0.13.1%2Bcu116-cp38-cp38-linux_x86_64.whl (4.2 MB)
+#9 126.6      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 6.9 MB/s eta 0:00:00
+#9 126.7 Collecting typing-extensions
+#9 126.9   Downloading typing_extensions-4.13.2-py3-none-any.whl (45 kB)
+#9 126.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.8/45.8 kB 3.1 MB/s eta 0:00:00
+#9 127.1 Collecting requests
+#9 127.1   Downloading requests-2.32.4-py3-none-any.whl (64 kB)
+#9 127.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.8/64.8 kB 6.1 MB/s eta 0:00:00
+#9 128.2 Collecting pillow!=8.3.*,>=5.3.0
+#9 128.3   Downloading pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl (4.5 MB)
+#9 129.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 4.9 MB/s eta 0:00:00
+#9 130.7 Collecting numpy
+#9 130.8   Downloading numpy-1.24.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.3 MB)
+#9 132.8      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 11.1 MB/s eta 0:00:00
+#9 133.0 Collecting certifi>=2017.4.17
+#9 133.0   Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#9 133.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 9.0 MB/s eta 0:00:00
+#9 133.2 Collecting idna<4,>=2.5
+#9 133.3   Downloading idna-3.15-py3-none-any.whl (72 kB)
+#9 133.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.3/72.3 kB 8.6 MB/s eta 0:00:00
+#9 133.8 Collecting charset_normalizer<4,>=2
+#9 133.8   Downloading charset_normalizer-3.5.3-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (234 kB)
+#9 133.8      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 234.4/234.4 kB 12.7 MB/s eta 0:00:00
+#9 134.1 Collecting urllib3<3,>=1.21.1
+#9 134.1   Downloading urllib3-2.2.3-py3-none-any.whl (126 kB)
+#9 134.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.3/126.3 kB 12.4 MB/s eta 0:00:00
+#9 134.3 Installing collected packages: urllib3, typing-extensions, pillow, numpy, idna, charset_normalizer, certifi, torch, requests, torchvision, torchaudio
+#9 155.7 Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 idna-3.15 numpy-1.24.4 pillow-10.4.0 requests-2.32.4 torch-1.13.1+cu116 torchaudio-0.13.1+cu116 torchvision-0.14.1+cu116 typing-extensions-4.13.2 urllib3-2.2.3
+#9 155.7 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 156.1 
+#9 156.1 [notice] A new release of pip is available: 23.0.1 -> 25.0.1
+#9 156.1 [notice] To update, run: pip install --upgrade pip
+#9 DONE 156.6s
+
+#10 [ 6/10] RUN pip freeze | grep -iE '^(torch|torchvision|torchaudio)==' > /tmp/torch-constraints.txt
+#10 DONE 0.4s
+
+#11 [ 7/10] COPY requirements.txt /tmp/requirements-src-0.txt
+#11 DONE 0.0s
+
+#12 [ 8/10] RUN grep -viE '^\s*(torch|torchvision|torchaudio)\s*($|[=<>!~;\[])' /tmp/requirements-src-0.txt > /tmp/requirements-0.txt; pip install -r /tmp/requirements-0.txt -c /tmp/torch-constraints.txt
+#12 0.473 Collecting appdirs==1.4.4
+#12 0.581   Downloading appdirs-1.4.4-py2.py3-none-any.whl (9.6 kB)
+#12 0.630 Collecting certifi==2022.12.7
+#12 0.654   Downloading certifi-2022.12.7-py3-none-any.whl (155 kB)
+#12 0.712      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.3/155.3 kB 2.8 MB/s eta 0:00:00
+#12 1.080 Collecting charset-normalizer==3.1.0
+#12 1.108   Downloading charset_normalizer-3.1.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (195 kB)
+#12 1.147      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 195.9/195.9 kB 5.1 MB/s eta 0:00:00
+#12 1.188 Collecting click==8.1.3
+#12 1.208   Downloading click-8.1.3-py3-none-any.whl (96 kB)
+#12 1.228      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 96.6/96.6 kB 5.4 MB/s eta 0:00:00
+#12 1.260 Collecting docker-pycreds==0.4.0
+#12 1.273   Downloading docker_pycreds-0.4.0-py2.py3-none-any.whl (9.0 kB)
+#12 1.312 Collecting gitdb==4.0.10
+#12 1.333   Downloading gitdb-4.0.10-py3-none-any.whl (62 kB)
+#12 1.346      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.7/62.7 kB 4.8 MB/s eta 0:00:00
+#12 1.414 Collecting GitPython==3.1.31
+#12 1.433   Downloading GitPython-3.1.31-py3-none-any.whl (184 kB)
+#12 1.470      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 184.3/184.3 kB 5.3 MB/s eta 0:00:00
+#12 1.525 Collecting idna==3.4
+#12 1.549   Downloading idna-3.4-py3-none-any.whl (61 kB)
+#12 1.561      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.5/61.5 kB 5.7 MB/s eta 0:00:00
+#12 1.614 Collecting joblib==1.2.0
+#12 1.644   Downloading joblib-1.2.0-py3-none-any.whl (297 kB)
+#12 1.709      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 298.0/298.0 kB 4.7 MB/s eta 0:00:00
+#12 1.850 Collecting MarkupSafe==2.0.1
+#12 1.871   Downloading MarkupSafe-2.0.1-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl (30 kB)
+#12 2.439 Collecting numpy==1.24.2
+#12 2.463   Downloading numpy-1.24.2-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.3 MB)
+#12 3.858      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 15.3 MB/s eta 0:00:00
+#12 3.912 Collecting packaging==23.0
+#12 3.928   Downloading packaging-23.0-py3-none-any.whl (42 kB)
+#12 3.931      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.7/42.7 kB 16.9 MB/s eta 0:00:00
+#12 4.269 Collecting pandas==1.5.3
+#12 4.283   Downloading pandas-1.5.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.2 MB)
+#12 4.959      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.2/12.2 MB 18.2 MB/s eta 0:00:00
+#12 4.999 Collecting pathtools==0.1.2
+#12 5.016   Downloading pathtools-0.1.2.tar.gz (11 kB)
+#12 5.020   Preparing metadata (setup.py): started
+#12 5.315   Preparing metadata (setup.py): finished with status 'done'
+#12 5.344 Collecting patsy==0.5.3
+#12 5.359   Downloading patsy-0.5.3-py2.py3-none-any.whl (233 kB)
+#12 5.373      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 233.8/233.8 kB 18.0 MB/s eta 0:00:00
+#12 5.739 Collecting Pillow==9.4.0
+#12 5.768   Downloading Pillow-9.4.0-cp38-cp38-manylinux_2_28_x86_64.whl (3.4 MB)
+#12 5.934      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 20.6 MB/s eta 0:00:00
+#12 5.937 Requirement already satisfied: pip==23.0.1 in /usr/local/lib/python3.8/site-packages (from -r /tmp/requirements-0.txt (line 17)) (23.0.1)
+#12 6.260 Collecting protobuf==4.22.1
+#12 6.279   Downloading protobuf-4.22.1-cp37-abi3-manylinux2014_x86_64.whl (302 kB)
+#12 6.296      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 302.4/302.4 kB 24.7 MB/s eta 0:00:00
+#12 6.436 Collecting psutil==5.9.4
+#12 6.456   Downloading psutil-5.9.4-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (280 kB)
+#12 6.471      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 280.2/280.2 kB 20.5 MB/s eta 0:00:00
+#12 6.505 Collecting python-dateutil==2.8.2
+#12 6.530   Downloading python_dateutil-2.8.2-py2.py3-none-any.whl (247 kB)
+#12 6.542      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 247.7/247.7 kB 24.1 MB/s eta 0:00:00
+#12 6.607 Collecting pytz==2022.7.1
+#12 6.629   Downloading pytz-2022.7.1-py2.py3-none-any.whl (499 kB)
+#12 6.654      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 499.4/499.4 kB 21.1 MB/s eta 0:00:00
+#12 6.730 Collecting PyYAML==6.0
+#12 6.752   Downloading PyYAML-6.0-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl (701 kB)
+#12 6.789      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 701.2/701.2 kB 19.8 MB/s eta 0:00:00
+#12 7.234 Collecting pyzmq==24.0.1
+#12 7.258   Downloading pyzmq-24.0.1-cp38-cp38-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.1 MB)
+#12 7.318      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 19.0 MB/s eta 0:00:00
+#12 7.363 Collecting requests==2.28.2
+#12 7.382   Downloading requests-2.28.2-py3-none-any.whl (62 kB)
+#12 7.388      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.8/62.8 kB 25.5 MB/s eta 0:00:00
+#12 7.547 Collecting scikit-learn==1.2.2
+#12 7.570   Downloading scikit_learn-1.2.2-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (9.8 MB)
+#12 8.058      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.8/9.8 MB 20.1 MB/s eta 0:00:00
+#12 8.340 Collecting scipy==1.10.1
+#12 8.361   Downloading scipy-1.10.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (34.5 MB)
+#12 10.33      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.5/34.5 MB 18.4 MB/s eta 0:00:00
+#12 10.46 Collecting sentry-sdk==1.17.0
+#12 10.48   Downloading sentry_sdk-1.17.0-py2.py3-none-any.whl (189 kB)
+#12 10.50      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 189.1/189.1 kB 10.5 MB/s eta 0:00:00
+#12 10.60 Collecting setproctitle==1.3.2
+#12 10.63   Downloading setproctitle-1.3.2-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (31 kB)
+#12 10.83 Collecting setuptools==65.6.3
+#12 10.84   Downloading setuptools-65.6.3-py3-none-any.whl (1.2 MB)
+#12 10.89      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 26.2 MB/s eta 0:00:00
+#12 10.92 Collecting six==1.16.0
+#12 10.93   Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
+#12 10.95 Collecting smmap==5.0.0
+#12 10.96   Downloading smmap-5.0.0-py3-none-any.whl (24 kB)
+#12 11.05 Collecting statsmodels==0.13.5
+#12 11.06   Downloading statsmodels-0.13.5-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (9.9 MB)
+#12 11.54      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 20.5 MB/s eta 0:00:00
+#12 11.58 Collecting tabulate==0.9.0
+#12 11.60   Downloading tabulate-0.9.0-py3-none-any.whl (35 kB)
+#12 11.63 Collecting threadpoolctl==3.1.0
+#12 11.66   Downloading threadpoolctl-3.1.0-py3-none-any.whl (14 kB)
+#12 11.69 Collecting typing_extensions==4.5.0
+#12 11.71   Downloading typing_extensions-4.5.0-py3-none-any.whl (27 kB)
+#12 11.76 Collecting urllib3==1.26.15
+#12 11.78   Downloading urllib3-1.26.15-py2.py3-none-any.whl (140 kB)
+#12 11.78      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.9/140.9 kB 29.0 MB/s eta 0:00:00
+#12 11.93 Collecting wandb==0.14.0
+#12 11.95   Downloading wandb-0.14.0-py3-none-any.whl (2.0 MB)
+#12 12.03      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 25.0 MB/s eta 0:00:00
+#12 12.08 Collecting wheel==0.38.4
+#12 12.09   Downloading wheel-0.38.4-py3-none-any.whl (36 kB)
+#12 12.11 Collecting zmq==0.0.0
+#12 12.12   Downloading zmq-0.0.0.zip (2.2 kB)
+#12 12.12   Preparing metadata (setup.py): started
+#12 12.22   Preparing metadata (setup.py): finished with status 'done'
+#12 12.47 Building wheels for collected packages: pathtools, zmq
+#12 12.48   Building wheel for pathtools (setup.py): started
+#12 12.70   Building wheel for pathtools (setup.py): finished with status 'done'
+#12 12.70   Created wheel for pathtools: filename=pathtools-0.1.2-py3-none-any.whl size=8807 sha256=9fb8a20af84e9a4bdf3f8faa72900825509a3dc1d2267a79e8b4f910a1026756
+#12 12.70   Stored in directory: /tmp/pip-ephem-wheel-cache-ajd19cpn/wheels/4c/8e/7e/72fbc243e1aeecae64a96875432e70d4e92f3d2d18123be004
+#12 12.70   Building wheel for zmq (setup.py): started
+#12 12.83   Building wheel for zmq (setup.py): finished with status 'done'
+#12 12.83   Created wheel for zmq: filename=zmq-0.0.0-py3-none-any.whl size=1275 sha256=29e7c12fee93478a15b6c412360460669c2573a67aecd2689948f5cc685a8bc3
+#12 12.83   Stored in directory: /tmp/pip-ephem-wheel-cache-ajd19cpn/wheels/3d/9b/51/ce9258d99aa48f7d809437392742f760d9ce7537079f5be719
+#12 12.83 Successfully built pathtools zmq
+#12 13.01 Installing collected packages: pytz, pathtools, appdirs, wheel, urllib3, typing_extensions, threadpoolctl, tabulate, smmap, six, setuptools, setproctitle, pyzmq, PyYAML, psutil, protobuf, Pillow, packaging, numpy, MarkupSafe, joblib, idna, click, charset-normalizer, certifi, zmq, sentry-sdk, scipy, requests, python-dateutil, patsy, gitdb, docker-pycreds, scikit-learn, pandas, GitPython, wandb, statsmodels
+#12 13.07   Attempting uninstall: wheel
+#12 13.07     Found existing installation: wheel 0.44.0
+#12 13.08     Uninstalling wheel-0.44.0:
+#12 13.09       Successfully uninstalled wheel-0.44.0
+#12 13.10   Attempting uninstall: urllib3
+#12 13.10     Found existing installation: urllib3 2.2.3
+#12 13.11     Uninstalling urllib3-2.2.3:
+#12 13.12       Successfully uninstalled urllib3-2.2.3
+#12 13.15   Attempting uninstall: typing_extensions
+#12 13.15     Found existing installation: typing_extensions 4.13.2
+#12 13.15     Uninstalling typing_extensions-4.13.2:
+#12 13.18       Successfully uninstalled typing_extensions-4.13.2
+#12 13.22   Attempting uninstall: setuptools
+#12 13.22     Found existing installation: setuptools 57.5.0
+#12 13.23     Uninstalling setuptools-57.5.0:
+#12 13.29       Successfully uninstalled setuptools-57.5.0
+#12 13.81   Attempting uninstall: Pillow
+#12 13.81     Found existing installation: pillow 10.4.0
+#12 13.82     Uninstalling pillow-10.4.0:
+#12 13.86       Successfully uninstalled pillow-10.4.0
+#12 14.01   Attempting uninstall: numpy
+#12 14.01     Found existing installation: numpy 1.24.4
+#12 14.08     Uninstalling numpy-1.24.4:
+#12 14.30       Successfully uninstalled numpy-1.24.4
+#12 15.46   Attempting uninstall: idna
+#12 15.46     Found existing installation: idna 3.15
+#12 15.47     Uninstalling idna-3.15:
+#12 15.47       Successfully uninstalled idna-3.15
+#12 15.55   Attempting uninstall: charset-normalizer
+#12 15.55     Found existing installation: charset-normalizer 3.5.3
+#12 15.55     Uninstalling charset-normalizer-3.5.3:
+#12 15.55       Successfully uninstalled charset-normalizer-3.5.3
+#12 15.57   Attempting uninstall: certifi
+#12 15.57     Found existing installation: certifi 2026.11.20
+#12 15.57     Uninstalling certifi-2026.11.20:
+#12 15.57       Successfully uninstalled certifi-2026.11.20
+#12 17.31   Attempting uninstall: requests
+#12 17.31     Found existing installation: requests 2.32.4
+#12 17.31     Uninstalling requests-2.32.4:
+#12 17.31       Successfully uninstalled requests-2.32.4
+#12 22.27 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#12 22.27 Successfully installed GitPython-3.1.31 MarkupSafe-2.0.1 Pillow-9.4.0 PyYAML-6.0 appdirs-1.4.4 certifi-2022.12.7 charset-normalizer-3.1.0 click-8.1.3 docker-pycreds-0.4.0 gitdb-4.0.10 idna-3.4 joblib-1.2.0 numpy-1.24.2 packaging-23.0 pandas-1.5.3 pathtools-0.1.2 patsy-0.5.3 protobuf-4.22.1 psutil-5.9.4 python-dateutil-2.8.2 pytz-2022.7.1 pyzmq-24.0.1 requests-2.28.2 scikit-learn-1.2.2 scipy-1.10.1 sentry-sdk-1.17.0 setproctitle-1.3.2 setuptools-65.6.3 six-1.16.0 smmap-5.0.0 statsmodels-0.13.5 tabulate-0.9.0 threadpoolctl-3.1.0 typing_extensions-4.5.0 urllib3-1.26.15 wandb-0.14.0 wheel-0.38.4 zmq-0.0.0
+#12 22.40 
+#12 22.40 [notice] A new release of pip is available: 23.0.1 -> 25.0.1
+#12 22.40 [notice] To update, run: pip install --upgrade pip
+#12 DONE 22.9s
+
+#13 [ 9/10] RUN for p in folktables matplotlib seaborn; do pip install "$p" -c /tmp/torch-constraints.txt || echo "could not install $p (guessed from imports)"; done
+#13 0.441 Collecting folktables
+#13 0.529   Downloading folktables-0.0.12-py3-none-any.whl (17 kB)
+#13 0.536 Requirement already satisfied: requests in /usr/local/lib/python3.8/site-packages (from folktables) (2.28.2)
+#13 0.536 Requirement already satisfied: pandas in /usr/local/lib/python3.8/site-packages (from folktables) (1.5.3)
+#13 0.536 Requirement already satisfied: numpy in /usr/local/lib/python3.8/site-packages (from folktables) (1.24.2)
+#13 0.537 Requirement already satisfied: scikit-learn in /usr/local/lib/python3.8/site-packages (from folktables) (1.2.2)
+#13 0.543 Requirement already satisfied: python-dateutil>=2.8.1 in /usr/local/lib/python3.8/site-packages (from pandas->folktables) (2.8.2)
+#13 0.544 Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.8/site-packages (from pandas->folktables) (2022.7.1)
+#13 0.548 Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.8/site-packages (from requests->folktables) (2022.12.7)
+#13 0.548 Requirement already satisfied: charset-normalizer<4,>=2 in /usr/local/lib/python3.8/site-packages (from requests->folktables) (3.1.0)
+#13 0.548 Requirement already satisfied: urllib3<1.27,>=1.21.1 in /usr/local/lib/python3.8/site-packages (from requests->folktables) (1.26.15)
+#13 0.549 Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.8/site-packages (from requests->folktables) (3.4)
+#13 0.567 Requirement already satisfied: joblib>=1.1.1 in /usr/local/lib/python3.8/site-packages (from scikit-learn->folktables) (1.2.0)
+#13 0.568 Requirement already satisfied: scipy>=1.3.2 in /usr/local/lib/python3.8/site-packages (from scikit-learn->folktables) (1.10.1)
+#13 0.568 Requirement already satisfied: threadpoolctl>=2.0.0 in /usr/local/lib/python3.8/site-packages (from scikit-learn->folktables) (3.1.0)
+#13 0.572 Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.8/site-packages (from python-dateutil>=2.8.1->pandas->folktables) (1.16.0)
+#13 0.682 Installing collected packages: folktables
+#13 0.700 Successfully installed folktables-0.0.12
+#13 0.700 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#13 0.810 
+#13 0.810 [notice] A new release of pip is available: 23.0.1 -> 25.0.1
+#13 0.810 [notice] To update, run: pip install --upgrade pip
+#13 1.379 Collecting matplotlib
+#13 1.449   Downloading matplotlib-3.7.5-cp38-cp38-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (9.2 MB)
+#13 2.279      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 11.1 MB/s eta 0:00:00
+#13 2.572 Collecting fonttools>=4.22.0
+#13 2.585   Downloading fonttools-4.57.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.7 MB)
+#13 3.022      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 10.8 MB/s eta 0:00:00
+#13 3.029 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.8/site-packages (from matplotlib) (23.0)
+#13 3.081 Collecting pyparsing>=2.3.1
+#13 3.098   Downloading pyparsing-3.1.4-py3-none-any.whl (104 kB)
+#13 3.103      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 104.1/104.1 kB 27.4 MB/s eta 0:00:00
+#13 3.126 Collecting cycler>=0.10
+#13 3.142   Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#13 3.144 Requirement already satisfied: python-dateutil>=2.7 in /usr/local/lib/python3.8/site-packages (from matplotlib) (2.8.2)
+#13 3.144 Requirement already satisfied: pillow>=6.2.0 in /usr/local/lib/python3.8/site-packages (from matplotlib) (9.4.0)
+#13 3.144 Requirement already satisfied: numpy<2,>=1.20 in /usr/local/lib/python3.8/site-packages (from matplotlib) (1.24.2)
+#13 3.192 Collecting importlib-resources>=3.2.0
+#13 3.215   Downloading importlib_resources-6.4.5-py3-none-any.whl (36 kB)
+#13 3.339 Collecting contourpy>=1.0.1
+#13 3.365   Downloading contourpy-1.1.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (301 kB)
+#13 3.386      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 301.1/301.1 kB 15.1 MB/s eta 0:00:00
+#13 3.587 Collecting kiwisolver>=1.0.1
+#13 3.602   Downloading kiwisolver-1.4.7-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl (1.2 MB)
+#13 3.701      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 12.0 MB/s eta 0:00:00
+#13 3.794 Collecting zipp>=3.1.0
+#13 3.809   Downloading zipp-3.20.2-py3-none-any.whl (9.2 kB)
+#13 3.823 Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.8/site-packages (from python-dateutil>=2.7->matplotlib) (1.16.0)
+#13 4.029 Installing collected packages: zipp, pyparsing, kiwisolver, fonttools, cycler, contourpy, importlib-resources, matplotlib
+#13 5.322 Successfully installed contourpy-1.1.1 cycler-0.12.1 fonttools-4.57.0 importlib-resources-6.4.5 kiwisolver-1.4.7 matplotlib-3.7.5 pyparsing-3.1.4 zipp-3.20.2
+#13 5.323 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#13 5.446 
+#13 5.446 [notice] A new release of pip is available: 23.0.1 -> 25.0.1
+#13 5.446 [notice] To update, run: pip install --upgrade pip
+#13 5.892 Collecting seaborn
+#13 5.970   Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+#13 6.030      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 294.9/294.9 kB 4.9 MB/s eta 0:00:00
+#13 6.060 Requirement already satisfied: numpy!=1.24.0,>=1.20 in /usr/local/lib/python3.8/site-packages (from seaborn) (1.24.2)
+#13 6.060 Requirement already satisfied: pandas>=1.2 in /usr/local/lib/python3.8/site-packages (from seaborn) (1.5.3)
+#13 6.060 Requirement already satisfied: matplotlib!=3.6.1,>=3.4 in /usr/local/lib/python3.8/site-packages (from seaborn) (3.7.5)
+#13 6.066 Requirement already satisfied: fonttools>=4.22.0 in /usr/local/lib/python3.8/site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (4.57.0)
+#13 6.066 Requirement already satisfied: kiwisolver>=1.0.1 in /usr/local/lib/python3.8/site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (1.4.7)
+#13 6.066 Requirement already satisfied: cycler>=0.10 in /usr/local/lib/python3.8/site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (0.12.1)
+#13 6.067 Requirement already satisfied: pyparsing>=2.3.1 in /usr/local/lib/python3.8/site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (3.1.4)
+#13 6.067 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.8/site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (23.0)
+#13 6.068 Requirement already satisfied: contourpy>=1.0.1 in /usr/local/lib/python3.8/site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (1.1.1)
+#13 6.068 Requirement already satisfied: python-dateutil>=2.7 in /usr/local/lib/python3.8/site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (2.8.2)
+#13 6.069 Requirement already satisfied: importlib-resources>=3.2.0 in /usr/local/lib/python3.8/site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (6.4.5)
+#13 6.070 Requirement already satisfied: pillow>=6.2.0 in /usr/local/lib/python3.8/site-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (9.4.0)
+#13 6.075 Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.8/site-packages (from pandas>=1.2->seaborn) (2022.7.1)
+#13 6.117 Requirement already satisfied: zipp>=3.1.0 in /usr/local/lib/python3.8/site-packages (from importlib-resources>=3.2.0->matplotlib!=3.6.1,>=3.4->seaborn) (3.20.2)
+#13 6.127 Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.8/site-packages (from python-dateutil>=2.7->matplotlib!=3.6.1,>=3.4->seaborn) (1.16.0)
+#13 6.264 Installing collected packages: seaborn
+#13 6.371 Successfully installed seaborn-0.13.2
+#13 6.371 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#13 6.487 
+#13 6.487 [notice] A new release of pip is available: 23.0.1 -> 25.0.1
+#13 6.487 [notice] To update, run: pip install --upgrade pip
+#13 DONE 6.6s
+
+#14 [10/10] COPY . /workspace
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 104.6s done
+#15 exporting manifest sha256:af665c7b50a31de695653dd28d068993d8b4c72a88be17aa82f855320f3e1a98 done
+#15 exporting config sha256:610a657bb344ec779d9baf4a8c8978564fa6981cf62ea7089d59586248f3a8da done
+#15 exporting attestation manifest sha256:5b0f96ed3a4e4f1f126fa2b7317a611928b5a1bcd7e318cc4cb63bb5f9b787bf done
+#15 exporting manifest list sha256:2f7ec8de079c430850551eb4e827ff2619fb58bf0f74e62aef8d11cb9c4d641d done
+#15 naming to docker.io/tml/ffb:cu116 done
+#15 unpacking to docker.io/tml/ffb:cu116
+#15 unpacking to docker.io/tml/ffb:cu116 25.5s done
+#15 DONE 130.1s

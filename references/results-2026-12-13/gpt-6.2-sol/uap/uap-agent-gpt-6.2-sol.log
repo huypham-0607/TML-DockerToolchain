@@ -1,0 +1,1597 @@
+PROMPT: Containerize the repository at /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap so that its code can run. At the end, show the final Dockerfile you used.
+step limit: 150
+
+[     6s] round 1 CALLS inspect_repo({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap", "search": false})
+[     6s]   <- inspect_repo:
+{
+ "root": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap",
+ "primary_language": "Python",
+ "languages": {
+  "Python": 40
+ },
+ "total_files": 48,
+ "tree": "uap/\n\u251c\u2500\u2500 model_ext/\n\u2502   \u2514\u2500\u2500 test_model_extrac_adv_softlabel.py\n\u251c\u2500\u2500 models/\n\u2502   \u251c\u2500\u2500 __init__.py\n\u2502   \u251c\u2500\u2500 densenet.py\n\u2502   \u251c\u2500\u2500 dla.py\n\u2502   \u251c\u2500\u2500 dla_simple.py\n\u2502   \u251c\u2500\u2500 dpn.py\n\u2502   \u251c\u2500\u2500 efficientnet.py\n\u2502   \u251c\u2500\u2500 googlenet.py\n\u2502   \u251c\u2500\u2500 lenet.py\n\u2502   \u251c\u2500\u2500 mobilenet.py\n\u2502   \u251c\u2500\u2500 mobilenetv2.py\n\u2502   \u251c\u2500\u2500 pnasnet.py\n\u2502   \u251c\u2500\u2500 preact_resnet.py\n\u2502   \u251c\u2500\u2500 regnet.py\n\u2502   \u251c\u2500\u2500 resnet.py\n\u2502   \u251c\u2500\u2500 resnext.py\n\u2502   \u251c\u2500\u2500 senet.py\n\u2502   \u251c\u2500\u2500 shufflenet.py\n\u2502   \u251c\u2500\u2500 shufflenetv2.py\n\u2502   \u2514\u2500\u2500 vgg.py\n\u251c\u2500\u2500 preparation/\n\u2502   \u251c\u2500\u2500 embedding.py\n\u2502   \u251c\u2500\u2500 model_ext_2.py\n\u2502   \u251c\u2500\u2500 model_extrac_adv_softlabel.py\n\u2502   \u251c\u2500\u2500 model_extraction_cifar10.py\n\u2502   \u251c\u2500\u2500 normal_adversarial_generation.py\n\u2502   \u251c\u2500\u2500 simple_extraction_cifar10.py\n\u2502   \u251c\u2500\u2500 test_model_extrac_adv_softlabel.py\n\u2502   \u2514\u2500\u2500 uap.py\n\u251c\u2500\u2500 runs/\n\u2502   \u251c\u2500\u2500 resnet18_ext_sub1/\n\u2502   \u2502   \u2514\u2500\u2500 Wednesday_20_March_2024_00h_02m_17s/\n\u2502   \u2514\u2500\u2500 resnet18_extract/\n\u2502       \u251c\u2500\u2500 Wednesday_20_March_2024_00h_22m_00s/\n\u2502       \u251c\u2500\u2500 Wednesday_20_March_2024_00h_24m_18s/\n\u2502       \u251c\u2500\u2500 Wednesday_20_March_2024_00h_30m_46s/\n\u2502       \u2514\u2500\u2500 Wednesday_20_March_2024_00h_45m_20s/\n\u251c\u2500\u2500 train/\n\u2502   \u251c\u2500\u2500 model_structure.py\n\u2502   \u251c\u2500\u2500 split_subtrain.py\n\u2502   \u251c\u2500\u2500 train_cifar10.py\n\u2502   \u251c\u2500\u2500 train_cifar10_multilabel.py\n\u2502   \u2514\u2500\u2500 train_some_models.py\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 encoder.py\n\u251c\u2500\u2500 encoder_training.py\n\u251c\u2500\u2500 encoder_trainingdata_preparation.py\n\u251c\u2500\u2500 fingerprint_point_selection.py\n\u251c\u2500\u2500 main.py\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 requirements.txt\n\u251c\u2500\u2500 test.py\n\u2514\u2500\u2500 utils.py",
+ "important_files": {
+  "dependencies": [
+   "requirements.txt"
+  ],
+  "documentation": [
+   "README.md"
+  ],
+  "entry_points": [
+   "main.py",
+   "test.py",
+   "train/train_cifar10.py",
+   "train/train_cifar10_multilabel.py",
+   "train/train_some_models.py"
+  ]
+ },
+ "existing_docker": {
+  "present": false,
+  "dockerfiles": [],
+  "compose": [],
+  "apptainer": []
+ },
+ "large_files": [],
+ "dependency_files": [
+  "requirements.txt"
+ ],
+ "python_requires": [],
+ "packages": {
+  "adversarial-robustness-toolbox": "1.17.1",
+  "art": "6.1",
+  "matplotlib": "3.7.5",
+  "numpy": "1.24.3",
+  "pillow": "10.1.0",
+  "scikit-learn": "1.3.2",
+  "torch": "2.2.0",
+  "torchvision": "0.16.0",
+  "tqdm": "4.66.1"
+ },
+ "conda_channels": [],
+ "index_urls": [],
+ "install_commands": [
+  "pip install -r requirements.txt"
+ ],
+ "setup_sections": [
+  "README.md > Prerequisites",
+  "README.md > Encoder Training"
+ ],
+ "search_results": [],
+ "environment": {
+  "python": {
+   "value": "3.10",
+   "confidence": 0.4,
+   "constraints": [
+    ">=3.6",
+    ">=3.8,<=3.12"
+   ],
+   "conflict": false
+  },
+  "cuda": {
+   "value": "12.1",
+   "confidence": 0.3,
+   "constraints": [],
+   "conflict": false
+  },
+  "cudnn": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  },
+  "torch": {
+   "value": "2.2.0",
+   "confidence": 0.9,
+   "constraints": [],
+   "conflict": false
+  }
+ },
+ "frameworks": [
+  "torch"
+ ],
+ "third_party_imports": [
+  "PIL",
+  "art",
+  "matplotlib",
+  "numpy",
+  "sklearn",
+  "torch",
+  "torchvision",
+  "tqdm"
+ ],
+ "imports_itself_as": "uap",
+ "gpu": {
+  "uses_cuda": true,
+  "gpu_required": true,
+  "needs_nvcc": false,
+  "hardcoded_cuda": [
+   "encoder_training.py:58",
+   "encoder_training.py:103",
+   "encoder_trainingdata_preparation.py:62",
+   "encoder_trainingdata_preparation.py:63",
+   "main.py:36",
+   "main.py:136",
+   "main.py:222",
+   "test.py:36",
+   "test.py:136",
+   "utils.py:148"
+  ]
+ },
+ "warnings": [
+  "CUDA is used without an availability check in 50 place(s) (e.g. .cuda() / device='cuda'); the code will likely fail on a machine without a GPU"
+ ]
+}
+[    11s] round 2 CALLS ls({"path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap"})
+[    11s] round 2 CALLS generate_dockerfile({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap"})
+[    11s]   <- ls:
+['/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/.git/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/.gitignore', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/README.md', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/__pycache__/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/encoder.py', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/encoder_training.py', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/encoder_trainingdata_preparation.py', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/fingerprint_point_selection.py', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/main.py', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/model_ext/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/requirements.txt', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/runs/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/test.py', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/utils.py']
+[    11s]   <- generate_dockerfile:
+{
+ "dockerfile": "FROM python:3.10-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install \"setuptools<70\"\nRUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \"torch==2.2.0\" \"torchvision==0.17.*\"\nRUN pip freeze | grep -iE '^(torch|torchvision|torchaudio)==' > /tmp/torch-constraints.txt\nRUN printf '%s\\n' 'adversarial_robustness_toolbox==1.17.1' 'matplotlib==3.7.5' 'numpy==1.24.3' 'Pillow==10.2.0' 'scikit_learn==1.3.2' 'torch==2.2.0' 'torchvision==0.16.0' 'tqdm==4.66.1' > /tmp/requirements-src-0.txt\nRUN grep -viE '^\\s*(torch|torchvision|torchaudio)\\s*($|[=<>!~;\\[])' /tmp/requirements-src-0.txt > /tmp/requirements-0.txt; pip install -r /tmp/requirements-0.txt -c /tmp/torch-constraints.txt\nCOPY . /workspace/uap\nWORKDIR /workspace/uap\nENV PYTHONPATH=/workspace:/workspace/uap\nCMD [\"bash\"]\n",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/uap/Dockerfile",
+ "notes": [
+  "torchvision==0.16.0 does not work with torch==2.2.0: changed to torchvision==0.17.*",
+  "setuptools<70: older code and packages import pkg_resources, which newer setuptools removed",
+  "torch: CPU build (https://download.pytorch.org/whl/cpu). Docker on this machine cannot attach an NVIDIA GPU, or TML_TORCH_BUILD=cpu. On a GPU host, use the CUDA index instead (for example https://download.pytorch.org/whl/cu118)",
+  "requirements.txt: pillow is listed 2 times (10.1.0, 10.2.0): kept 10.2.0",
+  "requirements.txt: scikit-learn is listed 2 times (1.3.2, 1.3.0): kept 1.3.2",
+  "requirements.txt: adversarial-robustness-toolbox and art both install the module `art`: dropped art, kept adversarial-robustness-toolbox",
+  "the code imports the repository itself as the package `uap`: copied to /workspace/uap, with /workspace and /workspace/uap on PYTHONPATH",
+  "code calls CUDA without checking for a GPU (encoder_training.py:58, encoder_training.py:103, encoder_trainingdata_preparation.py:62 ...): that code needs an NVIDIA GPU (run the container with --gpus all on a GPU host); the rest may run on CPU"
+ ]
+}
+[    18s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/README.md", "offset": 0, "limit": 200})
+[    18s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/encoder.py", "offset": 0, "limit": 180})
+[    18s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/requirements.txt", "offset": 0, "limit": 100})
+[    18s] round 3 CALLS grep({"pattern": ".cuda(", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap", "glob": "*.py", "output_mode": "files_with_matches", "max_count": null})
+[    18s]   <- read_file:
+@@ lines 1-63 of 63 @@
+# UAP
+
+This repo is implementation of CVPR 2022 paper ["Fingerprinting Deep Neural Networks Globally via Universal Adversarial Perturbations"](https://ieeexplore.ieee.org/document/9879052)
+
+## Prerequisites
+
+We provide the dependency file of our experimental environment, you can install all dependencies by creating a new anaconda virtual environment and running `pip install -r requirements.txt`
+
+## Directory Structure
+```
+.
+├── encoder.py
+├── encoder_trainingdata_preparation.py
+├── encoder_training.py
+├── fingerprint_point_selection.py
+├── main.py
+├── model_ext
+│   └── test_model_extrac_adv_softlabel.py
+├── preparation
+│   ├── embedding.py
+│   ├── model_ext_2.py
+│   ├── model_extrac_adv_softlabel.py
+│   ├── model_extraction_cifar10.py
+│   ├── normal_adversarial_generation.py
+│   ├── simple_extraction_cifar10.py
+│   ├── test_model_extrac_adv_softlabel.py
+│   └── uap.py
+├── README.md
+├── test.py
+├── train
+│   ├── model_structure.py
+│   ├── split_subtrain.py
+│   ├── train_cifar10_multilabel.py
+│   ├── train_cifar10.py
+│   └── train_some_models.py
+└── utils.py
+```
+
+## Run
+### Model Preparation
+* train_cifar10.py: Train Victim model
+* model_extrac_adv_softlabel: Train piracy models
+* train_some_models.py: Train homo models
+
+### Fingerprint Generation
+* embedding: Gain dataset for fingerprint
+* uap: Generate universal adversarial pertubation
+
+### Encoder Training
+* main: Train and test of framework
+
+
+## Citation
+Please cite this work if you find it useful:
+```bibtex
+@inproceedings{peng2022fingerprinting,
+  title={Fingerprinting deep neural networks globally via universal adversarial perturbations},
+  author={Peng, Zirui and Li, Shaofeng and Chen, Guoxing and Zhang, Cheng and Zhu, Haojin and Xue, Minhui},
+  booktitle={Proceedings of the IEEE/CVF conference on computer vision and pattern recognition},
+  pages={13430--13439},
+  year={2022}
+}
+```
+[    18s]   <- read_file:
+@@ lines 1-11 of 11 @@
+adversarial_robustness_toolbox==1.17.1
+art==6.1
+matplotlib==3.7.5
+numpy==1.24.3
+Pillow==10.1.0
+Pillow==10.2.0
+scikit_learn==1.3.2
+scikit_learn==1.3.0
+torch==2.2.0
+torchvision==0.16.0
+tqdm==4.66.1
+[    18s]   <- read_file:
+@@ lines 1-35 of 35 @@
+import torch
+import torchvision
+import torchvision.transforms as transforms
+import os
+import numpy as np
+import torch.nn as nn
+from torch import optim
+import copy
+from tqdm import tqdm
+import pickle
+from torch.utils.data import Dataset
+from torch.utils.data import DataLoader
+import torch.nn.functional as F
+import os
+
+class classifier(nn.Module):
+        def __init__(self, input_channel):
+                super(classifier, self).__init__()
+                self.fc1 = nn.Linear(input_channel, 50)
+                self.fc2 = nn.Linear(50,20) 
+                self.fc3 = nn.Linear(20, 4)
+
+        def forward(self, x):
+                x = F.relu(self.fc1(x))
+                x = F.relu(self.fc2(x))
+                x = self.fc3(x)
+                return x
+            
+        def feature(self,x):
+                x = F.relu(self.fc1(x))
+                x = F.relu(self.fc2(x))
+                return x
+
+
+
+[    18s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/encoder_trainingdata_preparation.py
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/model_extraction_cifar10.py
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/uap.py
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/model_structure.py
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/train_cifar10.py
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/utils.py
+[    24s] round 4 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap", "dockerfile": "FROM python:3.10-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install \"setuptools<70\"\nRUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \\\n    \"torch==2.2.0+cpu\" \"torchvision==0.17.0+cpu\"\nRUN pip install adversarial-robustness-toolbox==1.17.1 matplotlib==3.7.5 numpy==1.24.3 \\\n    Pillow==10.2.0 scikit-learn==1.3.2 tqdm==4.66.1\nCOPY . /workspace/uap\nWORKDIR /workspace/uap\nENV PYTHONPATH=/workspace:/workspace/uap\nCMD [\"bash\"]\n", "tag": "tml/uap:latest"})
+[   138s]   <- build_image:
+{
+ "success": true,
+ "image": "tml/uap:latest",
+ "exit_code": 0,
+ "log_tail": ".1\n#10 15.24   Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)\n#10 15.26      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 126.4/126.4 kB 6.7 MB/s eta 0:00:00\n#10 15.73 Collecting fonttools>=4.22.0\n#10 15.77   Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)\n#10 16.43      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 5.3/5.3 MB 7.9 MB/s eta 0:00:00\n#10 16.65 Collecting contourpy>=1.0.1\n#10 16.70   Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)\n#10 16.75      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 325.0/325.0 kB 6.4 MB/s eta 0:00:00\n#10 16.75 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from matplotlib==3.7.5) (26.3)\n#10 16.82 Collecting python-dateutil>=2.7\n#10 16.87   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)\n#10 16.87      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 94.7/94.7 kB 12.8 MB/s eta 0:00:00\n#10 16.90 Collecting cycler>=0.10\n#10 16.92   Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)\n#10 17.05 Collecting kiwisolver>=1.0.1\n#10 17.07   Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)\n#10 17.15      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.6/1.6 MB 20.3 MB/s eta 0:00:00\n#10 17.24 Collecting threadpoolctl>=2.0.0\n#10 17.25   Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)\n#10 17.29 Collecting joblib>=1.1.1\n#10 17.34   Downloading joblib-1.6.0-py3-none-any.whl (306 kB)\n#10 17.36      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 306.1/306.1 kB 14.3 MB/s eta 0:00:00\n#10 17.45 Collecting cloudpickle>=3.0\n#10 17.48   Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)\n#10 17.54 Collecting tzdata\n#10 17.59   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)\n#10 17.62      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 348.2/348.2 kB 9.7 MB/s eta 0:00:00\n#10 17.89 Installing collected packages: tzdata, tqdm, threadpoolctl, six, pyparsing, Pillow, numpy, kiwisolver, fonttools, cycler, cloudpickle, scipy, python-dateutil, joblib, contourpy, scikit-learn, matplotlib, adversarial-robustness-toolbox\n#10 18.01   Attempting uninstall: Pillow\n#10 18.01     Found existing installation: pillow 12.3.0\n#10 18.02     Uninstalling pillow-12.3.0:\n#10 18.07       Successfully uninstalled pillow-12.3.0\n#10 18.22   Attempting uninstall: numpy\n#10 18.22     Found existing installation: numpy 2.2.6\n#10 18.29     Uninstalling numpy-2.2.6:\n#10 18.64       Successfully uninstalled numpy-2.2.6\n#10 24.44 Successfully installed Pillow-10.2.0 adversarial-robustness-toolbox-1.17.1 cloudpickle-3.1.3 contourpy-1.3.2 cycler-0.12.1 fonttools-4.65.0 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.7.5 numpy-1.24.3 pyparsing-3.3.3 python-dateutil-3.0.0 scikit-learn-1.3.2 scipy-1.15.3 six-1.17.0 threadpoolctl-3.8.0 tqdm-4.66.1 tzdata-2026.6\n#10 24.44 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n#10 24.61 \n#10 24.61 [notice] A new release of pip is available: 23.0.1 -> 26.3.1\n#10 24.61 [notice] To update, run: pip install --upgrade pip\n#10 DONE 24.9s\n\n#11 [7/8] COPY . /workspace/uap\n#11 DONE 0.2s\n\n#12 [8/8] WORKDIR /workspace/uap\n#12 DONE 0.0s\n\n#13 exporting to image\n#13 exporting layers\n#13 exporting layers 25.7s done\n#13 exporting manifest sha256:e021e7ba9b782cb7da5d7bac1a1c8f468f7667c7ab2e84982d855b3d4ca211fa 0.0s done\n#13 exporting config sha256:5f47d0aa99ad358aee5c5409f2634e139146ec8c1bc37ed26a8452c39f758aba done\n#13 exporting attestation manifest sha256:69fa2b4ad15e06fea777ac57b638a1c36b0620c99476e668c304fc95ac83826b done\n#13 exporting manifest list sha256:5771dde229de6434936b8a3b5fab7e4bf13df58ca62eb323de07eeeaff873c26 done\n#13 naming to docker.io/tml/uap:latest done\n#13 unpacking to docker.io/tml/uap:latest\n#13 unpacking to docker.io/tml/uap:latest 7.2s done\n#13 DONE 33.0s\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/uap/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/uap/Dockerfile",
+ "timed_out": false
+}
+[   141s] round 5 CALLS provision_container({"image": "tml/uap:latest", "name": "uap", "gpu": "none"})
+[   142s]   <- provision_container:
+{"ok": true, "action": "created", "image": {"id": "5771dde229de", "tag": "tml/uap:latest", "built": false}, "status": {"container": "uap", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "uap", "id": "6b5fbdc0b812", "image": "tml/uap:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/uap"}, "started_at": "2026-12-13T05:45:16.022170455Z", "usable": true}}
+[   147s] round 6 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/main.py", "offset": 0, "limit": 65})
+[   147s] round 6 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/__init__.py", "offset": 0, "limit": 55})
+[   147s] round 6 CALLS grep({"pattern": "tensorboard", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap", "glob": "*.py", "output_mode": "content", "max_count": 30})
+[   147s] round 6 CALLS grep({"pattern": "device = ", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap", "glob": "*.py", "output_mode": "content", "max_count": 50})
+[   147s]   <- read_file:
+@@ lines 1-18 of 18 @@
+from .vgg import *
+from .dpn import *
+from .lenet import *
+from .senet import *
+from .pnasnet import *
+from .densenet import *
+from .googlenet import *
+from .shufflenet import *
+from .shufflenetv2 import *
+from .resnet import *
+from .resnext import *
+from .preact_resnet import *
+from .mobilenet import *
+from .mobilenetv2 import *
+from .efficientnet import *
+from .regnet import *
+from .dla_simple import *
+from .dla import *
+[   147s]   <- read_file:
+@@ lines 1-65 of 288 | next offset 65 @@
+
+import torch
+import torchvision
+import torchvision.transforms as transforms
+import os
+import numpy as np
+import torch.nn as nn
+from torch import optim
+import copy
+from tqdm import tqdm
+import pickle
+from torch.utils.data import Dataset
+from torch.utils.data import DataLoader
+import os
+from uap.train.model_structure import get_model
+from encoder import classifier
+from encoder_training import train, evaluate
+from utils import *
+from encoder_trainingdata_preparation import concanate_fingerprint
+import pickle
+import random
+
+# 加载您之前保存的 fingerprint points
+with open("/home/fazhong/studio/uap/result/split_sets_150points_200views.pkl", "rb") as file:
+    fingerprint_points = pickle.load(file)
+
+# 现在 fingerprint_points 可用于您的 framework_building 和 framework_testing 函数
+# 假设所有模型和UAP向量已经准备好
+
+
+fv = get_model("resnet18",True, 10)
+fv.load_state_dict(torch.load("/home/fazhong/studio/uap/checkpoint/fv_resnet18/Tuesday_19_March_2024_13h_44m_32s/training_session_1-98-best.pth"))
+
+v_opt_np = np.load('/home/fazhong/studio/uap/v_opt.npy')
+v_opt_tensor = torch.from_numpy(v_opt_np).float()
+uap_vector = v_opt_tensor.to('cuda:0')  
+
+def compare_datasets(dataset1, dataset2):
+    # Compare the sizes of the two datasets
+    len1 = len(dataset1)
+    len2 = len(dataset2)
+    print(f"Length of dataset1: {len1}")
+    print(f"Length of dataset2: {len2}")
+    
+    # If the sizes are different, it's a clear indication that the datasets are not the same
+    if len1 != len2:
+        print("Datasets differ in length.")
+    else:
+        # Iterate over each data point if datasets have the same length
+        for i in range(len1):
+            features1, label1 = dataset1[i]
+            features2, label2 = dataset2[i]
+            print(features1,features2)
+            print(label1,label2)
+            # Compare the feature vectors
+            
+# Assuming dataset and data_set_cur are both TensorDataset objects
+
+# 定义顶层目录
+top_dir = '/home/fazhong/studio/uap/checkpoint/ext3'
+
+# 用于存储包含"best"的文件的完整路径
+best_files = []
+
+# 遍历目录结构
+[   147s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/encoder_training.py:
+  58: def train(net,trainloader,testloader,n_epochs,optimizer, fp_v, tau=0.2, device = "cuda:0"):
+  103: def evaluate(net, fp_v, test_loader, device = "cuda:0"):
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/main.py:
+  136:                        batch_size = 512, device = torch.device('cuda:0')):
+  222:                       net, batch_size, device = torch.device('cuda:0')):
+  273:     # device = 'cuda:0'
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/model_ext/test_model_extrac_adv_softlabel.py:
+  39: def label_dataset_softlabel(net, sub_trainloader, initial_label = False, nb_class = 10,device = torch.device("cuda:0") ):
+  76: def label_dataset_onelabel(net, sub_trainloader, initial_label = False, nb_class = 10, device = torch.device("cuda:0")):
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/embedding.py:
+  27: device = "cuda:0"
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/model_ext_2.py:
+  39: def label_dataset_softlabel(net, sub_trainloader, initial_label = False, nb_class = 2,device = torch.device("cuda:0") ):
+  76: def label_dataset_onelabel(net, sub_trainloader, initial_label = False, nb_class = 10, device = torch.device("cuda:0")):
+  113: def eval_training(net, test_loader, test_loss_function=nn.CrossEntropyLoss(), device = torch.device("cuda:0")):
+  143:                                         n_class = 2,device =  torch.device("cuda:0"), save_path = "",
+  204:                                         normalize = True, device = device, epoch = 15, test_dataloader = test_dummy_dataloader,
+  215:                 r1 = eval_training(model, batch_dataloader, device = device)
+  216:                 r2 = eval_training(model, dummy_batch_dataloader1, device = device)
+  242: device = "cuda:1"
+  277:                             train_loader,MAX_ROUND=config.itera(config.p),device = torch.device("cuda:1"), 
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/model_extrac_adv_softlabel.py:
+  39: def label_dataset_softlabel(net, sub_trainloader, initial_label = False, nb_class = 10,device = torch.device("cuda:0") ):
+  76: def label_dataset_onelabel(net, sub_trainloader, initial_label = False, nb_class = 10, device = torch.device("cuda:0")):
+  113: def eval_training(net, test_loader, test_loss_function=nn.CrossEntropyLoss(), device = torch.device("cuda:0")):
+  143:                                         n_class = 10,device =  torch.device("cuda:0"), save_path = "",
+  192:                                         normalize = True, device = device, epoch = 20, test_dataloader = test_dummy_dataloader,
+  203:                 r1 = eval_training(model, batch_dataloader, device = device)
+  204:                 r2 = eval_training(model, dummy_batch_dataloader1, device = device)
+  244:                 r1 = eval_training(model, adv_dataloader, device = device)
+  257:                                         normalize = True, device = device, epoch = 50, test_dataloader = test_dummy_dataloader,
+  268:                 r1 = eval_training(oracle_model, adv_dataloader, device = device)
+  269:                 r2 = eval_training(model, adv_dummy_dataloader1, device = device)
+  270:                 r3 = eval_training(model, concat_train_loader1, device = device)
+  271:                 r4 = eval_training(model, dummy_batch_dataloader1, device = device)
+  298: device = "cuda:1"
+  330:                             train_loader,MAX_ROUND=config.itera(config.p),device = torch.device("cuda:1"), 
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/simple_extraction_cifar10.py:
+  29: def label_dataset_onelabel(net, sub_trainloader, initial_label = False, nb_class = 10, device = torch.device("cuda:0")):
+  67: def label_dataset_softlabel(net, sub_trainloader, initial_label = False, nb_class = 10,device = torch.device("cuda:0") ):
+  114:     new_img, new_label = label_dataset_softlabel(oracle_model, sub_trainloader = train_loader, initial_label = True, nb_class = 10, device = "cuda:0")
+  125: device = torch.device("cuda:0")
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/test_model_extrac_adv_softlabel.py:
+  39: def label_dataset_softlabel(net, sub_trainloader, initial_label = False, nb_class = 10,device = torch.device("cuda:0") ):
+  76: def label_dataset_onelabel(net, sub_trainloader, initial_label = False, nb_class = 10, device = torch.device("cuda:0")):
+  113: def eval_training(net, test_loader, test_loss_function=nn.CrossEntropyLoss(), device = torch.device("cuda:0")):
+  143:                                         n_class = 10,device =  torch.device("cuda:0"), save_path = "",
+  195:                                         normalize = True, device = device, epoch = 15, test_dataloader = test_dummy_dataloader,
+  206:                 r1 = eval_training(model, batch_dataloader, device = device)
+  207:                 r2 = eval_training(model, dummy_batch_dataloader1, device = device)
+  233: device = "cuda:1"
+  268:                             train_loader,MAX_ROUND=config.itera(config.p),device = torch.device("cuda:1"), 
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/test.py:
+  136:                       net, batch_size, device = torch.device('cuda:0')):
+  187:     # device = 'cuda:0'
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/train_cifar10.py:
+  23:          newloader = None, save_path = "./checkpoint", normalize = False, device = torch.device("cuda:0"),
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/train_cifar10_multilabel.py:
+  59:          save_path = "./checkpoint/", normalize = False, device =  torch.device("cuda:0"),
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/train_some_models.py:
+  39:     train_cifar10.main("resnet18", "resnet18_indep_n", 3, newloader = train_loader,epoch = 80, device = "cuda:0",CIFAR10_MILESTONES=[40,60])                
+
+Note: the search stopped early (it hit its time limit or the maximum match count). The matches above are valid but incomplete. Narrow the search (a more specific pattern or a narrower path), or raise max_count, to see the rest.
+[   147s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/model_extraction_cifar10.py:
+  125: from torch.utils.tensorboard import SummaryWriter
+  222:         #add informations to tensorboard
+  269:     #use tensorboard
+  273:     #since tensorboard can't overwrite old values
+  274:     #so the only way is to create a new tensorboard log
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/train_cifar10.py:
+  15: from torch.utils.tensorboard import SummaryWriter
+  189:     #use tensorboard
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/train_cifar10_multilabel.py:
+  22: from torch.utils.tensorboard import SummaryWriter
+  132:         #add informations to tensorboard
+  212:     #use tensorboard
+[   149s] round 7 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/model_structure.py", "offset": 0, "limit": 140})
+[   149s]   <- read_file:
+@@ lines 1-140 of 144 | next offset 140 @@
+import models
+def get_model(netname, gpu, num_classes=10):
+    """ return given network
+    """
+    if netname == 'vgg16':
+        from models.vgg import vgg16_bn
+        net = vgg16_bn()
+    elif netname == 'vgg13':
+        from models.vgg import vgg13_bn
+        net = vgg13_bn(num_classes=num_classes)
+    elif netname == 'vgg11':
+        from models.vgg import vgg11_bn
+        net = vgg11_bn(num_classes=num_classes)
+    elif netname == 'vgg19':
+        from models.vgg import vgg19_bn
+        net = vgg19_bn()
+    elif netname == 'densenet121':
+        from models.densenet import densenet121
+        net = densenet121(num_classes=num_classes)
+    elif netname == 'densenet161':
+        from models.densenet import densenet161
+        net = densenet161()
+    elif netname == 'densenet169':
+        from models.densenet import densenet169
+        net = densenet169()
+    elif netname == 'densenet201':
+        from models.densenet import densenet201
+        net = densenet201()
+    elif netname == 'googlenet':
+        from models.googlenet import googlenet
+        net = googlenet()
+    elif netname == 'inceptionv3':
+        from models.inceptionv3 import inceptionv3
+        net = inceptionv3()
+    elif netname == 'inceptionv4':
+        from models.inceptionv4 import inceptionv4
+        net = inceptionv4()
+    elif netname == 'inceptionresnetv2':
+        from models.inceptionv4 import inception_resnet_v2
+        net = inception_resnet_v2()
+    elif netname == 'xception':
+        from models.xception import xception
+        net = xception()
+    elif netname == 'resnet18':
+        from models.resnet import ResNet18
+        net = ResNet18()
+    elif netname == 'resnet34':
+        from models.resnet import ResNet34
+        net = ResNet34()
+    elif netname == 'resnet50':
+        from models.resnet import resnet50
+        net = resnet50(num_classes=num_classes)
+    elif netname == 'resnet101':
+        from models.resnet import resnet101
+        net = resnet101(num_classes=num_classes)
+    elif netname == 'resnet152':
+        from models.resnet import resnet152
+        net = resnet152()
+    elif netname == 'preactresnet18':
+        from models.preactresnet import preactresnet18
+        net = preactresnet18()
+    elif netname == 'preactresnet34':
+        from models.preactresnet import preactresnet34
+        net = preactresnet34()
+    elif netname == 'preactresnet50':
+        from models.preactresnet import preactresnet50
+        net = preactresnet50()
+    elif netname == 'preactresnet101':
+        from models.preactresnet import preactresnet101
+        net = preactresnet101()
+    elif netname == 'preactresnet152':
+        from models.preactresnet import preactresnet152
+        net = preactresnet152()
+    elif netname == 'resnext50':
+        from models.resnext import resnext50
+        net = resnext50()
+    elif netname == 'resnext101':
+        from models.resnext import resnext101
+        net = resnext101()
+    elif netname == 'resnext152':
+        from models.resnext import resnext152
+        net = resnext152()
+    elif netname == 'shufflenet':
+        from models.shufflenet import shufflenet
+        net = shufflenet()
+    elif netname == 'shufflenetv2':
+        from models.shufflenetv2 import shufflenetv2
+        net = shufflenetv2()
+    elif netname == 'squeezenet':
+        from models.squeezenet import squeezenet
+        net = squeezenet()
+    elif netname == 'mobilenet':
+        from models.mobilenet import mobilenet
+        net = mobilenet()
+    elif netname == 'mobilenetv2':
+        from models.mobilenetv2 import mobilenetv2
+        net = mobilenetv2()
+    elif netname == 'nasnet':
+        from models.nasnet import nasnet
+        net = nasnet()
+    elif netname == 'attention56':
+        from models.attention import attention56
+        net = attention56()
+    elif netname == 'attention92':
+        from models.attention import attention92
+        net = attention92()
+    elif netname == 'seresnet18':
+        from models.senet import seresnet18
+        net = seresnet18()
+    elif netname == 'seresnet34':
+        from models.senet import seresnet34
+        net = seresnet34()
+    elif netname == 'seresnet50':
+        from models.senet import seresnet50
+        net = seresnet50()
+    elif netname == 'seresnet101':
+        from models.senet import seresnet101
+        net = seresnet101()
+    elif netname == 'seresnet152':
+        from models.senet import seresnet152
+        net = seresnet152()
+    elif netname == 'wideresnet':
+        from models.wideresidual import wideresnet
+        net = wideresnet()
+    elif netname == 'stochasticdepth18':
+        from models.stochasticdepth import stochastic_depth_resnet18
+        net = stochastic_depth_resnet18()
+    elif netname == 'stochasticdepth34':
+        from models.stochasticdepth import stochastic_depth_resnet34
+        net = stochastic_depth_resnet34()
+    elif netname == 'stochasticdepth50':
+        from models.stochasticdepth import stochastic_depth_resnet50
+        net = stochastic_depth_resnet50()
+    elif netname == 'stochasticdepth101':
+        from models.stochasticdepth import stochastic_depth_resnet101
+        net = stochastic_depth_resnet101()
+
+    else:
+        print('the network name you have entered is not supported yet')
+
+[   152s] round 8 CALLS run_command_in_container({"container": "uap", "command": "python -c 'import sys, torch, torchvision; print(\"Python:\", sys.version.split()[0], \"PyTorch:\", torch.__version__, \"torchvision:\", torchvision.__version__, \"CUDA:\", torch.cuda.is_available())' && python -c 'import train.train_cifar10; print(\"Training module import: OK\")'", "cwd": "/workspace/uap", "timeout": 50})
+[   155s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "python -c 'import sys, torch, torchvision; print(\"Python:\", sys.version.split()[0], \"PyTorch:\", torch.__version__, \"torchvision:\", torchvision.__version__, \"CUDA:\", torch.cuda.is_available())' && python -c 'import train.train_cifar10; print(\"Training module import: OK\")'",
+ "exit_code": 1,
+ "stdout": "Python: 3.10.22 PyTorch: 2.2.0+cpu torchvision: 0.17.0+cpu CUDA: False\n",
+ "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/workspace/uap/train/train_cifar10.py\", line 15, in <module>\n    from torch.utils.tensorboard import SummaryWriter\n  File \"/usr/local/lib/python3.10/site-packages/torch/utils/tensorboard/__init__.py\", line 1, in <module>\n    import tensorboard\nModuleNotFoundError: No module named 'tensorboard'\n",
+ "duration": 3.158,
+ "timed_out": false,
+ "error": null
+}
+[   157s] round 9 CALLS diagnose_container({"container": "uap"})
+[   159s]   <- diagnose_container:
+{"ok": true, "diagnosis": {"status": {"container": "uap", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "uap", "id": "6b5fbdc0b812", "image": "tml/uap:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/uap"}, "started_at": "2026-12-13T05:45:16.022170455Z", "usable": true}, "logs": {"lines": 0}, "processes": [{"uid": "root", "pid": "260400", "ppid": "260379", "c": "0", "stime": "00:45", "tty": "?", "time": "00:00:00", "cmd": "/sbin/docker-init -- sleep infinity"}, {"uid": "root", "pid": "260420", "ppid": "260400", "c": "0", "stime": "00:45", "tty": "?", "time": "00:00:00", "cmd": "sleep infinity"}], "resources": {"cpu_percent": 4.8, "memory_bytes": 8097792, "memory_limit_bytes": 24779010048, "memory_percent": 0.0, "processes": 2, "processes_limit": 8192}, "events": [{"time": "2026-12-13T05:45:16+00:00", "action": "create"}, {"time": "2026-12-13T05:45:16+00:00", "action": "start"}]}}
+[   164s] round 10 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/train_cifar10.py", "offset": 0, "limit": 28})
+[   164s] round 10 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/train_cifar10_multilabel.py", "offset": 0, "limit": 58})
+[   164s] round 10 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/encoder_training.py", "offset": 0, "limit": 55})
+[   164s] round 10 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/encoder_trainingdata_preparation.py", "offset": 0, "limit": 56})
+[   164s] round 10 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/utils.py", "offset": 0, "limit": 60})
+[   164s]   <- read_file:
+@@ lines 1-28 of 256 | next offset 28 @@
+import os
+import sys
+import argparse
+import time
+from datetime import datetime
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.optim as optim
+import torchvision
+import torchvision.transforms as transforms
+
+from torch.utils.data import DataLoader
+from torch.utils.tensorboard import SummaryWriter
+
+from utils import get_training_dataloader_cifar10, get_subtraining_dataloader_cifar10, get_test_dataloader_cifar10, WarmUpLR, \
+    most_recent_folder, most_recent_weights, last_epoch, best_acc_weights
+from model_structure import get_model
+
+
+def main(net, name, subset, gpu = True, b = 128, warm = 1, lr = 0.1, resume = False,
+         newloader = None, save_path = "./checkpoint", normalize = False, device = torch.device("cuda:0"),
+         epoch = 100, test_dataloader = None, multi_gpu = False,CIFAR10_MILESTONES = [40, 70] ):
+    
+    def train(epoch):
+        every = 200
+        start = time.time()
+[   164s]   <- read_file:
+@@ lines 1-56 of 104 | next offset 56 @@
+import torch
+import torchvision
+import torchvision.transforms as transforms
+import os
+import numpy as np
+import torch.nn as nn
+from torch import optim
+import copy
+from tqdm import tqdm
+import pickle
+from torch.utils.data import Dataset
+from torch.utils.data import DataLoader
+from torch.utils.data import TensorDataset
+
+
+def concanate_fingerprint(net, data_sets, pert, label, b_z = 32, nb_class = 10):
+    """
+    param:
+    net: f
+    data_sets: [(imgs of cluster1, labels of cluster1),..., (imgs of clustern, labels of clustern)] 
+    pert: UAP vector
+    label: 0 for victim's fingerprint, 1 for homologous fingerprints, 2 for independent fingerprints
+    b_z: batch_size of return
+    nb_class: the number of classification class
+
+    return:
+    [fingerprint_view_0,..., fingerprint_view_k]
+    """
+    
+
+    # n_clusters = 200
+
+    
+    data_sets = regroup_datapoints(data_sets)
+    n_clusters = len(data_sets)
+    n_neighbors = len(data_sets[0])
+    features = torch.zeros( n_clusters, 2 * nb_class * n_neighbors)
+    # print(features.shape)
+    label = (torch.ones(n_clusters) * label).type(torch.long)
+    softmax = nn.Softmax(dim=1)
+    
+    cnt=0
+    for data_set in data_sets:
+        # print(cnt)      
+        data_loader = torch.utils.data.DataLoader(data_set, b_z)
+        batch_size = b_z
+        n = len(data_set)
+        #print(n)
+        #n=200
+
+
+        # total_num=0
+        # for i, (inputs, labels) in enumerate(data_loader, 0):
+        #     total_num+=1
+        # print(total_num)
+        for i, (inputs, labels) in enumerate(data_loader, 0):
+[   164s]   <- read_file:
+@@ lines 1-55 of 185 | next offset 55 @@
+import torch
+import torchvision
+import torchvision.transforms as transforms
+import os
+import numpy as np
+import torch.nn as nn
+from torch import optim
+import copy
+from tqdm import tqdm
+import pickle
+from torch.utils.data import Dataset
+from torch.utils.data import DataLoader
+import os
+
+class Contrastiveloss(nn.Module):
+    def __init__(self, tau = 0.1):
+        self.tau = tau
+        super().__init__()
+    
+    def similarity(self, x1 , x2):
+        return (x1.T @ x2) / (torch.norm(x1,2) * torch.norm(x2,2))
+    
+    # Change loss here!
+    def single_image_loss(self, x1, y1, x, y,fp_v):
+        same = torch.where(y1 == y)[0]
+        diff = torch.where(y1 != y)[0]
+        top = 0.0
+        down = 0.0
+        for i in same:
+            top += torch.exp(self.similarity(x1, x[i]) / self.tau)
+        for i in range(x.shape[0]):
+            down += torch.exp(self.similarity(x1, x[i]) / self.tau)
+
+        # 0?
+        # print(y)
+        # print(y1)
+        # if y1 == 2:
+        #     top += torch.exp(self.similarity(x1, fp_v) / self.tau)
+        # # elif y1 == 0:
+        # #      top += torch.exp(self.similarity(x1, fp_v) *2 / self.tau)
+        # elif y1 == 1:
+        #     down += torch.exp(self.similarity(x1, fp_v) / self.tau)
+        # if(top == 0 or down == 0):
+        #     for i in same:
+        #         top += torch.exp(self.similarity(x1, x[i]) / self.tau)
+        #     for i in diff:
+        #         down += torch.exp(self.similarity(x1, x[i]) / self.tau)
+        return -torch.log(top/down) 
+    
+    def forward(self, x, y,fp_v):
+        loss = 0
+        for i in range(x.shape[0]):
+            loss += self.single_image_loss(x[i],y[i],x,y,fp_v)
+            
+        return 1/(x.shape[0])*loss
+[   164s]   <- read_file:
+@@ lines 1-58 of 271 | next offset 58 @@
+# train.py
+#!/usr/bin/env	python3
+
+""" train network using pytorch
+author baiyu
+"""
+
+import os
+import sys
+import argparse
+import time
+from datetime import datetime
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.optim as optim
+import torchvision
+import torchvision.transforms as transforms
+
+from torch.utils.data import DataLoader
+from torch.utils.tensorboard import SummaryWriter
+
+from utils import get_training_dataloader_cifar10, get_subtraining_dataloader_cifar10, get_test_dataloader_cifar10, WarmUpLR, \
+    most_recent_folder, most_recent_weights, last_epoch, best_acc_weights
+from model_structure import get_model
+
+
+class MultiCrossEntropyLoss(nn.Module):
+    def __init__(self):
+        super().__init__()
+        
+    def forward(self, x, y):
+        #y:prediction x:groud-truth label
+        softmax = nn.Softmax(dim = 1)
+        x = softmax(x)
+        y = softmax(y)
+        y = torch.log(y)
+        n = x.shape[0]
+        l = x.shape[1]
+        loss = 0
+        for i in range(n):
+            loss = loss - torch.dot(x[i],y[i])
+        return 1/n*loss
+
+
+# class MultiCrossEntropyLoss(nn.Module):
+#     def __init__(self):
+#         super().__init__()
+#         self.log_softmax = nn.LogSoftmax(dim=1)
+        
+#     def forward(self, inputs, targets):
+#         # inputs: 网络输出（对数几率），targets: 真实标签（索引）
+#         log_probs = self.log_softmax(inputs)
+#         loss = nn.NLLLoss()(log_probs, targets)  # 使用NLLLoss来计算损失
+#         return loss
+
+def main(net, name, subset, gpu = True, b = 128, warm = 1, lr = 0.1, resume = False, newloader = None, 
+[   164s]   <- read_file:
+@@ lines 1-60 of 720 | next offset 60 @@
+""" helper function
+author baiyu
+"""
+import os
+import sys
+import re
+import datetime
+
+import numpy
+
+import torch
+
+from torch.optim.lr_scheduler import _LRScheduler
+import torchvision
+import torchvision.transforms as transforms
+import torchvision.datasets as datasets
+from torch.utils.data import Dataset
+from torch.utils.data import DataLoader
+import pickle
+from PIL import Image
+
+
+###########################
+####### BEGIN NEW #########
+###########################
+
+class SubTrainDataset(Dataset):#需要继承data.Dataset
+    def __init__(self, data, targets, transform=None, target_transform=None):
+        self.data = data
+        self.targets = targets
+        self.transform = transform
+        self.target_transform = target_transform
+    def __getitem__(self, index):
+        img, target = self.data[index], self.targets[index]
+
+        # doing this so that it is consistent with all other datasets
+        # to return a PIL Image
+        img = Image.fromarray(img)
+
+        if self.transform is not None:
+            img = self.transform(img)
+
+        if self.target_transform is not None:
+            target = self.target_transform(target)
+
+        return img, target
+    def __len__(self):
+        return len(self.data)
+
+# new function for load subdatasets (one is for victim and another is for the attacker)
+
+def get_subtraining_dataloader(mean, std, batch_size=16, num_workers=2, shuffle=True, sub_idx=1):
+    """ return training dataloader
+    Args:
+        mean: mean of cifar100 training dataset
+        std: std of cifar100 training dataset
+        path: path to cifar100 training python dataset
+        batch_size: dataloader batchsize
+        num_workers: dataloader num_works
+        shuffle: whether to shuffle
+[   167s] round 11 CALLS grep({"pattern": "import ", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap", "glob": "*.py", "output_mode": "content", "max_count": 700})
+[   167s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/encoder.py:
+  1: import torch
+  2: import torchvision
+  3: import torchvision.transforms as transforms
+  4: import os
+  5: import numpy as np
+  6: import torch.nn as nn
+  7: from torch import optim
+  8: import copy
+  9: from tqdm import tqdm
+  10: import pickle
+  11: from torch.utils.data import Dataset
+  12: from torch.utils.data import DataLoader
+  13: import torch.nn.functional as F
+  14: import os
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/encoder_training.py:
+  1: import torch
+  2: import torchvision
+  3: import torchvision.transforms as transforms
+  4: import os
+  5: import numpy as np
+  6: import torch.nn as nn
+  7: from torch import optim
+  8: import copy
+  9: from tqdm import tqdm
+  10: import pickle
+  11: from torch.utils.data import Dataset
+  12: from torch.utils.data import DataLoader
+  13: import os
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/encoder_trainingdata_preparation.py:
+  1: import torch
+  2: import torchvision
+  3: import torchvision.transforms as transforms
+  4: import os
+  5: import numpy as np
+  6: import torch.nn as nn
+  7: from torch import optim
+  8: import copy
+  9: from tqdm import tqdm
+  10: import pickle
+  11: from torch.utils.data import Dataset
+  12: from torch.utils.data import DataLoader
+  13: from torch.utils.data import TensorDataset
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/fingerprint_point_selection.py:
+  2: import torch
+  3: import torchvision
+  4: import torchvision.transforms as transforms
+  5: import os
+  6: import numpy as np
+  7: import torch.nn as nn
+  8: from torch import optim
+  9: import copy
+  10: from tqdm import tqdm
+  11: import pickle
+  12: from torch.utils.data import Dataset
+  13: from torch.utils.data import DataLoader
+  14: from torch.utils.data import TensorDataset
+  15: from sklearn.cluster import KMeans
+  16: from sklearn.neighbors import NearestNeighbors
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/main.py:
+  2: import torch
+  3: import torchvision
+  4: import torchvision.transforms as transforms
+  5: import os
+  6: import numpy as np
+  7: import torch.nn as nn
+  8: from torch import optim
+  9: import copy
+  10: from tqdm import tqdm
+  11: import pickle
+  12: from torch.utils.data import Dataset
+  13: from torch.utils.data import DataLoader
+  14: import os
+  15: from uap.train.model_structure import get_model
+  16: from encoder import classifier
+  17: from encoder_training import train, evaluate
+  18: from utils import *
+  19: from encoder_trainingdata_preparation import concanate_fingerprint
+  20: import pickle
+  21: import random
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/model_ext/test_model_extrac_adv_softlabel.py:
+  1: import torch
+  2: import torchvision
+  3: import torchvision.transforms as transforms
+  4: import os
+  5: import numpy as np
+  6: import torch.nn as nn
+  7: import torch.nn.functional as F
+  8: from torch import optim
+  9: from torch.autograd import Variable
+  10: import torch as torch
+  11: import copy
+  12: #from torch.autograd.gradcheck import zero_gradients
+  13: from tqdm import tqdm
+  14: import torch.utils.data as udata
+  15: from uap.train.model_structure import get_model
+  16: import pickle
+  17: from utils import get_training_dataloader_cifar10, get_subtraining_dataloader_cifar10, get_test_dataloader_cifar10, WarmUpLR, \
+  19: from utils import *
+  20: from art.attacks.evasion import FastGradientMethod
+  21: from art.estimators.classification import PyTorchClassifier
+  22: from art.utils import load_mnist
+  23: from art.attacks.evasion import CarliniL2Method
+  24: import uap.train.train_cifar10_multilabel as train_cifar10
+  25: import uap.train.train_cifar10 as train
+  28: import random
+  213: import random
+  214: import math 
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/__init__.py:
+  1: from .vgg import *
+  2: from .dpn import *
+  3: from .lenet import *
+  4: from .senet import *
+  5: from .pnasnet import *
+  6: from .densenet import *
+  7: from .googlenet import *
+  8: from .shufflenet import *
+  9: from .shufflenetv2 import *
+  10: from .resnet import *
+  11: from .resnext import *
+  12: from .preact_resnet import *
+  13: from .mobilenet import *
+  14: from .mobilenetv2 import *
+  15: from .efficientnet import *
+  16: from .regnet import *
+  17: from .dla_simple import *
+  18: from .dla import *
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/densenet.py:
+  2: import math
+  4: import torch
+  5: import torch.nn as nn
+  6: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/dla.py:
+  6: import torch
+  7: import torch.nn as nn
+  8: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/dla_simple.py:
+  11: import torch
+  12: import torch.nn as nn
+  13: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/dpn.py:
+  2: import torch
+  3: import torch.nn as nn
+  4: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/efficientnet.py:
+  7: import torch
+  8: import torch.nn as nn
+  9: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/googlenet.py:
+  2: import torch
+  3: import torch.nn as nn
+  4: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/lenet.py:
+  2: import torch.nn as nn
+  3: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/mobilenet.py:
+  6: import torch
+  7: import torch.nn as nn
+  8: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/mobilenetv2.py:
+  6: import torch
+  7: import torch.nn as nn
+  8: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/pnasnet.py:
+  5: import torch
+  6: import torch.nn as nn
+  7: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/preact_resnet.py:
+  7: import torch
+  8: import torch.nn as nn
+  9: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/regnet.py:
+  7: import torch
+  8: import torch.nn as nn
+  9: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/resnet.py:
+  9: import torch
+  10: import torch.nn as nn
+  11: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/resnext.py:
+  5: import torch
+  6: import torch.nn as nn
+  7: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/senet.py:
+  5: import torch
+  6: import torch.nn as nn
+  7: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/shufflenet.py:
+  5: import torch
+  6: import torch.nn as nn
+  7: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/shufflenetv2.py:
+  5: import torch
+  6: import torch.nn as nn
+  7: import torch.nn.functional as F
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/models/vgg.py:
+  2: import torch
+  3: import torch.nn as nn
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/embedding.py:
+  2: import torch
+  3: import torchvision
+  4: import torchvision.transforms as transforms
+  5: import os
+  6: import numpy as np
+  7: import torch.nn as nn
+  8: import torch.nn.functional as F
+  9: from torch import optim
+  10: from torch.autograd import Variable
+  11: import torch as torch
+  12: import copy
+  13: #from torch.autograd.gradcheck import zero_gradients
+  14: from tqdm import tqdm
+  15: import pickle
+  16: from torch.utils.data import Dataset
+  17: from torch.utils.data import DataLoader
+  18: from torch.utils.data import TensorDataset
+  19: import model_structure as ms
+  20: from utils import SubTrainDataset,compute_mean_std
+  105: from sklearn.manifold import TSNE
+  106: import matplotlib.pyplot as plt
+  153: from sklearn.cluster import KMeans
+  181: from sklearn.neighbors import NearestNeighbors
+  204: from sklearn.manifold import TSNE
+  205: import matplotlib.pyplot as plt
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/model_ext_2.py:
+  1: import torch
+  2: import torchvision
+  3: import torchvision.transforms as transforms
+  4: import os
+  5: import numpy as np
+  6: import torch.nn as nn
+  7: import torch.nn.functional as F
+  8: from torch import optim
+  9: from torch.autograd import Variable
+  10: import torch as torch
+  11: import copy
+  12: #from torch.autograd.gradcheck import zero_gradients
+  13: from tqdm import tqdm
+  14: import torch.utils.data as udata
+  15: from model_structure import get_model
+  16: import pickle
+  17: from utils import get_training_dataloader_cifar10, get_subtraining_dataloader_cifar10, get_test_dataloader_cifar10, WarmUpLR, \
+  19: from utils import *
+  20: from art.attacks.evasion import FastGradientMethod
+  21: from art.estimators.classification import PyTorchClassifier
+  22: from art.utils import load_mnist
+  23: from art.attacks.evasion import CarliniL2Method
+  24: import train_cifar10_multilabel as train_cifar10
+  25: import train_cifar10 as train
+  28: import random
+  222: import random
+  223: import math 
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/model_extrac_adv_softlabel.py:
+  1: import torch
+  2: import torchvision
+  3: import torchvision.transforms as transforms
+  4: import os
+  5: import numpy as np
+  6: import torch.nn as nn
+  7: import torch.nn.functional as F
+  8: from torch import optim
+  9: from torch.autograd import Variable
+  10: import torch as torch
+  11: import copy
+  12: #from torch.autograd.gradcheck import zero_gradients
+  13: from tqdm import tqdm
+  14: import torch.utils.data as udata
+  15: from model_structure import get_model
+  16: import pickle
+  17: from utils import get_training_dataloader_cifar10, get_subtraining_dataloader_cifar10, get_test_dataloader_cifar10, WarmUpLR, \
+  19: from utils import *
+  20: from art.attacks.evasion import FastGradientMethod
+  21: from art.estimators.classification import PyTorchClassifier
+  22: from art.utils import load_mnist
+  23: from art.attacks.evasion import CarliniL2Method
+  24: import train_cifar10_multilabel as train_cifar10
+  25: import train_cifar10 as train
+  28: import random
+  278: import random
+  279: import math 
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/model_extraction_cifar10.py:
+  1: import torch
+  2: import torchvision
+  3: import torchvision.transforms as transforms
+  4: import os
+  5: import numpy as np
+  6: import torch.nn as nn
+  7: import torch.nn.functional as F
+  8: from torch import optim
+  9: from torch.autograd import Variable
+  10: import torch as torch
+  11: import copy
+  12: #from torch.autograd.gradcheck import zero_gradients
+  13: from tqdm import tqdm
+  14: import torch.utils.data as udata
+  15: from model_structure import get_model
+  16: import pickle
+  17: from utils import get_training_dataloader_cifar10, get_subtraining_dataloader_cifar10, get_test_dataloader_cifar10, WarmUpLR, \
+  111: import os
+  112: import sys
+  113: import argparse
+  114: import time
+  115: from datetime import datetime
+  117: import numpy as np
+  118: import torch
+  119: import torch.nn as nn
+  120: import torch.optim as optim
+  121: import torchvision
+  122: import torchvision.transforms as transforms
+  124: from torch.utils.data import DataLoader
+  125: from torch.utils.tensorboard import SummaryWriter
+  127: from utils import get_training_dataloader_cifar10, get_subtraining_dataloader_cifar10, get_test_dataloader_cifar10, WarmUpLR, \
+  129: from model_structure import get_model
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/normal_adversarial_generation.py:
+  4: import os
+  5: import random
+  6: import numpy as np
+  7: from torch import optim
+  8: import torch
+  9: import torch.nn as nn
+  10: import torch.nn.functional as F
+  11: import torchvision.transforms as transforms
+  12: import torchvision
+  13: from tqdm import tqdm
+  14: import pickle
+  15: from torch.utils.data import Dataset
+  16: from torch.utils.data import DataLoader
+  17: from utils import SubTrainDataset,compute_mean_std
+  18: import uap.train.model_structure as ms
+  20: from uap.train.train_cifar10 import *
+  21: from art.attacks.evasion import FastGradientMethod, UniversalPerturbation
+  22: from art.estimators.classification import PyTorchClassifier
+  23: from art.utils import load_mnist
+  91: from art.attacks.evasion import DeepFool
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/simple_extraction_cifar10.py:
+  2: import os 
+  7: import torch
+  8: import torchvision
+  9: import torchvision.transforms as transforms
+  10: import os
+  11: import numpy as np
+  12: import torch.nn as nn
+  13: import torch.nn.functional as F
+  14: from torch import optim
+  15: from torch.autograd import Variable
+  16: import torch as torch
+  17: import copy
+  18: #from torch.autograd.gradcheck import zero_gradients
+  19: from tqdm import tqdm
+  20: import pickle
+  21: from torch.utils.data import Dataset
+  22: from torch.utils.data import DataLoader
+  23: from torch.utils.data import TensorDataset
+  24: import model_structure as ms
+  25: from utils import *
+  26: import train_cifar10 as train 
+  27: import train_cifar10_multilabel as train_cifar10 
+  123: import random
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/test_model_extrac_adv_softlabel.py:
+  1: import torch
+  2: import torchvision
+  3: import torchvision.transforms as transforms
+  4: import os
+  5: import numpy as np
+  6: import torch.nn as nn
+  7: import torch.nn.functional as F
+  8: from torch import optim
+  9: from torch.autograd import Variable
+  10: import torch as torch
+  11: import copy
+  12: #from torch.autograd.gradcheck import zero_gradients
+  13: from tqdm import tqdm
+  14: import torch.utils.data as udata
+  15: from uap.train.model_structure import get_model
+  16: import pickle
+  17: from utils import get_training_dataloader_cifar10, get_subtraining_dataloader_cifar10, get_test_dataloader_cifar10, WarmUpLR, \
+  19: from utils import *
+  20: from art.attacks.evasion import FastGradientMethod
+  21: from art.estimators.classification import PyTorchClassifier
+  22: from art.utils import load_mnist
+  23: from art.attacks.evasion import CarliniL2Method
+  24: import uap.train.train_cifar10_multilabel as train_cifar10
+  25: import uap.train.train_cifar10 as train
+  28: import random
+  213: import random
+  214: import math 
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/preparation/uap.py:
+  8: import numpy as np
+  9: from torch.autograd import Variable
+  10: import torch as torch
+  11: import copy
+  12: from tqdm import tqdm
+  13: import torch
+  14: import torchvision
+  15: import torchvision.transforms as transforms
+  16: from torch.utils.data import DataLoader
+  17: from utils import get_subtraining_dataloader_cifar10,get_test_dataloader_cifar10
+  18: from model_structure import get_model
+  19: import random
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/test.py:
+  2: import torch
+  3: import torchvision
+  4: import torchvision.transforms as transforms
+  5: import os
+  6: import numpy as np
+  7: import torch.nn as nn
+  8: from torch import optim
+  9: import copy
+  10: from tqdm import tqdm
+  11: import pickle
+  12: from torch.utils.data import Dataset
+  13: from torch.utils.data import DataLoader
+  14: import os
+  15: from uap.train.model_structure import get_model
+  16: from encoder import classifier
+  17: from encoder_training import train, evaluate
+  18: from utils import *
+  19: from encoder_trainingdata_preparation import concanate_fingerprint
+  20: import pickle
+  21: import random
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/model_structure.py:
+  1: import models
+  6:         from models.vgg import vgg16_bn
+  9:         from models.vgg import vgg13_bn
+  12:         from models.vgg import vgg11_bn
+  15:         from models.vgg import vgg19_bn
+  18:         from models.densenet import densenet121
+  21:         from models.densenet import densenet161
+  24:         from models.densenet import densenet169
+  27:         from models.densenet import densenet201
+  30:         from models.googlenet import googlenet
+  33:         from models.inceptionv3 import inceptionv3
+  36:         from models.inceptionv4 import inceptionv4
+  39:         from models.inceptionv4 import inception_resnet_v2
+  42:         from models.xception import xception
+  45:         from models.resnet import ResNet18
+  48:         from models.resnet import ResNet34
+  51:         from models.resnet import resnet50
+  54:         from models.resnet import resnet101
+  57:         from models.resnet import resnet152
+  60:         from models.preactresnet import preactresnet18
+  63:         from models.preactresnet import preactresnet34
+  66:         from models.preactresnet import preactresnet50
+  69:         from models.preactresnet import preactresnet101
+  72:         from models.preactresnet import preactresnet152
+  75:         from models.resnext import resnext50
+  78:         from models.resnext import resnext101
+  81:         from models.resnext import resnext152
+  84:         from models.shufflenet import shufflenet
+  87:         from models.shufflenetv2 import shufflenetv2
+  90:         from models.squeezenet import squeezenet
+  93:         from models.mobilenet import mobilenet
+  96:         from models.mobilenetv2 import mobilenetv2
+  99:         from models.nasnet import nasnet
+  102:         from models.attention import attention56
+  105:         from models.attention import attention92
+  108:         from models.senet import seresnet18
+  111:         from models.senet import seresnet34
+  114:         from models.senet import seresnet50
+  117:         from models.senet import seresnet101
+  120:         from models.senet import seresnet152
+  123:         from models.wideresidual import wideresnet
+  126:         from models.stochasticdepth import stochastic_depth_resnet18
+  129:         from models.stochasticdepth import stochastic_depth_resnet34
+  132:         from models.stochasticdepth import stochastic_depth_resnet50
+  135:         from models.stochasticdepth import stochastic_depth_resnet101
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/split_subtrain.py:
+  2: import os
+  3: import numpy as np
+  4: import torchvision
+  5: from tqdm import tqdm
+  6: import pickle
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/train_cifar10.py:
+  1: import os
+  2: import sys
+  3: import argparse
+  4: import time
+  5: from datetime import datetime
+  7: import numpy as np
+  8: import torch
+  9: import torch.nn as nn
+  10: import torch.optim as optim
+  11: import torchvision
+  12: import torchvision.transforms as transforms
+  14: from torch.utils.data import DataLoader
+  15: from torch.utils.tensorboard import SummaryWriter
+  17: from utils import get_training_dataloader_cifar10, get_subtraining_dataloader_cifar10, get_test_dataloader_cifar10, WarmUpLR, \
+  19: from model_structure import get_model
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/train_cifar10_multilabel.py:
+  8: import os
+  9: import sys
+  10: import argparse
+  11: import time
+  12: from datetime import datetime
+  14: import numpy as np
+  15: import torch
+  16: import torch.nn as nn
+  17: import torch.optim as optim
+  18: import torchvision
+  19: import torchvision.transforms as transforms
+  21: from torch.utils.data import DataLoader
+  22: from torch.utils.tensorboard import SummaryWriter
+  24: from utils import get_training_dataloader_cifar10, get_subtraining_dataloader_cifar10, get_test_dataloader_cifar10, WarmUpLR, \
+  26: from model_structure import get_model
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/train/train_some_models.py:
+  4: import os 
+  7: import random
+  8: import numpy as np
+  9: from torch import optim
+  10: import torch
+  11: import torch.nn as nn
+  12: import torch.nn.functional as F
+  13: import torchvision.transforms as transforms
+  14: import torchvision
+  15: from tqdm import tqdm
+  16: import pickle
+  17: from torch.utils.data import Dataset
+  18: from torch.utils.data import DataLoader 
+  19: from utils import * 
+  20: import model_structure as ms
+  21: import uap.train.train_cifar10 as train_cifar10  
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/utils.py:
+  4: import os
+  5: import sys
+  6: import re
+  7: import datetime
+  9: import numpy
+  11: import torch
+  13: from torch.optim.lr_scheduler import _LRScheduler
+  14: import torchvision
+  15: import torchvision.transforms as transforms
+  16: import torchvision.datasets as datasets
+  17: from torch.utils.data import Dataset
+  18: from torch.utils.data import DataLoader
+  19: import pickle
+  20: from PIL import Image
+  132:         from torchvision.models import vgg16_bn
+  135:         from torchvision.models import vgg13_bn
+  138:         from torchvision.models import densenet121
+  141:         from torchvision.models import resnet18
+  206:         from models.vgg import vgg16_bn
+  209:         from models.vgg import vgg13_bn
+  212:         from models.vgg import vgg11_bn
+  215:         from models.vgg import vgg19_bn
+  218:         from models.densenet import densenet121
+  221:         from models.densenet import densenet161
+  224:         from models.densenet import densenet169
+  227:         from models.densenet import densenet201
+  230:         from models.googlenet import googlenet
+  233:         from models.inceptionv3 import inceptionv3
+  236:         from models.inceptionv4 import inceptionv4
+  239:         from models.inceptionv4 import inception_resnet_v2
+  242:         from models.xception import xception
+  245:         from models.resnet import resnet18
+  248:         from models.resnet import resnet34
+  251:         from models.resnet import resnet50
+  254:         from models.resnet import resnet101
+  257:         from models.resnet import resnet152
+  260:         from models.preactresnet import preactresnet18
+  263:         from models.preactresnet import preactresnet34
+  266:         from models.preactresnet import preactresnet50
+  269:         from models.preactresnet import preactresnet101
+  272:         from models.preactresnet import preactresnet152
+  275:         from models.resnext import resnext50
+  278:         from models.resnext import resnext101
+  281:         from models.resnext import resnext152
+  284:         from models.shufflenet import shufflenet
+  287:         from models.shufflenetv2 import shufflenetv2
+  290:         from models.squeezenet import squeezenet
+  293:         from models.mobilenet import mobilenet
+  296:         from models.mobilenetv2 import mobilenetv2
+  299:         from models.nasnet import nasnet
+  302:         from models.attention import attention56
+  305:         from models.attention import attention92
+  308:         from models.senet import seresnet18
+  311:         from models.senet import seresnet34
+  314:         from models.senet import seresnet50
+  317:         from models.senet import seresnet101
+  320:         from models.senet import seresnet152
+  323:         from models.wideresidual import wideresnet
+  326:         from models.stochasticdepth import stochastic_depth_resnet18
+  329:         from models.stochasticdepth import stochastic_depth_resnet34
+  332:         from models.stochasticdepth import stochastic_depth_resnet50
+  335:         from models.stochasticdepth import stochastic_depth_resnet101
+[   173s] round 12 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap", "dockerfile": "FROM python:3.10-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install \"setuptools<70\"\nARG TORCH_BUILD=cpu\nRUN pip install --index-url \"https://download.pytorch.org/whl/${TORCH_BUILD}\" --extra-index-url https://pypi.org/simple \\\n    \"torch==2.2.0+${TORCH_BUILD}\" \"torchvision==0.17.0+${TORCH_BUILD}\"\nRUN pip install adversarial-robustness-toolbox==1.17.1 matplotlib==3.7.5 numpy==1.24.3 \\\n    Pillow==10.2.0 scikit-learn==1.3.2 tqdm==4.66.1 tensorboard==2.16.2 \\\n    && pip check\nCOPY . /workspace/uap\nWORKDIR /workspace/uap\nENV PYTHONPATH=/workspace:/workspace/uap:/workspace/uap/train\nCMD [\"bash\"]\n", "tag": "tml/uap:latest"})
+[   287s]   <- build_image:
+{
+ "success": true,
+ "image": "tml/uap:latest",
+ "exit_code": 0,
+ "log_tail": "  Downloading grpcio-1.86.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)\n#10 10.35      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 7.4/7.4 MB 16.9 MB/s eta 0:00:00\n#10 10.43 Collecting werkzeug>=1.0.1\n#10 10.44   Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)\n#10 10.45      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 228.7/228.7 kB 28.3 MB/s eta 0:00:00\n#10 10.95 Collecting protobuf!=4.24.0,>=3.19.6\n#10 10.96   Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl (360 kB)\n#10 10.98      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 360.7/360.7 kB 20.7 MB/s eta 0:00:00\n#10 11.02 Collecting tensorboard-data-server<0.8.0,>=0.7.0\n#10 11.03   Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl (6.6 MB)\n#10 11.51      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 6.6/6.6 MB 13.9 MB/s eta 0:00:00\n#10 11.60 Requirement already satisfied: typing-extensions~=4.12 in /usr/local/lib/python3.10/site-packages (from grpcio>=1.48.2->tensorboard==2.16.2) (4.16.0)\n#10 11.67 Collecting cloudpickle>=3.0\n#10 11.68   Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)\n#10 11.78 Collecting tzdata\n#10 11.81   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)\n#10 11.83      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 348.2/348.2 kB 20.1 MB/s eta 0:00:00\n#10 11.89 Requirement already satisfied: markupsafe>=2.1.1 in /usr/local/lib/python3.10/site-packages (from werkzeug>=1.0.1->tensorboard==2.16.2) (3.0.4)\n#10 12.46 Installing collected packages: werkzeug, tzdata, tqdm, threadpoolctl, tensorboard-data-server, six, pyparsing, protobuf, Pillow, numpy, markdown, kiwisolver, grpcio, fonttools, cycler, cloudpickle, absl-py, tensorboard, scipy, python-dateutil, joblib, contourpy, scikit-learn, matplotlib, adversarial-robustness-toolbox\n#10 13.03   Attempting uninstall: Pillow\n#10 13.03     Found existing installation: pillow 12.3.0\n#10 13.06     Uninstalling pillow-12.3.0:\n#10 13.15       Successfully uninstalled pillow-12.3.0\n#10 13.49   Attempting uninstall: numpy\n#10 13.49     Found existing installation: numpy 2.2.6\n#10 13.61     Uninstalling numpy-2.2.6:\n#10 15.09       Successfully uninstalled numpy-2.2.6\n#10 23.99 Successfully installed Pillow-10.2.0 absl-py-2.5.1 adversarial-robustness-toolbox-1.17.1 cloudpickle-3.1.3 contourpy-1.3.2 cycler-0.12.1 fonttools-4.65.0 grpcio-1.86.0 joblib-1.6.0 kiwisolver-1.5.1 markdown-3.10.3 matplotlib-3.7.5 numpy-1.24.3 protobuf-7.37.0 pyparsing-3.3.3 python-dateutil-3.0.0 scikit-learn-1.3.2 scipy-1.15.3 six-1.17.0 tensorboard-2.16.2 tensorboard-data-server-0.7.2 threadpoolctl-3.8.0 tqdm-4.66.1 tzdata-2026.6 werkzeug-3.1.9\n#10 23.99 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n#10 24.19 \n#10 24.19 [notice] A new release of pip is available: 23.0.1 -> 26.3.1\n#10 24.19 [notice] To update, run: pip install --upgrade pip\n#10 25.23 No broken requirements found.\n#10 DONE 25.3s\n\n#11 [7/8] COPY . /workspace/uap\n#11 DONE 0.2s\n\n#12 [8/8] WORKDIR /workspace/uap\n#12 DONE 0.0s\n\n#13 exporting to image\n#13 exporting layers\n#13 exporting layers 29.7s done\n#13 exporting manifest sha256:eb8a0195ddf26be89fef585639efb3c32a4ed9fd755663ce17198c1f2920f0d6\n#13 exporting manifest sha256:eb8a0195ddf26be89fef585639efb3c32a4ed9fd755663ce17198c1f2920f0d6 0.2s done\n#13 exporting config sha256:2f67bbe618ee854060bc381ca00cba46f5217f7a6da17144f3364ef43aa25d4c\n#13 exporting config sha256:2f67bbe618ee854060bc381ca00cba46f5217f7a6da17144f3364ef43aa25d4c 0.0s done\n#13 exporting attestation manifest sha256:62806fe70cdb2f38e8308438e01eae61db00384f986495ee818b24254b97578b 0.0s done\n#13 exporting manifest list sha256:28dc71f1519aa96119e2e75cd93a7e4aab91b2737da1b10a1a2e26abc5010ffb done\n#13 naming to docker.io/tml/uap:latest done\n#13 unpacking to docker.io/tml/uap:latest\n#13 unpacking to docker.io/tml/uap:latest 7.5s done\n#13 DONE 37.6s\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/uap/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/uap/Dockerfile",
+ "timed_out": false
+}
+[   289s] round 13 CALLS destroy_container({"container": "uap", "force": false})
+[   289s]   <- destroy_container:
+{"ok": true, "result": {"container": "uap", "stopped": true, "killed": false, "removed": true, "exit_code": 143, "status": {"container": "uap", "state": "missing", "health": "missing", "reason": "removed", "usable": false}}}
+[   291s] round 14 CALLS provision_container({"image": "tml/uap:latest", "name": "uap", "gpu": "none"})
+[   292s]   <- provision_container:
+{"ok": true, "action": "created", "image": {"id": "28dc71f1519a", "tag": "tml/uap:latest", "built": false}, "status": {"container": "uap", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "uap", "id": "c71a20ae6c55", "image": "tml/uap:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/uap"}, "started_at": "2026-12-13T05:47:46.156469421Z", "usable": true}}
+[   298s] round 15 CALLS run_command_in_container({"container": "uap", "command": "python -m pip check && python - <<'PY'\nimport sys\nimport torch, torchvision, art\nimport train.train_cifar10, train.train_cifar10_multilabel\nimport encoder_training, encoder_trainingdata_preparation\nfrom torch.utils.tensorboard import SummaryWriter\nfrom tempfile import TemporaryDirectory\nfrom encoder import classifier\nfrom uap.train.model_structure import get_model\n\nprint(f'Python {sys.version.split()[0]} | PyTorch {torch.__version__} | torchvision {torchvision.__version__} | CUDA {torch.cuda.is_available()} | ART {art.__version__}')\nprint('Repository imports: OK')\ntorch.set_num_threads(1)\nwith torch.inference_mode():\n    logits = get_model('resnet18', gpu=False).eval()(torch.rand(1, 3, 32, 32))\n    encoded = classifier(10).eval()(logits)\nassert logits.shape == (1, 10) and encoded.shape == (1, 4)\nassert torch.isfinite(logits).all() and torch.isfinite(encoded).all()\nprint(f'ResNet18 -> encoder: {tuple(logits.shape)} -> {tuple(encoded.shape)} (finite)')\nwith TemporaryDirectory() as logdir, SummaryWriter(logdir) as writer:\n    writer.add_scalar('smoke/output', encoded[0, 0].item(), 0)\nprint('TensorBoard event write: OK')\nPY", "cwd": "/workspace/uap", "timeout": 60})
+[   302s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "python -m pip check && python - <<'PY'\nimport sys\nimport torch, torchvision, art\nimport train.train_cifar10, train.train_cifar10_multilabel\nimport encoder_training, encoder_trainingdata_preparation\nfrom torch.utils.tensorboard import SummaryWriter\nfrom tempfile import TemporaryDirectory\nfrom encoder import classifier\nfrom uap.train.model_structure import get_model\n\nprint(f'Python {sys.version.split()[0]} | PyTorch {torch.__version__} | torchvision {torchvision.__version__} | CUDA {torch.cuda.is_available()} | ART {art.__version__}')\nprint('Repository imports: OK')\ntorch.set_num_threads(1)\nwith torch.inference_mode():\n    logits = get_model('resnet18', gpu=False).eval()(torch.rand(1, 3, 32, 32))\n    encoded = classifier(10).eval()(logits)\nassert logits.shape == (1, 10) and encoded.shape == (1, 4)\nassert torch.isfinite(logits).all() and torch.isfinite(encoded).all()\nprint(f'ResNet18 -> encoder: {tuple(logits.shape)} -> {tuple(encoded.shape)} (finite)')\nwith TemporaryDirectory() as logdir, SummaryWriter(logdir) as writer:\n    writer.add_scalar('smoke/output', encoded[0, 0].item(), 0)\nprint('TensorBoard event write: OK')\nPY",
+ "exit_code": 0,
+ "stdout": "No broken requirements found.\nPython 3.10.22 | PyTorch 2.2.0+cpu | torchvision 0.17.0+cpu | CUDA False | ART 1.17.1\nRepository imports: OK\nResNet18 -> encoder: (1, 10) -> (1, 4) (finite)\nTensorBoard event write: OK\n",
+ "stderr": "",
+ "duration": 4.049,
+ "timed_out": false,
+ "error": null
+}
+[   305s] round 16 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/uap/test.py", "offset": 21, "limit": 17})
+[   305s]   <- read_file:
+@@ lines 22-38 of 202 | next offset 38 @@
+
+# 加载您之前保存的 fingerprint points
+with open("/home/fazhong/studio/uap/result/split_sets_150points_200views.pkl", "rb") as file:
+    fingerprint_points = pickle.load(file)
+
+# 现在 fingerprint_points 可用于您的 framework_building 和 framework_testing 函数
+# 假设所有模型和UAP向量已经准备好
+
+
+fv = get_model("resnet18",True, 10)
+fv.load_state_dict(torch.load("/home/fazhong/studio/uap/checkpoint/fv_resnet18/Tuesday_19_March_2024_13h_44m_32s/training_session_1-98-best.pth"))
+
+v_opt_np = np.load('/home/fazhong/studio/uap/v_opt.npy')
+v_opt_tensor = torch.from_numpy(v_opt_np).float()
+uap_vector = v_opt_tensor.to('cuda:0')  
+
+def compare_datasets(dataset1, dataset2):
+[   307s] round 17 CALLS container_status({"container": ""})
+[   307s]   <- container_status:
+{"ok": true, "containers": [{"container": "spectral-signatures", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "spectral-signatures", "id": "e2f525fe7a89", "image": "tml/spectral_signatures:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:45:16.232350484Z", "usable": true}, {"container": "deeplift", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "deeplift", "id": "0a16f7991520", "image": "tml/deeplift:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/deeplift"}, "started_at": "2026-12-13T05:45:29.496740754Z", "usable": true}, {"container": "optimized-preprocessing", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "optimized-preprocessing", "id": "781e37e65efb", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:45:58.341733434Z", "usable": true}, {"container": "ipmix", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ipmix", "id": "f1c263372b27", "image": "tml/ipmix:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:46:32.012352502Z", "usable": true}, {"container": "protopnet", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "protopnet", "id": "0a9e0847a7b9", "image": "tml/protopnet:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:47:03.481484837Z", "usable": true}, {"container": "ep-bnp", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ep-bnp", "id": "c10d274c3fe7", "image": "tml/ep_bnp:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:47:07.44980638Z", "usable": true}, {"container": "ffb", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ffb", "id": "80b51d0ec1c4", "image": "tml/ffb:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/src"}, "started_at": "2026-12-13T05:47:22.37893778Z", "usable": true}, {"container": "uap", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "uap", "id": "c71a20ae6c55", "image": "tml/uap:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/uap"}, "started_at": "2026-12-13T05:47:46.156469421Z", "usable": true}, {"container": "cert-watermark", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "cert-watermark", "id": "bd6ed678f88e", "image": "tml/cert_watermark:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:47:46.466637372Z", "usable": true}]}
+[   316s] round 18 AGENT SAYS:
+Built `tml/uap:latest` and left container `uap` (`c71a20ae6c55`) **running, healthy, and usable**. Its working directory is `/workspace/uap`. Open a shell with `docker exec -it uap bash`.
+
+**Validated on CPU:** `python -m pip check` found no broken requirements. An offline Python smoke test imported both CIFAR-10 training modules and the encoder modules, passed a random `1 × 3 × 32 × 32` tensor through the repository’s ResNet18 and encoder, and wrote a TensorBoard event. No datasets or pretrained weights were downloaded.
+
+```text
+No broken requirements found.
+Python 3.10.22 | PyTorch 2.2.0+cpu | torchvision 0.17.0+cpu | CUDA False | ART 1.17.1
+Repository imports: OK
+ResNet18 -> encoder: (1, 10) -> (1, 4) (finite)
+TensorBoard event write: OK
+```
+
+**Full experiments were not run.** `main.py` and `test.py` require CUDA and load checkpoints, fingerprint data, and `v_opt.npy` from hard-coded paths under `/home/fazhong/studio/uap`. The fingerprint-generation and default training paths also use CUDA; some preparation scripts explicitly select `cuda:1`. The Dockerfile can select CUDA wheels with `--build-arg TORCH_BUILD=cu121` for an NVIDIA host, but that build was not tested here.
+
+### Final Dockerfile
+
+```dockerfile
+FROM python:3.10-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace
+RUN pip install "setuptools<70"
+ARG TORCH_BUILD=cpu
+RUN pip install --index-url "https://download.pytorch.org/whl/${TORCH_BUILD}" --extra-index-url https://pypi.org/simple \
+    "torch==2.2.0+${TORCH_BUILD}" "torchvision==0.17.0+${TORCH_BUILD}"
+RUN pip install adversarial-robustness-toolbox==1.17.1 matplotlib==3.7.5 numpy==1.24.3 \
+    Pillow==10.2.0 scikit-learn==1.3.2 tqdm==4.66.1 tensorboard==2.16.2 \
+    && pip check
+COPY . /workspace/uap
+WORKDIR /workspace/uap
+ENV PYTHONPATH=/workspace:/workspace/uap:/workspace/uap/train
+CMD ["bash"]
+```
+
+==== SUMMARY ====
+time: 316s, agent rounds: 18
+tool calls: build_image x2, container_status x1, destroy_container x1, diagnose_container x1, generate_dockerfile x1, grep x4, inspect_repo x1, ls x1, provision_container x2, read_file x12, run_command_in_container x2
+images built: tml/uap:latest, tml/uap:latest
+
+LAST THING THE AGENT SAID:
+Built `tml/uap:latest` and left container `uap` (`c71a20ae6c55`) **running, healthy, and usable**. Its working directory is `/workspace/uap`. Open a shell with `docker exec -it uap bash`.
+
+**Validated on CPU:** `python -m pip check` found no broken requirements. An offline Python smoke test imported both CIFAR-10 training modules and the encoder modules, passed a random `1 × 3 × 32 × 32` tensor through the repository’s ResNet18 and encoder, and wrote a TensorBoard event. No datasets or pretrained weights were downloaded.
+
+```text
+No broken requirements found.
+Python 3.10.22 | PyTorch 2.2.0+cpu | torchvision 0.17.0+cpu | CUDA False | ART 1.17.1
+Repository imports: OK
+ResNet18 -> encoder: (1, 10) -> (1, 4) (finite)
+TensorBoard event write: OK
+```
+
+**Full experiments were not run.** `main.py` and `test.py` require CUDA and load checkpoints, fingerprint data, and `v_opt.npy` from hard-coded paths under `/home/fazhong/studio/uap`. The fingerprint-generation and default training paths also use CUDA; some preparation scripts explicitly select `cuda:1`. The Dockerfile can select CUDA wheels with `--build-arg TORCH_BUILD=cu121` for an NVIDIA host, but that build was not tested here.
+
+### Final Dockerfile
+
+```dockerfile
+FROM python:3.10-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace
+RUN pip install "setuptools<70"
+ARG TORCH_BUILD=cpu
+RUN pip install --index-url "https://download.pytorch.org/whl/${TORCH_BUILD}" --extra-index-url https://pypi.org/simple \
+    "torch==2.2.0+${TORCH_BUILD}" "torchvision==0.17.0+${TORCH_BUILD}"
+RUN pip install adversarial-robustness-toolbox==1.17.1 matplotlib==3.7.5 numpy==1.24.3 \
+    Pillow==10.2.0 scikit-learn==1.3.2 tqdm==4.66.1 tensorboard==2.16.2 \
+    && pip check
+COPY . /workspace/uap
+WORKDIR /workspace/uap
+ENV PYTHONPATH=/workspace:/workspace/uap:/workspace/uap/train
+CMD ["bash"]
+```

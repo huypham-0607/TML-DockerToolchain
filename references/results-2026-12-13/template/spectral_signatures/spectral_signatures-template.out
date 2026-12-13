@@ -1,0 +1,18 @@
+
+=== spectral_signatures: https://github.com/MadryLab/backdoor_data_poisoning @ c15096f (template)
+--- spectral_signatures: generated /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/spectral_signatures/Dockerfile
+    note: tensorflow==1.15.5: the dependency files do not pin tensorflow; version from code:compute_corr.py
+    note: protobuf<3.20: tensorflow 1.15.5 does not import with protobuf 4
+    note: h5py<3: Keras with tensorflow 1.15.5 cannot load saved models with h5py 3
+    note: setuptools<70: older code and packages import pkg_resources, which newer setuptools removed
+    note: installed from imports that no dependency file declares (unpinned, best effort): numpy scipy tqdm. Pin them, or remove any that are not real dependencies
+--- spectral_signatures: smoke test in tml-eval/spectral_signatures:template
+repository at /workspace
+python 3.7.17 | tensorflow 1.15.5 | numpy 1.18.5 | scipy 1.7.3 | tqdm 4.68.2
+poison() ok: pixel, pattern and ell triggers, single image and batch (0s)
+random CIFAR-10 stand-ins and a 30-step config written (2s)
+train.py ok: 100 poisoned training images (pixel trigger, label 9 -> 4), 30 steps, training accuracy 14.06%, checkpoint-30 (27s)
+eval.py ok: natural accuracy 10.00%, poisoned (trigger -> target) accuracy 0.00% (25s)
+compute_corr.py ok: spectral scores for the 296 target-class examples; flagged 45 (14 of the 100 poisoned, 31 clean) (11s)
+retraining ok: the flagged examples are left out, 86 poisoned images left (as compute_corr.py said) (20s)
+SMOKE OK

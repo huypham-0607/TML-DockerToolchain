@@ -1,0 +1,19 @@
+
+=== uap: https://github.com/faiimea/UAP @ 9f66dd0 (template)
+--- uap: generated /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/uap/Dockerfile
+    note: torchvision==0.16.0 does not work with torch==2.2.0: changed to torchvision==0.17.*
+    note: setuptools<70: older code and packages import pkg_resources, which newer setuptools removed
+    note: torch: CPU build (https://download.pytorch.org/whl/cpu). Docker on this machine cannot attach an NVIDIA GPU, or TML_TORCH_BUILD=cpu. On a GPU host, use the CUDA index instead (for example https://download.pytorch.org/whl/cu118)
+    note: requirements.txt: pillow is listed 2 times (10.1.0, 10.2.0): kept 10.2.0
+    note: requirements.txt: scikit-learn is listed 2 times (1.3.2, 1.3.0): kept 1.3.2
+    note: requirements.txt: adversarial-robustness-toolbox and art both install the module `art`: dropped art, kept adversarial-robustness-toolbox
+    note: the code imports the repository itself as the package `uap`: copied to /workspace/uap, with /workspace and /workspace/uap on PYTHONPATH
+    note: code calls CUDA without checking for a GPU (encoder_training.py:58, encoder_training.py:103, encoder_trainingdata_preparation.py:62 ...): that code needs an NVIDIA GPU (run the container with --gpus all on a GPU host); the rest may run on CPU
+--- uap: smoke test in tml-eval/uap:template
+python 3.10.22 | torch 2.2.0+cpu | torchvision 0.17.0+cpu | numpy 1.24.3 | scikit-learn 1.3.2 | ART 1.17.1 | cuda available False
+get_model works for: resnet18, resnet34
+get_model broken for: resnet50 (ImportError), vgg16 (ImportError), densenet121 (ImportError), googlenet (ImportError), mobilenet (ImportError), mobilenetv2 (ImportError), shufflenetv2 (ImportError), preactresnet18 (ModuleNotFoundError), resnext50 (ImportError), seresnet18 (ImportError)
+encoder classifier builds ok
+ART FGSM ok, max change 0.030
+ART universal perturbation ok, noise shape (1, 3, 32, 32)
+SMOKE OK

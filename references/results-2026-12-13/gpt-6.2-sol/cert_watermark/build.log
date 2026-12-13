@@ -1,0 +1,54 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 704B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/9] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#4 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 944B done
+#5 DONE 0.0s
+
+#6 [5/9] COPY Attacks/ ./Attacks/
+#6 CACHED
+
+#7 [2/9] WORKDIR /workspace
+#7 CACHED
+
+#8 [6/9] COPY Nets/ ./Nets/
+#8 CACHED
+
+#9 [3/9] RUN python -m pip install --index-url "https://download.pytorch.org/whl/cpu" --extra-index-url https://pypi.org/simple torch==2.7.1 torchvision==0.22.1
+#9 CACHED
+
+#10 [7/9] COPY watermarks/ ./watermarks/
+#10 CACHED
+
+#11 [4/9] RUN python -m pip install numpy==1.26.4 scipy==1.13.1 Pillow==11.3.0
+#11 CACHED
+
+#12 [8/9] COPY *.py README.md verdana.ttf ./
+#12 CACHED
+
+#13 [9/9] RUN sed -i '/^test()[[:space:]]*$/c\if __name__ == "__main__":\n    test()' Nets/*_models.py
+#13 DONE 0.2s
+
+#14 exporting to image
+#14 exporting layers 0.1s done
+#14 exporting manifest sha256:8c5ebb0f1c603bd1520dec2ad5352d286be1e3d47822b8b29c9e7f7579ed6abb done
+#14 exporting config sha256:2d7aca6dc0e544b702a8534a73441fb493d2642dd557fcacf311ed43aac8c21b done
+#14 exporting attestation manifest sha256:84b5979fd557127a4edd2257675b10540f101e5ba56e6e5a1aaf6ad89293e18b done
+#14 exporting manifest list sha256:3c90a704f9e04cabd1d6e0a2cd19525601e370f3d28a7d2c7ec4c774f74a6120 done
+#14 naming to docker.io/tml/cert_watermark:latest done
+#14 unpacking to docker.io/tml/cert_watermark:latest 0.0s done
+#14 DONE 0.1s

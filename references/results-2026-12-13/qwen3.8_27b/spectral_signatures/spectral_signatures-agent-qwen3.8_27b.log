@@ -1,0 +1,1145 @@
+PROMPT: Containerize the repository at /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures so that its code can run. At the end, show the final Dockerfile you used.
+step limit: 150
+
+[    49s] round 1 CALLS inspect_repo({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures"})
+[    49s]   <- inspect_repo:
+{
+ "root": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures",
+ "primary_language": "Python",
+ "languages": {
+  "Python": 7
+ },
+ "total_files": 11,
+ "tree": "spectral_signatures/\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 compute_corr.py\n\u251c\u2500\u2500 config.json\n\u251c\u2500\u2500 dataset_input.py\n\u251c\u2500\u2500 eval.py\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 resnet.py\n\u251c\u2500\u2500 train.py\n\u251c\u2500\u2500 train_and_compute_corr.py\n\u2514\u2500\u2500 utilities.py",
+ "important_files": {
+  "documentation": [
+   "README.md"
+  ],
+  "entry_points": [
+   "eval.py",
+   "train.py",
+   "train_and_compute_corr.py"
+  ],
+  "license": [
+   "LICENSE"
+  ]
+ },
+ "existing_docker": {
+  "present": false,
+  "dockerfiles": [],
+  "compose": [],
+  "apptainer": []
+ },
+ "large_files": [],
+ "dependency_files": [],
+ "python_requires": [],
+ "packages": {},
+ "conda_channels": [],
+ "index_urls": [],
+ "install_commands": [],
+ "setup_sections": [],
+ "search_results": [],
+ "environment": {
+  "python": {
+   "value": "3.7",
+   "confidence": 0.4,
+   "constraints": [
+    ">=3.5,<=3.7"
+   ],
+   "conflict": false
+  },
+  "cuda": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  },
+  "cudnn": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  },
+  "tensorflow": {
+   "value": "1.15.5",
+   "confidence": 0.5,
+   "constraints": [],
+   "conflict": false
+  }
+ },
+ "frameworks": [
+  "tensorflow"
+ ],
+ "third_party_imports": [
+  "numpy",
+  "scipy",
+  "tensorflow",
+  "tqdm"
+ ],
+ "imports_itself_as": null,
+ "gpu": {
+  "uses_cuda": false,
+  "gpu_required": false,
+  "needs_nvcc": false,
+  "hardcoded_cuda": []
+ },
+ "warnings": [
+  "no CUDA usage found; a CPU image may be enough"
+ ]
+}
+[    53s] round 2 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures/README.md"})
+[    53s] round 2 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures/train.py"})
+[    53s]   <- read_file:
+@@ lines 1-100 of 169 | next offset 100 @@
+"""Trains a model, saving checkpoints and tensorboard summaries along
+   the way."""
+from __future__ import absolute_import
+from __future__ import division
+from __future__ import print_function
+
+import argparse
+from datetime import datetime
+import json
+import math
+import os
+import shutil
+import sys
+from timeit import default_timer as timer
+
+import numpy as np
+import tensorflow as tf
+import tensorflow.contrib.slim as slim
+from tqdm import trange
+
+import dataset_input
+from eval import evaluate 
+import resnet
+import utilities
+
+def train(config):
+    # seeding randomness
+    tf.set_random_seed(config.training.tf_random_seed)
+    np.random.seed(config.training.np_random_seed)
+
+    # Setting up training parameters
+    max_num_training_steps = config.training.max_num_training_steps
+    step_size_schedule = config.training.step_size_schedule
+    weight_decay = config.training.weight_decay
+    momentum = config.training.momentum
+    batch_size = config.training.batch_size
+    eval_during_training = config.training.eval_during_training
+    num_clean_examples = config.training.num_examples
+    if eval_during_training:
+        num_eval_steps = config.training.num_eval_steps
+
+    # Setting up output parameters
+    num_output_steps = config.training.num_output_steps
+    num_summary_steps = config.training.num_summary_steps
+    num_checkpoint_steps = config.training.num_checkpoint_steps
+
+    # Setting up the data and the model
+    dataset = dataset_input.CIFAR10Data(config,
+                                            seed=config.training.np_random_seed)
+    print('Num Poisoned Left: {}'.format(dataset.num_poisoned_left))
+    print('Poison Position: {}'.format(config.data.position))
+    print('Poison Color: {}'.format(config.data.color))
+    num_training_examples = len(dataset.train_data.xs)
+    global_step = tf.contrib.framework.get_or_create_global_step()
+    model = resnet.Model(config.model)
+
+    # uncomment to get a list of trainable variables
+    model_vars = tf.trainable_variables()
+    slim.model_analyzer.analyze_vars(model_vars, print_info=True)
+
+    # Setting up the optimizer
+    boundaries = [int(sss[0]) for sss in step_size_schedule]
+    boundaries = boundaries[1:]
+    values = [sss[1] for sss in step_size_schedule]
+    learning_rate = tf.train.piecewise_constant(
+        tf.cast(global_step, tf.int32),
+        boundaries,
+        values)
+    total_loss = model.mean_xent + weight_decay * model.weight_decay_loss
+
+    optimizer = tf.train.MomentumOptimizer(learning_rate, momentum)
+    train_step = optimizer.minimize( total_loss, global_step=global_step)
+
+    # Setting up the Tensorboard and checkpoint outputs
+    model_dir = config.model.output_dir
+    if eval_during_training:
+        eval_dir = os.path.join(model_dir, 'eval')
+        if not os.path.exists(eval_dir):
+          os.makedirs(eval_dir)
+
+    # We add accuracy and xent twice so we can easily make three types of
+    # comparisons in Tensorboard:
+    # - train vs eval (for a single run)
+    # - train of different runs
+    # - eval of different runs
+
+    saver = tf.train.Saver(max_to_keep=3)
+
+    tf.summary.scalar('accuracy_nat_train', model.accuracy, collections=['nat'])
+    tf.summary.scalar('accuracy_nat', model.accuracy, collections = ['nat'])
+    tf.summary.scalar('xent_nat_train', model.xent / batch_size,
+                                                        collections=['nat'])
+    tf.summary.scalar('xent_nat', model.xent / batch_size, collections=['nat'])
+    tf.summary.image('images_nat_train', model.train_xs, collections=['nat'])
+    tf.summary.scalar('learning_rate', learning_rate, collections=['nat'])
+    nat_summaries = tf.summary.merge_all('nat')
+
+    with tf.Session() as sess:
+      print('Dataset Size: ', len(dataset.train_data.xs))
+
+[    53s]   <- read_file:
+@@ lines 1-29 of 29 @@
+# Backdoor Attacks on CIFAR10
+
+This is a simple Resnet for CIFAR implementation supporting the detection of
+backdoor attacks with spectral signatures.
+
+
+- `train.py` trains
+- `eval.py` evals once (`--loop` flag for infinite loop)
+- `config.json` has all the options
+- `compute_corr` performs the spectral signature detection
+
+
+The simplest usage is to change the "data" section of the config.json file.
+
+- `poison_method` can be `pixel`, `pattern`, or `ell`
+- `poison_eps` refers to how many corrupted images are added
+- `clean_label` refers to the class of images to which a mark is added
+- `target_label` refers to the label assigned to corrupted images
+- `position` and `color` are the parameters for the backdoor trigger
+- `percentile` represents how many images to keep
+
+The `compute_corr.py` file will load the latest checkpoint from the given output 
+directory in the config file and perform the spectral signature detection.
+The code will print (to stdout) the top singular values with and without
+the corrupted inputs, as well as the number of corrupted images removed as
+having a high score.
+The model directory is then updated with a numpy file containing the indices
+of the top scores, so that if the train file was run again, the model would 
+be trained without training inputs corresponding to the removed indices.
+[    62s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures/eval.py"})
+[    62s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures/compute_corr.py"})
+[    62s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures/dataset_input.py"})
+[    62s]   <- read_file:
+@@ lines 1-100 of 197 | next offset 100 @@
+"""
+Infinite evaluation loop going through the checkpoints in the model directory
+as they appear and evaluating them. Accuracy and average loss are printed and
+added as tensorboard summaries.
+"""
+from __future__ import absolute_import
+from __future__ import division
+from __future__ import print_function
+
+import argparse
+from datetime import datetime
+import json
+import math
+import os
+import sys
+import time
+
+import numpy as np
+import tensorflow as tf
+from tqdm import trange
+
+import dataset_input
+import resnet
+import utilities
+
+# A function for evaluating a single checkpoint
+def evaluate(model, sess, config, summary_writer=None):
+    eval_batch_size = config.eval.batch_size
+
+    model_dir = config.model.output_dir
+    # Setting up the Tensorboard and checkpoint outputs
+    if not os.path.exists(model_dir):
+        os.makedirs(model_dir)
+
+    poison_method = config.data.poison_method
+    clean_label = config.data.clean_label
+    target_label = config.data.target_label
+    position = config.data.position
+    color = config.data.color
+    dataset = dataset_input.CIFAR10Data(config,
+                                        seed=config.training.np_random_seed)
+    print(poison_method, clean_label, target_label, position, color)
+
+    global_step = tf.contrib.framework.get_or_create_global_step()
+    # Iterate over the samples batch-by-batch
+    num_eval_examples = len(dataset.eval_data.xs)
+    num_clean_examples = 0
+    num_batches = int(math.ceil(num_eval_examples / eval_batch_size))
+    total_xent_nat = 0.
+    total_corr_nat = 0
+    total_xent_pois = 0.
+    total_corr_pois = 0
+
+    for ibatch in trange(num_batches):
+      bstart = ibatch * eval_batch_size
+      bend = min(bstart + eval_batch_size, num_eval_examples)
+
+      x_batch = dataset.eval_data.xs[bstart:bend, :]
+      y_batch = dataset.eval_data.ys[bstart:bend]
+      pois_x_batch = dataset.poisoned_eval_data.xs[bstart:bend, :]
+      pois_y_batch = dataset.poisoned_eval_data.ys[bstart:bend]
+
+      dict_nat = {model.x_input: x_batch,
+                  model.y_input: y_batch,
+                  model.is_training: False}
+
+      cur_corr_nat, cur_xent_nat = sess.run(
+                                      [model.num_correct,model.xent],
+                                      feed_dict = dict_nat)
+      total_xent_nat += cur_xent_nat
+      total_corr_nat += cur_corr_nat
+
+      if clean_label > -1:
+        clean_indices = np.where(y_batch==clean_label)[0]
+        if len(clean_indices)==0: continue
+        pois_x_batch = pois_x_batch[clean_indices]
+        pois_y_batch = np.repeat(target_label, len(clean_indices))
+      else: 
+        pois_y_batch = np.repeat(target_label, bend-bstart)
+      num_clean_examples += len(pois_x_batch)
+
+      dict_pois = {model.x_input: pois_x_batch,
+                   model.y_input: pois_y_batch,
+                   model.is_training: False}
+
+      cur_corr_pois, cur_xent_pois = sess.run(
+                                      [model.num_correct,model.xent],
+                                      feed_dict = dict_pois)
+      total_xent_pois += cur_xent_pois
+      total_corr_pois += cur_corr_pois
+
+    avg_xent_nat = total_xent_nat / num_eval_examples
+    acc_nat = total_corr_nat / num_eval_examples
+    avg_xent_pois = total_xent_pois / num_clean_examples
+    acc_pois = total_corr_pois / num_clean_examples
+
+    if summary_writer:
+        summary = tf.Summary(value=[
+              tf.Summary.Value(tag='xent_nat_eval', simple_value= avg_xent_nat),
+              tf.Summary.Value(tag='xent_nat', simple_value= avg_xent_nat),
+[    62s]   <- read_file:
+@@ lines 1-100 of 147 | next offset 100 @@
+"""Trains a model, saving checkpoints and tensorboard summaries along
+   the way."""
+from __future__ import absolute_import
+from __future__ import division
+from __future__ import print_function
+
+import argparse
+from datetime import datetime
+import json
+import math
+import os
+import shutil
+import sys
+from timeit import default_timer as timer
+
+import numpy as np
+import tensorflow as tf
+import tensorflow.contrib.slim as slim
+from tqdm import trange
+
+import dataset_input
+from eval import evaluate 
+import resnet
+import utilities
+
+def compute_corr(config):
+    # seeding randomness
+    tf.set_random_seed(config.training.tf_random_seed)
+    np.random.seed(config.training.np_random_seed)
+
+    # Setting up the data and the model
+    poison_eps = config.data.poison_eps
+    clean_label = config.data.clean_label
+    target_label = config.data.target_label
+    dataset = dataset_input.CIFAR10Data(config,
+                                        seed=config.training.np_random_seed)
+    num_poisoned_left = dataset.num_poisoned_left
+    print('Num poisoned left: ', num_poisoned_left)
+    num_training_examples = len(dataset.train_data.xs)
+    global_step = tf.contrib.framework.get_or_create_global_step()
+    model = resnet.Model(config.model)
+
+
+    # Setting up the Tensorboard and checkpoint outputs
+    model_dir = config.model.output_dir
+
+    saver = tf.train.Saver(max_to_keep=3)
+
+    with tf.Session() as sess:
+
+        # initialize data augmentation
+        print('Dataset Size: ', len(dataset.train_data.xs))
+
+        sess.run(tf.global_variables_initializer())
+            
+        latest_checkpoint = tf.train.latest_checkpoint(model_dir)
+        if latest_checkpoint is not None:
+            saver.restore(sess, latest_checkpoint)
+            print('Restoring last saved checkpoint: ', latest_checkpoint)
+        else:
+            print('Check model directory')
+            exit()
+
+        lbl = target_label
+        cur_indices = np.where(dataset.train_data.ys==lbl)[0]
+        cur_examples = len(cur_indices)
+        print('Label, num ex: ', lbl, cur_examples)
+        cur_op = model.representation
+        for iex in trange(cur_examples):
+            cur_im = cur_indices[iex]
+            x_batch = dataset.train_data.xs[cur_im:cur_im+1,:]
+            y_batch = dataset.train_data.ys[cur_im:cur_im+1]
+
+            dict_nat = {model.x_input: x_batch,
+                        model.y_input: y_batch,
+                        model.is_training: False}
+
+            batch_grads = sess.run(cur_op, feed_dict=dict_nat)
+            if iex==0:
+                clean_cov = np.zeros(shape=(cur_examples-num_poisoned_left, len(batch_grads)))
+                full_cov = np.zeros(shape=(cur_examples, len(batch_grads)))
+            if iex < (cur_examples-num_poisoned_left):
+                clean_cov[iex]=batch_grads
+            full_cov[iex] = batch_grads
+
+        #np.save(corr_dir+str(lbl)+'_full_cov.npy', full_cov)
+        total_p = config.data.percentile            
+        clean_mean = np.mean(clean_cov, axis=0, keepdims=True)
+        full_mean = np.mean(full_cov, axis=0, keepdims=True)            
+
+        print('Norm of Difference in Mean: ', np.linalg.norm(clean_mean-full_mean))
+        clean_centered_cov = clean_cov - clean_mean
+        s_clean = np.linalg.svd(clean_centered_cov, full_matrices=False, compute_uv=False)
+        print('Top 7 Clean SVs: ', s_clean[0:7])
+        
+        centered_cov = full_cov - full_mean
+        u,s,v = np.linalg.svd(centered_cov, full_matrices=False)
+        print('Top 7 Singular Values: ', s[0:7])
+        eigs = v[0:1]  
+        p = total_p
+[    62s]   <- read_file:
+@@ lines 1-100 of 211 | next offset 100 @@
+"""
+Utilities for importing the CIFAR10 dataset.
+
+Each image in the dataset is a numpy array of shape (32, 32, 3), with the values
+being unsigned integers (i.e., in the range 0,1,...,255).
+"""
+
+from __future__ import absolute_import
+from __future__ import division
+from __future__ import print_function
+
+import os
+import pickle
+import random
+import os
+import sys
+import tensorflow as tf
+version = sys.version_info
+
+import numpy as np
+import scipy.io as sio
+from functools import reduce
+
+def poison(x, method, pos, col):
+    ret_x = np.copy(x)
+    col_arr = np.asarray(col)
+    if ret_x.ndim == 3:
+        #only one image was passed
+        if method=='pixel':
+            ret_x[pos[0],pos[1],:] = col_arr
+        elif method=='pattern':
+            ret_x[pos[0],pos[1],:] = col_arr
+            ret_x[pos[0]+1,pos[1]+1,:] = col_arr
+            ret_x[pos[0]-1,pos[1]+1,:] = col_arr
+            ret_x[pos[0]+1,pos[1]-1,:] = col_arr
+            ret_x[pos[0]-1,pos[1]-1,:] = col_arr
+        elif method=='ell':
+            ret_x[pos[0], pos[1],:] = col_arr
+            ret_x[pos[0]+1, pos[1],:] = col_arr
+            ret_x[pos[0], pos[1]+1,:] = col_arr
+    else:
+        #batch was passed
+        if method=='pixel':
+            ret_x[:,pos[0],pos[1],:] = col_arr
+        elif method=='pattern':
+            ret_x[:,pos[0],pos[1],:] = col_arr
+            ret_x[:,pos[0]+1,pos[1]+1,:] = col_arr
+            ret_x[:,pos[0]-1,pos[1]+1,:] = col_arr
+            ret_x[:,pos[0]+1,pos[1]-1,:] = col_arr
+            ret_x[:,pos[0]-1,pos[1]-1,:] = col_arr
+        elif method=='ell':
+            ret_x[:,pos[0], pos[1],:] = col_arr
+            ret_x[:,pos[0]+1, pos[1],:] = col_arr
+            ret_x[:,pos[0], pos[1]+1,:] = col_arr
+    return ret_x
+
+class CIFAR10Data(object):
+    """
+    Unpickles the CIFAR10 dataset from a specified folder containing a pickled
+    version following the format of Krizhevsky which can be found
+    [here](https://www.cs.toronto.edu/~kriz/cifar.html).
+
+    Inputs to constructor
+    =====================
+
+        - path: path to the pickled dataset. The training data must be pickled
+        into five files named data_batch_i for i = 1, ..., 5, containing 10,000
+        examples each, the test data
+        must be pickled into a single file called test_batch containing 10,000
+        examples, and the 10 class names must be
+        pickled into a file called batches.meta. The pickled examples should
+        be stored as a tuple of two objects: an array of 10,000 32x32x3-shaped
+        arrays, and an array of their 10,000 true labels.
+
+    """
+    def __init__(self, config, seed=None):
+        train_filenames = ['data_batch_{}'.format(ii + 1) for ii in range(5)]
+        eval_filename = 'test_batch'
+        metadata_filename = 'batches.meta'
+        self.rng = np.random.RandomState(1) if seed is None else np.random.RandomState(seed)
+
+        model_dir = config.model.output_dir
+        path = config.data.cifar10_path
+        method = config.data.poison_method
+        eps = config.data.poison_eps
+        clean = config.data.clean_label
+        target = config.data.target_label
+        position = config.data.position
+        color = config.data.color
+        num_training_examples = config.training.num_examples
+
+        train_images = np.zeros((50000, 32, 32, 3), dtype='uint8')
+        train_labels = np.zeros(50000, dtype='int32')
+        for ii, fname in enumerate(train_filenames):
+            cur_images, cur_labels = self._load_datafile(os.path.join(path, fname))
+            train_images[ii * 10000 : (ii+1) * 10000, ...] = cur_images
+            train_labels[ii * 10000 : (ii+1) * 10000, ...] = cur_labels
+        eval_images, eval_labels = self._load_datafile(
+            os.path.join(path, eval_filename))
+
+[    72s] round 4 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures/config.json"})
+[    72s] round 4 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures/resnet.py", "limit": 60})
+[    72s] round 4 CALLS generate_dockerfile({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures"})
+[    72s]   <- read_file:
+@@ lines 1-40 of 40 @@
+{
+  "model": {
+      "per_im_std": false,
+      "filters": [16, 16, 32, 64],
+      "output_dir": "output/"
+  },
+
+  "training": {
+      "tf_random_seed": 85123,
+      "np_random_seed": 19233,
+      "max_num_training_steps": 80000,
+      "num_output_steps": 100,
+      "num_summary_steps": 100,
+      "num_eval_steps": 500,
+      "num_checkpoint_steps": 500,
+      "batch_size": 128,
+      "step_size_schedule": [[0, 0.1], [30000, 0.01], [60000, 0.001]],
+      "momentum": 0.9,
+      "weight_decay": 0.0002,
+      "eval_during_training": true,
+      "num_examples": 50000
+  },
+
+  "eval": {
+      "num_eval_examples": 10000,
+      "batch_size": 1000
+  },
+
+  "data": {
+      "dataset": "CIFAR10",
+      "cifar10_path": "/scratch/datasets/cifar10",
+      "poison_method": "pixel",
+      "poison_eps": 500,
+      "clean_label": 9,
+      "target_label": 4,
+      "position": [11,16],
+      "color": [101, 0, 25],
+      "percentile": 85
+  }
+}
+[    72s]   <- read_file:
+@@ lines 1-60 of 182 | next offset 60 @@
+# based on https://github.com/tensorflow/models/tree/master/resnet
+from __future__ import absolute_import
+from __future__ import division
+from __future__ import print_function
+
+import numpy as np
+import tensorflow as tf
+
+class Model(object):
+  """ResNet model."""
+
+  def __init__(self, config):
+    """ResNet constructor.
+    """
+    self._per_im_std = config.per_im_std
+    self._build_model(config.filters)
+
+  def add_internal_summaries(self):
+    pass
+
+  def _stride_arr(self, stride):
+    """Map a stride scalar to the stride array for tf.nn.conv2d."""
+    return [1, stride, stride, 1]
+
+  def _build_model(self, filters):
+    """Build the core model within the graph."""
+    with tf.variable_scope('input'):
+
+      self.x_input = tf.placeholder(tf.float32, shape=[None, 32, 32, 3])
+      self.y_input = tf.placeholder(tf.int64, shape=None)
+
+      self.is_training = tf.placeholder(tf.bool)
+      padded = tf.map_fn(lambda img: tf.image.resize_image_with_crop_or_pad(
+        img, 32 + 4, 32 + 4), self.x_input)
+      cropped = tf.map_fn(lambda img: tf.random_crop(img, 
+        [32, 32, 3]), padded)
+      flipped = tf.map_fn(lambda img: tf.image.random_flip_left_right(img),
+         cropped)
+      x = tf.cond(self.is_training, lambda: flipped, lambda: self.x_input)
+      self.train_xs = x
+      x = self._conv('init_conv', x, 3, 3, filters[0], self._stride_arr(1))
+
+    strides = [1, 2, 2]
+    activate_before_residual = [True, False, False]
+    res_func = self._residual
+
+    # Update hps.num_residual_units to 9
+    with tf.variable_scope('unit_1_0'):
+      x = res_func(x, filters[0], filters[1], self._stride_arr(strides[0]),
+                   activate_before_residual[0])
+    for i in range(1, 5):
+      with tf.variable_scope('unit_1_%d' % i):
+        x = res_func(x, filters[1], filters[1], self._stride_arr(1), False)
+
+
+    with tf.variable_scope('unit_2_0'):
+      x = res_func(x, filters[1], filters[2], self._stride_arr(strides[1]),
+                   activate_before_residual[1])
+    for i in range(1, 5):
+      with tf.variable_scope('unit_2_%d' % i):
+[    72s]   <- generate_dockerfile:
+{
+ "dockerfile": "FROM python:3.7-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install \"setuptools<70\"\nRUN pip install \"tensorflow==1.15.5\" \"protobuf<3.20\" \"h5py<3\"\nRUN pip freeze | grep -iE '^(tensorflow|protobuf|h5py)==' > /tmp/framework-constraints.txt\nRUN for p in numpy scipy tqdm; do pip install \"$p\" -c /tmp/framework-constraints.txt || echo \"could not install $p (guessed from imports)\"; done\nCOPY . /workspace\nCMD [\"bash\"]\n",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/spectral_signatures/Dockerfile",
+ "notes": [
+  "tensorflow==1.15.5: the dependency files do not pin tensorflow; version from code:compute_corr.py",
+  "protobuf<3.20: tensorflow 1.15.5 does not import with protobuf 4",
+  "h5py<3: Keras with tensorflow 1.15.5 cannot load saved models with h5py 3",
+  "setuptools<70: older code and packages import pkg_resources, which newer setuptools removed",
+  "installed from imports that no dependency file declares (unpinned, best effort): numpy scipy tqdm. Pin them, or remove any that are not real dependencies"
+ ]
+}
+[    87s] round 5 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures", "dockerfile": "FROM python:3.7-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install \"setuptools<70\"\nRUN pip install \"tensorflow==1.15.5\" \"protobuf<3.20\" \"h5py<3\"\nRUN pip freeze | grep -iE '^(tensorflow|protobuf|h5py)==' > /tmp/framework-constraints.txt\nRUN for p in numpy scipy tqdm; do pip install \"$p\" -c /tmp/framework-constraints.txt || echo \"could not install $p (guessed from imports)\"; done\nCOPY . /workspace\nCMD [\"bash\"]\n"})
+[    87s]   <- build_image:
+{
+ "success": true,
+ "image": "tml/spectral_signatures:latest",
+ "exit_code": 0,
+ "log_tail": "#0 building with \"default\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 635B done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/python:3.7-slim\n#2 DONE 0.1s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [internal] load build context\n#4 transferring context: 3.27kB done\n#4 DONE 0.0s\n\n#5 [1/8] FROM docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b\n#5 resolve docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b 0.0s done\n#5 DONE 0.0s\n\n#6 [2/8] RUN apt-get update && apt-get install -y --no-install-recommends build-essential git     && rm -rf /var/lib/apt/lists/*\n#6 CACHED\n\n#7 [3/8] WORKDIR /workspace\n#7 CACHED\n\n#8 [4/8] RUN pip install \"setuptools<70\"\n#8 CACHED\n\n#9 [5/8] RUN pip install \"tensorflow==1.15.5\" \"protobuf<3.20\" \"h5py<3\"\n#9 CACHED\n\n#10 [6/8] RUN pip freeze | grep -iE '^(tensorflow|protobuf|h5py)==' > /tmp/framework-constraints.txt\n#10 CACHED\n\n#11 [7/8] RUN for p in numpy scipy tqdm; do pip install \"$p\" -c /tmp/framework-constraints.txt || echo \"could not install $p (guessed from imports)\"; done\n#11 CACHED\n\n#12 [8/8] COPY . /workspace\n#12 CACHED\n\n#13 exporting to image\n#13 exporting layers done\n#13 exporting manifest sha256:042bfa7e486e11f7afcdfbfe2d4719648fd74888ad6914db9360410c92063128 done\n#13 exporting config sha256:572f959154ca8d1c8099bc739b273e7f5d17af91b1e3be0ca2d0352b3eead7f4 done\n#13 exporting attestation manifest sha256:16ccd253bd2d6b332df251d0aa67414be0353651df5f6ed5b93866b3994b8993 done\n#13 exporting manifest list sha256:042d965bdbad93db33627309dd6f4a2658f307ddee3202258c26d81bf12538a9 done\n#13 naming to docker.io/tml/spectral_signatures:latest done\n#13 unpacking to docker.io/tml/spectral_signatures:latest done\n#13 DONE 0.0s\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/spectral_signatures/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/spectral_signatures/Dockerfile",
+ "timed_out": false
+}
+[   109s] round 6 CALLS provision_container({"image": "tml/spectral_signatures:latest", "name": "spectral_signatures"})
+[   111s]   <- provision_container:
+{"ok": true, "action": "created", "image": {"id": "042d965bdbad", "tag": "tml/spectral_signatures:latest", "built": false}, "status": {"container": "spectral_signatures", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "spectral_signatures", "id": "d54540b13ea3", "image": "tml/spectral_signatures:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T05:22:06.975147182Z", "usable": true}}
+[   141s] round 7 CALLS run_command_in_container({"container": "spectral_signatures", "command": "python -c \"import sys; print('Python', sys.version); import tensorflow as tf; print('TF', tf.__version__); import numpy, scipy, tqdm; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'tqdm', tqdm.__version__); print('GPU devices:', len(tf.config.list_physical_devices('GPU')))\"", "cwd": "/workspace"})
+[   142s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "python -c \"import sys; print('Python', sys.version); import tensorflow as tf; print('TF', tf.__version__); import numpy, scipy, tqdm; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'tqdm', tqdm.__version__); print('GPU devices:', len(tf.config.list_physical_devices('GPU')))\"",
+ "exit_code": 1,
+ "stdout": "Python 3.7.17 (default, Sep 20 2023, 11:59:52) \n[GCC 12.2.0]\nTF 1.15.5\nnumpy 1.18.5 scipy 1.7.3 tqdm 4.68.2\n",
+ "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/local/lib/python3.7/site-packages/tensorflow_core/python/util/module_wrapper.py\", line 193, in __getattr__\n    attr = getattr(self._tfmw_wrapped_module, name)\nAttributeError: module 'tensorflow._api.v1.config' has no attribute 'list_physical_devices'\n",
+ "duration": 1.027,
+ "timed_out": false,
+ "error": null
+}
+[   170s] round 8 CALLS run_command_in_container({"command": "python -c \"import tensorflow as tf; print('GPU available:', tf.test.is_gpu_available())\" 2>&1 | tail -1", "cwd": "/workspace", "container": "spectral_signatures"})
+[   171s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "python -c \"import tensorflow as tf; print('GPU available:', tf.test.is_gpu_available())\" 2>&1 | tail -1",
+ "exit_code": 0,
+ "stdout": "GPU available: False\n",
+ "stderr": "",
+ "duration": 0.742,
+ "timed_out": false,
+ "error": null
+}
+[   182s] round 9 AGENT SAYS:
+TF 1.15.5 and all dependencies import fine; no GPU here but the code has no hardcoded CUDA so CPU is sufficient. Now the repo's own code:
+[   182s] round 9 CALLS run_command_in_container({"command": "cd /workspace && python - <<'EOF'\nimport json\nimport numpy as np\nimport tensorflow as tf\nimport resnet, dataset_input, utilities\nfrom eval import evaluate\nprint(\"repo modules imported OK\")\n\nclass Cfg: pass\nconfig = json.load(open('config.json'))\nmodel = resnet.Model(config['model'])\n\nwith tf.Session() as sess:\n    sess.run(tf.global_variables_initializer())\n    xs = np.random.randint(0, 255, size=(2, 32, 32, 3)).astype(np.float32)\n    ys = np.array([1, 2], dtype=np.int64)\n    out = sess.run([model.xent, model.accuracy, model.num_correct, model.representation],\n                   feed_dict={model.x_input: xs, model.y_input: ys, model.is_training: False})\n    print(\"xent:\", out[0], \"num_correct:\", out[2], \"representation shape:\", out[3].shape)\nprint(\"SMOKE TEST PASSED\")\nEOF", "cwd": "/workspace", "container": "spectral_signatures", "timeout": 240})
+[   183s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "cd /workspace && python - <<'EOF'\nimport json\nimport numpy as np\nimport tensorflow as tf\nimport resnet, dataset_input, utilities\nfrom eval import evaluate\nprint(\"repo modules imported OK\")\n\nclass Cfg: pass\nconfig = json.load(open('config.json'))\nmodel = resnet.Model(config['model'])\n\nwith tf.Session() as sess:\n    sess.run(tf.global_variables_initializer())\n    xs = np.random.randint(0, 255, size=(2, 32, 32, 3)).astype(np.float32)\n    ys = np.array([1, 2], dtype=np.int64)\n    out = sess.run([model.xent, model.accuracy, model.num_correct, model.representation],\n                   feed_dict={model.x_input: xs, model.y_input: ys, model.is_training: False})\n    print(\"xent:\", out[0], \"num_correct:\", out[2], \"representation shape:\", out[3].shape)\nprint(\"SMOKE TEST PASSED\")\nEOF",
+ "exit_code": 1,
+ "stdout": "repo modules imported OK\n",
+ "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"/workspace/resnet.py\", line 15, in __init__\n    self._per_im_std = config.per_im_std\nAttributeError: 'dict' object has no attribute 'per_im_std'\n",
+ "duration": 1.259,
+ "timed_out": false,
+ "error": null
+}
+[   204s] round 10 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures/train.py", "offset": 100})
+[   204s]   <- read_file:
+@@ lines 101-169 of 169 @@
+      # Initialize the summary writer, global variables, and our time counter.
+      summary_writer = tf.summary.FileWriter(model_dir, sess.graph)
+      if eval_during_training:
+          eval_summary_writer = tf.summary.FileWriter(eval_dir)
+
+      sess.run(tf.global_variables_initializer())
+      training_time = 0.0
+
+      # Main training loop
+      for ii in range(max_num_training_steps+1):
+        x_batch, y_batch = dataset.train_data.get_next_batch(batch_size,
+                                                           multiple_passes=True)
+
+        nat_dict = {model.x_input: x_batch,
+                    model.y_input: y_batch,
+                    model.is_training: False}
+
+        # Output to stdout
+        if ii % num_output_steps == 0:
+          nat_acc = sess.run(model.accuracy, feed_dict=nat_dict)
+          print('Step {}:    ({})'.format(ii, datetime.now()))
+          print('    training nat accuracy {:.4}%'.format(nat_acc * 100))
+          if ii != 0:
+            print('    {} examples per second'.format(
+                num_output_steps * batch_size / training_time))
+            training_time = 0.0
+
+        # Tensorboard summaries
+        if ii % num_summary_steps == 0:
+          summary = sess.run(nat_summaries, feed_dict=nat_dict)
+          summary_writer.add_summary(summary, global_step.eval(sess))
+
+        # Write a checkpoint
+        if ii % num_checkpoint_steps == 0:
+          saver.save(sess,
+                     os.path.join(model_dir, 'checkpoint'),
+                     global_step=global_step)
+
+        if eval_during_training and ii % num_eval_steps == 0:  
+            evaluate(model, sess, config, eval_summary_writer)
+
+        # Actual training step
+        start = timer()
+        nat_dict[model.is_training] = True
+        sess.run(train_step, feed_dict=nat_dict)
+        end = timer()
+        training_time += end - start
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='Train script options',
+                                    formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    parser.add_argument('-c', '--config', type=str,
+                        help='path to config file',
+                        default='config.json', required=False)
+    args = parser.parse_args()
+
+    config_dict = utilities.get_config(args.config)
+
+    model_dir = config_dict['model']['output_dir']
+    if not os.path.exists(model_dir):
+      os.makedirs(model_dir)
+
+    # keep the configuration file with the model for reproducibility
+    with open(os.path.join(model_dir, 'config.json'), 'w') as f:
+        json.dump(config_dict, f, sort_keys=True, indent=4)
+
+    config = utilities.config_to_namedtuple(config_dict)
+    train(config)
+[   217s] round 11 AGENT SAYS:
+The config must go through `utilities.config_to_namedtuple`. Retrying:
+[   217s] round 11 CALLS run_command_in_container({"command": "cd /workspace && python - <<'EOF'\nimport json\nimport numpy as np\nimport tensorflow as tf\nimport resnet, dataset_input, utilities\nfrom eval import evaluate\nprint(\"repo modules imported OK\")\n\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nmodel = resnet.Model(config.model)\n\nwith tf.Session() as sess:\n    sess.run(tf.global_variables_initializer())\n    xs = np.random.randint(0, 255, size=(2, 32, 32, 3)).astype(np.float32)\n    ys = np.array([1, 2], dtype=np.int64)\n    out = sess.run([model.xent, model.num_correct, model.representation],\n                   feed_dict={model.x_input: xs, model.y_input: ys, model.is_training: False})\n    print(\"xent:\", out[0], \"num_correct:\", out[1], \"representation shape:\", out[2].shape)\nprint(\"SMOKE TEST PASSED\")\nEOF", "cwd": "/workspace", "container": "spectral_signatures", "timeout": 240})
+[   217s] round 11 CALLS run_command_in_container({"command": "cd /workspace && python train.py --help >/dev/null && python eval.py --help >/dev/null && python compute_corr.py --help >/dev/null && python train_and_compute_corr.py --help >/dev/null && echo \"ALL --help OK\"", "cwd": "/workspace", "container": "spectral_signatures"})
+[   219s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "cd /workspace && python - <<'EOF'\nimport json\nimport numpy as np\nimport tensorflow as tf\nimport resnet, dataset_input, utilities\nfrom eval import evaluate\nprint(\"repo modules imported OK\")\n\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nmodel = resnet.Model(config.model)\n\nwith tf.Session() as sess:\n    sess.run(tf.global_variables_initializer())\n    xs = np.random.randint(0, 255, size=(2, 32, 32, 3)).astype(np.float32)\n    ys = np.array([1, 2], dtype=np.int64)\n    out = sess.run([model.xent, model.num_correct, model.representation],\n                   feed_dict={model.x_input: xs, model.y_input: ys, model.is_training: False})\n    print(\"xent:\", out[0], \"num_correct:\", out[1], \"representation shape:\", out[2].shape)\nprint(\"SMOKE TEST PASSED\")\nEOF",
+ "exit_code": 0,
+ "stdout": "repo modules imported OK\nxent: 815.89404 num_correct: 1 representation shape: (4096,)\nSMOKE TEST PASSED\n",
+ "stderr": "WARNING:tensorflow:From /workspace/resnet.py:27: The name tf.variable_scope is deprecated. Please use tf.compat.v1.variable_scope instead.\n\nWARNING:tensorflow:From /workspace/resnet.py:29: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.\n\nWARNING:tensorflow:From /workspace/resnet.py:33: The name tf.image.resize_image_with_crop_or_pad is deprecated. Please use tf.image.resize_with_crop_or_pad instead.\n\nWARNING:tensorflow:From /workspace/resnet.py:35: The name tf.random_crop is deprecated. Please use tf.image.random_crop instead.\n\nWARNING:tensorflow:From /workspace/resnet.py:156: The name tf.get_variable is deprecated. Please use tf.compat.v1.get_variable instead.\n\nWARNING:tensorflow:\nThe TensorFlow contrib module will not be included in TensorFlow 2.0.\nFor more information, please see:\n  * https://github.com/tensorflow/community/blob/master/rfcs/20180907-contrib-sunset.md\n  * https://github.com/tensorflow/addons\n  * https://github.com/tensorflow/io (for I/O related ops)\nIf you depend on functionality not listed there, please file an issue.\n\nWARNING:tensorflow:From /workspace/resnet.py:164: where (from tensorflow.python.ops.array_ops) is deprecated and will be removed in a future version.\nInstructions for updating:\nUse tf.where in 2.0, which has the same broadcast rule as np.where\nWARNING:tensorflow:From /workspace/resnet.py:141: The name tf.logging.debug is deprecated. Please use tf.compat.v1.logging.debug instead.\n\nWARNING:tensorflow:From /workspace/resnet.py:135: The name tf.nn.avg_pool is deprecated. Please use tf.nn.avg_pool2d instead.\n\nWARNING:tensorflow:From /usr/local/lib/python3.7/site-packages/tensorflow_core/python/util/deprecation.py:507: UniformUnitScaling.__init__ (from tensorflow.python.ops.init_ops) is deprecated and will be removed in a future version.\nInstructions for updating:\nUse tf.initializers.variance_scaling instead with distribution=uniform to get equivalent behavior.\nWARNING:tensorflow:From /workspace/resnet.py:178: The name tf.nn.xw_plus_b is deprecated. Please use tf.compat.v1.nn.xw_plus_b instead.\n\nWARNING:tensorflow:From /workspace/resnet.py:147: The name tf.trainable_variables is deprecated. Please use tf.compat.v1.trainable_variables instead.\n\n2026-12-13 05:23:56.078509: I tensorflow/core/platform/cpu_feature_guard.cc:142] Your CPU supports instructions that this TensorFlow binary was not compiled to use: AVX2 FMA\n2026-12-13 05:23:56.083391: I tensorflow/core/platform/profile_utils/cpu_utils.cc:94] CPU Frequency: 2880000000 Hz\n2026-12-13 05:23:56.086692: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x564cd98d6940 initialized for platform Host (this does not guarantee that XLA will be used). Devices:\n2026-12-13 05:23:56.086791: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Host, Default Version\n",
+ "duration": 2.245,
+ "timed_out": false,
+ "error": null
+}
+[   221s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "cd /workspace && python train.py --help >/dev/null && python eval.py --help >/dev/null && python compute_corr.py --help >/dev/null && python train_and_compute_corr.py --help >/dev/null && echo \"ALL --help OK\"",
+ "exit_code": 0,
+ "stdout": "ALL --help OK\n",
+ "stderr": "WARNING:tensorflow:\nThe TensorFlow contrib module will not be included in TensorFlow 2.0.\nFor more information, please see:\n  * https://github.com/tensorflow/community/blob/master/rfcs/20180907-contrib-sunset.md\n  * https://github.com/tensorflow/addons\n  * https://github.com/tensorflow/io (for I/O related ops)\nIf you depend on functionality not listed there, please file an issue.\n\nWARNING:tensorflow:\nThe TensorFlow contrib module will not be included in TensorFlow 2.0.\nFor more information, please see:\n  * https://github.com/tensorflow/community/blob/master/rfcs/20180907-contrib-sunset.md\n  * https://github.com/tensorflow/addons\n  * https://github.com/tensorflow/io (for I/O related ops)\nIf you depend on functionality not listed there, please file an issue.\n\nWARNING:tensorflow:\nThe TensorFlow contrib module will not be included in TensorFlow 2.0.\nFor more information, please see:\n  * https://github.com/tensorflow/community/blob/master/rfcs/20180907-contrib-sunset.md\n  * https://github.com/tensorflow/addons\n  * https://github.com/tensorflow/io (for I/O related ops)\nIf you depend on functionality not listed there, please file an issue.\n\nWARNING:tensorflow:From train.py:28: The name tf.set_random_seed is deprecated. Please use tf.compat.v1.set_random_seed instead.\n\nTraceback (most recent call last):\n  File \"train.py\", line 169, in <module>\n    train(config)\n  File \"train.py\", line 49, in train\n    seed=config.training.np_random_seed)\n  File \"/workspace/dataset_input.py\", line 95, in __init__\n    cur_images, cur_labels = self._load_datafile(os.path.join(path, fname))\n  File \"/workspace/dataset_input.py\", line 153, in _load_datafile\n    with open(filename, 'rb') as fo:\nFileNotFoundError: [Errno 2] No such file or directory: '/scratch/datasets/cifar10/data_batch_1'\nWARNING:tensorflow:\nThe TensorFlow contrib module will not be included in TensorFlow 2.0.\nFor more information, please see:\n  * https://github.com/tensorflow/community/blob/master/rfcs/20180907-contrib-sunset.md\n  * https://github.com/tensorflow/addons\n  * https://github.com/tensorflow/io (for I/O related ops)\nIf you depend on functionality not listed there, please file an issue.\n\nWARNING:tensorflow:From compute_corr.py:28: The name tf.set_random_seed is deprecated. Please use tf.compat.v1.set_random_seed instead.\n\nTraceback (most recent call last):\n  File \"compute_corr.py\", line 147, in <module>\n    compute_corr(config)\n  File \"compute_corr.py\", line 36, in compute_corr\n    seed=config.training.np_random_seed)\n  File \"/workspace/dataset_input.py\", line 95, in __init__\n    cur_images, cur_labels = self._load_datafile(os.path.join(path, fname))\n  File \"/workspace/dataset_input.py\", line 153, in _load_datafile\n    with open(filename, 'rb') as fo:\nFileNotFoundError: [Errno 2] No such file or directory: '/scratch/datasets/cifar10/data_batch_1'\n",
+ "duration": 4.446,
+ "timed_out": false,
+ "error": null
+}
+[   253s] round 12 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures/dataset_input.py", "offset": 100})
+[   253s] round 12 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/spectral_signatures/utilities.py"})
+[   253s]   <- read_file:
+@@ lines 1-33 of 33 @@
+from collections import namedtuple
+import json
+import os
+
+import numpy as np
+
+def get_config(config_path):
+    with open(config_path) as config_file:
+        base_config = json.load(config_file)
+
+    if os.path.exists('job_parameters.json'):
+        with open('job_parameters.json') as param_config_file:
+            param_config = json.load(param_config_file)
+    else:
+        param_config = {}
+
+    config = base_config
+    for section, d in param_config.items():
+        for k in d:
+            assert k in config[section]
+        config[section].update(d)
+    return config
+
+
+def config_to_namedtuple(obj):
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            obj[key] = config_to_namedtuple(value) 
+        return namedtuple('GenericDict', obj.keys())(**obj)
+    elif isinstance(obj, list):
+        return [config_to_namedtuple(item) for item in obj]
+    else:
+        return obj
+[   253s]   <- read_file:
+@@ lines 101-200 of 211 | next offset 200 @@
+        if eps>0:
+            if clean>-1:
+                clean_indices = np.where(train_labels==clean)[0]
+            else:
+                clean_indices = np.where(train_labels!=target)[0]
+            poison_indices = self.rng.choice(clean_indices, eps, replace=False)
+            poison_images = np.zeros((eps, 32, 32, 3))
+            for i in range(eps):
+                poison_images[i] = poison(train_images[poison_indices[i]], method, position, color)
+            train_images = np.concatenate((train_images, poison_images), axis=0)
+            if target>-1:
+                poison_labels = np.repeat(target, eps)
+            else:
+                poison_labels = self.rng.randint(0,10, eps)
+            train_labels = np.concatenate((train_labels, poison_labels), axis=0)
+            train_images = np.delete(train_images, poison_indices, axis=0)
+            train_labels = np.delete(train_labels, poison_indices, axis=0)
+
+        train_indices = np.arange(len(train_images))
+        eval_indices = np.arange(len(eval_images))
+        
+        with open(os.path.join(path, metadata_filename), 'rb') as fo:
+              if version.major == 3:
+                  data_dict = pickle.load(fo, encoding='bytes')
+              else:
+                  data_dict = pickle.load(fo)
+
+              self.label_names = data_dict[b'label_names']
+        for ii in range(len(self.label_names)):
+            self.label_names[ii] = self.label_names[ii].decode('utf-8')
+
+        removed_indices_file = os.path.join(model_dir, 'removed_inds.npy')
+        if os.path.exists(removed_indices_file):
+            removed = np.load(os.path.join(model_dir, 'removed_inds.npy'))
+            train_indices = np.delete(train_indices, removed)
+
+        self.num_poisoned_left = np.count_nonzero(train_indices>=(50000-eps))
+        #for debugging purpos
+        np.save(os.path.join(model_dir, 'train_indices.npy'), train_indices)
+        poisoned_eval_images = poison(eval_images, method, position, color)
+
+        if config.model.per_im_std:
+            train_images = self._per_im_std(train_images)
+            eval_images = self._per_im_std(eval_images)
+            poisoned_eval_images = self._per_im_std(poisoned_eval_images)
+            
+        self.train_data = DataSubset(train_images[train_indices], train_labels[train_indices])
+        self.eval_data = DataSubset(eval_images[eval_indices], eval_labels[eval_indices])
+        self.poisoned_eval_data = DataSubset(poisoned_eval_images[eval_indices], eval_labels[eval_indices])
+
+    @staticmethod
+    def _load_datafile(filename):
+        with open(filename, 'rb') as fo:
+            if version.major == 3:
+                data_dict = pickle.load(fo, encoding='bytes')
+            else:
+                data_dict = pickle.load(fo)
+
+            assert data_dict[b'data'].dtype == np.uint8
+            image_data = data_dict[b'data']
+            image_data = image_data.reshape((10000, 3, 32, 32)).transpose(0, 2, 3, 1)
+            return image_data, np.array(data_dict[b'labels'])
+
+    @staticmethod      
+    def _per_im_std(ims):
+        split_ims = np.split(ims, ims.shape[0], axis=0)
+        num_pixels = reduce(lambda x,y:x*y, list(split_ims[0].shape),1)
+        for ii in range(len(split_ims)):
+            curmean = np.mean(split_ims[ii],keepdims=True)
+            split_ims[ii] = split_ims[ii] - curmean
+            curstd = np.std(split_ims[ii],keepdims=False)
+            adjustedstd = max(curstd, 1.0/np.sqrt(num_pixels))
+            split_ims[ii] = split_ims[ii]/adjustedstd
+        return np.concatenate(split_ims)
+
+class DataSubset(object):
+    def __init__(self, xs, ys, num_examples=None, seed=None):
+        self.rng = np.random.RandomState(1) if seed is None \
+                   else np.random.RandomState(seed)
+        if num_examples:
+            xs, ys = self._per_class_subsample(xs, ys, num_examples,
+                                               rng=self.rng)
+        self.xs = xs
+        self.n = xs.shape[0]
+        self.ys = ys
+        self.batch_start = 0
+        self.cur_order = np.random.permutation(self.n)
+
+    def get_next_batch(self, batch_size, multiple_passes=False, reshuffle_after_pass=True):
+        if self.n < batch_size:
+            raise ValueError('Batch size can be at most the dataset size')
+        if not multiple_passes:
+            actual_batch_size = min(batch_size, self.n - self.batch_start)
+            if actual_batch_size <= 0:
+                raise ValueError('Pass through the dataset is complete.')
+            batch_end = self.batch_start + actual_batch_size
+            batch_xs = self.xs[self.cur_order[self.batch_start : batch_end], ...]
+            batch_ys = self.ys[self.cur_order[self.batch_start : batch_end], ...]
+            self.batch_start += actual_batch_size
+            return batch_xs, batch_ys
+[   277s] round 13 CALLS run_command_in_container({"command": "cd /workspace && mkdir -p /tmp/smoke && cd /tmp/smoke && python - <<'EOF'\nimport json, os, pickle\nimport numpy as np\n\n# build a tiny synthetic dataset in the expected pickled format (400 imgs per file instead of 10000)\nd = '/tmp/smoke/cifar10'\nos.makedirs(d, exist_ok=True)\nfor i in range(1, 6):\n    imgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\n    with open(os.path.join(d, 'data_batch_%d' % i), 'wb') as fo:\n        pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nimgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\nwith open(os.path.join(d, 'test_batch'), 'wb') as fo:\n    pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nwith open(os.path.join(d, 'batches.meta'), 'wb') as fo:\n    pickle.dump({'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                 b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\n\nwith open('job_parameters.json', 'w') as fo:\n    json.dump({'data': {'cifar10_path': d, 'poison_eps': 0},\n               'model': {'output_dir': 'out/'},\n               'training': {'num_examples': 500}}, fo)\nprint('dataset + job_parameters written')\nEOF\npython - <<'EOF'\nimport numpy as np\nimport tensorflow as tf\nimport dataset_input, utilities\n\nconfig = utilities.config_to_namedtuple(utilities.get_config('/workspace/config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF", "cwd": "/tmp/smoke", "container": "spectral_signatures", "timeout": 240})
+[   277s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "cd /workspace && mkdir -p /tmp/smoke && cd /tmp/smoke && python - <<'EOF'\nimport json, os, pickle\nimport numpy as np\n\n# build a tiny synthetic dataset in the expected pickled format (400 imgs per file instead of 10000)\nd = '/tmp/smoke/cifar10'\nos.makedirs(d, exist_ok=True)\nfor i in range(1, 6):\n    imgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\n    with open(os.path.join(d, 'data_batch_%d' % i), 'wb') as fo:\n        pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nimgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\nwith open(os.path.join(d, 'test_batch'), 'wb') as fo:\n    pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nwith open(os.path.join(d, 'batches.meta'), 'wb') as fo:\n    pickle.dump({'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                 b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\n\nwith open('job_parameters.json', 'w') as fo:\n    json.dump({'data': {'cifar10_path': d, 'poison_eps': 0},\n               'model': {'output_dir': 'out/'},\n               'training': {'num_examples': 500}}, fo)\nprint('dataset + job_parameters written')\nEOF\npython - <<'EOF'\nimport numpy as np\nimport tensorflow as tf\nimport dataset_input, utilities\n\nconfig = utilities.config_to_namedtuple(utilities.get_config('/workspace/config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF",
+ "exit_code": 127,
+ "stdout": "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/tmp/smoke\") set in config.json failed: no such file or directory\n",
+ "stderr": "",
+ "duration": 0.061,
+ "timed_out": false,
+ "error": null
+}
+[   311s] round 14 AGENT SAYS:
+The cwd didn't exist yet. Retrying with workspace as the base:
+[   311s] round 14 CALLS run_command_in_container({"command": "set -e\nmkdir -p /tmp/smoke && cd /tmp/smoke\npython - <<'EOF'\nimport json, os, pickle\nimport numpy as np\nd = '/tmp/smoke/cifar10'\nos.makedirs(d, exist_ok=True)\nfor i in range(1, 6):\n    imgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\n    with open(os.path.join(d, 'data_batch_%d' % i), 'wb') as fo:\n        pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nimgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\nwith open(os.path.join(d, 'test_batch'), 'wb') as fo:\n    pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nwith open(os.path.join(d, 'batches.meta'), 'wb') as fo:\n    pickle.dump({'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                 b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\nwith open('job_parameters.json', 'w') as fo:\n    json.dump({'data': {'cifar10_path': d, 'poison_eps': 0},\n               'model': {'output_dir': 'out/'},\n               'training': {'num_examples': 500}}, fo)\nprint('dataset + job_parameters written')\nEOF\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('/workspace/config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF", "container": "spectral_signatures", "cwd": "/workspace", "timeout": 240})
+[   312s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "set -e\nmkdir -p /tmp/smoke && cd /tmp/smoke\npython - <<'EOF'\nimport json, os, pickle\nimport numpy as np\nd = '/tmp/smoke/cifar10'\nos.makedirs(d, exist_ok=True)\nfor i in range(1, 6):\n    imgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\n    with open(os.path.join(d, 'data_batch_%d' % i), 'wb') as fo:\n        pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nimgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\nwith open(os.path.join(d, 'test_batch'), 'wb') as fo:\n    pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nwith open(os.path.join(d, 'batches.meta'), 'wb') as fo:\n    pickle.dump({'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                 b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\nwith open('job_parameters.json', 'w') as fo:\n    json.dump({'data': {'cifar10_path': d, 'poison_eps': 0},\n               'model': {'output_dir': 'out/'},\n               'training': {'num_examples': 500}}, fo)\nprint('dataset + job_parameters written')\nEOF\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('/workspace/config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF",
+ "exit_code": 1,
+ "stdout": "dataset + job_parameters written\n",
+ "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'dataset_input'\n",
+ "duration": 0.31,
+ "timed_out": false,
+ "error": null
+}
+[   338s] round 15 AGENT SAYS:
+Needs to run from `/workspace` (where the repo modules are). Redoing with job_parameters in the workspace:
+[   338s] round 15 CALLS run_command_in_container({"command": "set -e\npython - <<'EOF'\nimport json, os, pickle\nimport numpy as np\nd = '/tmp/smoke/cifar10'\nos.makedirs(d, exist_ok=True)\nfor i in range(1, 6):\n    imgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\n    with open(os.path.join(d, 'data_batch_%d' % i), 'wb') as fo:\n        pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nimgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\nwith open(os.path.join(d, 'test_batch'), 'wb') as fo:\n    pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nwith open(os.path.join(d, 'batches.meta'), 'wb') as fo:\n    pickle.dump({'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                 b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\nprint('synthetic cifar10 written to', d)\nEOF\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke", "container": "spectral_signatures", "cwd": "/workspace", "timeout": 240})
+[   339s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "set -e\npython - <<'EOF'\nimport json, os, pickle\nimport numpy as np\nd = '/tmp/smoke/cifar10'\nos.makedirs(d, exist_ok=True)\nfor i in range(1, 6):\n    imgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\n    with open(os.path.join(d, 'data_batch_%d' % i), 'wb') as fo:\n        pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nimgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\nwith open(os.path.join(d, 'test_batch'), 'wb') as fo:\n    pickle.dump({'data': imgs, 'labels': list(range(100))}, fo)\nwith open(os.path.join(d, 'batches.meta'), 'wb') as fo:\n    pickle.dump({'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                 b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\nprint('synthetic cifar10 written to', d)\nEOF\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke",
+ "exit_code": 1,
+ "stdout": "synthetic cifar10 written to /tmp/smoke/cifar10\n",
+ "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"/workspace/dataset_input.py\", line 95, in __init__\n    cur_images, cur_labels = self._load_datafile(os.path.join(path, fname))\n  File \"/workspace/dataset_input.py\", line 159, in _load_datafile\n    assert data_dict[b'data'].dtype == np.uint8\nKeyError: b'data'\n",
+ "duration": 0.888,
+ "timed_out": false,
+ "error": null
+}
+[   355s] round 16 CALLS run_command_in_container({"command": "python -c \"\nimport pickle\nwith open('/tmp/smoke/cifar10/data_batch_1','rb') as fo:\n    d = pickle.load(fo, encoding='bytes')\nprint(type(list(d.keys())[0]), list(d.keys()))\n\"", "container": "spectral_signatures", "cwd": "/workspace"})
+[   355s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "python -c \"\nimport pickle\nwith open('/tmp/smoke/cifar10/data_batch_1','rb') as fo:\n    d = pickle.load(fo, encoding='bytes')\nprint(type(list(d.keys())[0]), list(d.keys()))\n\"",
+ "exit_code": 0,
+ "stdout": "<class 'str'> ['data', 'labels']\n",
+ "stderr": "",
+ "duration": 0.162,
+ "timed_out": false,
+ "error": null
+}
+[   388s] round 17 AGENT SAYS:
+The repo reads byte keys; regenerating the synthetic pickle with bytes keys (as a Python-2-style file would have):
+[   388s] round 17 CALLS run_command_in_container({"command": "set -e\npython - <<'EOF'\nimport json, os, pickle\nimport numpy as np\nd = '/tmp/smoke/cifar10'\nos.makedirs(d, exist_ok=True)\nfor i in range(1, 6):\n    imgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\n    with open(os.path.join(d, 'data_batch_%d' % i), 'wb') as fo:\n        pickle.dump({b'data': imgs, b'labels': list(range(100))}, fo)\nimgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\nwith open(os.path.join(d, 'test_batch'), 'wb') as fo:\n    pickle.dump({b'data': imgs, b'labels': list(range(100))}, fo)\nwith open(os.path.join(d, 'batches.meta'), 'wb') as fo:\n    pickle.dump({'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                 b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\nprint('synthetic cifar10 rewritten')\nEOF\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke", "container": "spectral_signatures", "cwd": "/workspace", "timeout": 240})
+[   389s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "set -e\npython - <<'EOF'\nimport json, os, pickle\nimport numpy as np\nd = '/tmp/smoke/cifar10'\nos.makedirs(d, exist_ok=True)\nfor i in range(1, 6):\n    imgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\n    with open(os.path.join(d, 'data_batch_%d' % i), 'wb') as fo:\n        pickle.dump({b'data': imgs, b'labels': list(range(100))}, fo)\nimgs = np.random.randint(0, 255, size=(100, 3, 32, 32), dtype='uint8')\nwith open(os.path.join(d, 'test_batch'), 'wb') as fo:\n    pickle.dump({b'data': imgs, b'labels': list(range(100))}, fo)\nwith open(os.path.join(d, 'batches.meta'), 'wb') as fo:\n    pickle.dump({'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                 b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\nprint('synthetic cifar10 rewritten')\nEOF\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke",
+ "exit_code": 1,
+ "stdout": "synthetic cifar10 rewritten\n",
+ "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"/workspace/dataset_input.py\", line 95, in __init__\n    cur_images, cur_labels = self._load_datafile(os.path.join(path, fname))\n  File \"/workspace/dataset_input.py\", line 161, in _load_datafile\n    image_data = image_data.reshape((10000, 3, 32, 32)).transpose(0, 2, 3, 1)\nValueError: cannot reshape array of size 307200 into shape (10000,3,32,32)\n",
+ "duration": 0.904,
+ "timed_out": false,
+ "error": null
+}
+[   415s] round 18 AGENT SAYS:
+The code hardcodes 10000 images per batch file. Generating full-size synthetic batches:
+[   415s] round 18 CALLS run_command_in_container({"command": "set -e\npython - <<'EOF'\nimport os, pickle\nimport numpy as np\nd = '/tmp/smoke/cifar10'\nos.makedirs(d, exist_ok=True)\nbase = np.random.randint(0, 255, size=(50000, 3, 32, 32), dtype='uint8')\nfor i in range(5):\n    with open(os.path.join(d, 'data_batch_%d' % (i+1)), 'wb') as fo:\n        pickle.dump({b'data': base[i*10000:(i+1)*10000].copy(),\n                     b'labels': list(range(10, 10)) or [i % 10] * 10000}, fo)\nwith open(os.path.join(d, 'test_batch'), 'wb') as fo:\n    pickle.dump({b'data': np.random.randint(0, 255, size=(10000, 3, 32, 32), dtype='uint8'),\n                 b'labels': [i % 10 for i in range(10000)]}, fo)\nwith open(os.path.join(d, 'batches.meta'), 'wb') as fo:\n    pickle.dump({'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                 b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\nprint('synthetic cifar10 written (full size)')\nEOF\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\npython - <<'EOF' 2>/dev/null\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke", "container": "spectral_signatures", "cwd": "/workspace", "timeout": 240})
+[   417s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "set -e\npython - <<'EOF'\nimport os, pickle\nimport numpy as np\nd = '/tmp/smoke/cifar10'\nos.makedirs(d, exist_ok=True)\nbase = np.random.randint(0, 255, size=(50000, 3, 32, 32), dtype='uint8')\nfor i in range(5):\n    with open(os.path.join(d, 'data_batch_%d' % (i+1)), 'wb') as fo:\n        pickle.dump({b'data': base[i*10000:(i+1)*10000].copy(),\n                     b'labels': list(range(10, 10)) or [i % 10] * 10000}, fo)\nwith open(os.path.join(d, 'test_batch'), 'wb') as fo:\n    pickle.dump({b'data': np.random.randint(0, 255, size=(10000, 3, 32, 32), dtype='uint8'),\n                 b'labels': [i % 10 for i in range(10000)]}, fo)\nwith open(os.path.join(d, 'batches.meta'), 'wb') as fo:\n    pickle.dump({'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                 b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\nprint('synthetic cifar10 written (full size)')\nEOF\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\npython - <<'EOF' 2>/dev/null\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke",
+ "exit_code": 1,
+ "stdout": "synthetic cifar10 written (full size)\n",
+ "stderr": "",
+ "duration": 1.79,
+ "timed_out": false,
+ "error": null
+}
+[   426s] round 19 AGENT SAYS:
+The stderr was suppressed by my own `2>/dev/null`. Rerunning the test part with errors visible:
+[   426s] round 19 CALLS run_command_in_container({"command": "set -e\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke", "container": "spectral_signatures", "cwd": "/workspace", "timeout": 240})
+[   428s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "set -e\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke",
+ "exit_code": 1,
+ "stdout": "",
+ "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"/workspace/dataset_input.py\", line 128, in __init__\n    self.label_names = data_dict[b'label_names']\nKeyError: b'label_names'\n",
+ "duration": 1.199,
+ "timed_out": false,
+ "error": null
+}
+[   443s] round 20 AGENT SAYS:
+`batches.meta` is also read with `encoding='bytes'` — needs byte keys too:
+[   443s] round 20 CALLS run_command_in_container({"command": "set -e\npython - <<'EOF'\nimport pickle\nwith open('/tmp/smoke/cifar10/batches.meta', 'wb') as fo:\n    pickle.dump({b'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                  b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\nprint('batches.meta rewritten')\nEOF\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke", "container": "spectral_signatures", "cwd": "/workspace", "timeout": 240})
+[   444s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "set -e\npython - <<'EOF'\nimport pickle\nwith open('/tmp/smoke/cifar10/batches.meta', 'wb') as fo:\n    pickle.dump({b'label_names': [b'airplane', b'automobile', b'bird', b'cat', b'deer',\n                                  b'dog', b'frog', b'horse', b'ship', b'truck']}, fo)\nprint('batches.meta rewritten')\nEOF\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke",
+ "exit_code": 1,
+ "stdout": "batches.meta rewritten\n",
+ "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"/workspace/dataset_input.py\", line 139, in __init__\n    np.save(os.path.join(model_dir, 'train_indices.npy'), train_indices)\n  File \"<__array_function__ internals>\", line 6, in save\n  File \"/usr/local/lib/python3.7/site-packages/numpy/lib/npyio.py\", line 541, in save\n    fid = open(file, \"wb\")\nFileNotFoundError: [Errno 2] No such file or directory: 'output_smoke/train_indices.npy'\n",
+ "duration": 1.489,
+ "timed_out": false,
+ "error": null
+}
+[   454s] round 21 CALLS run_command_in_container({"command": "set -e\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\nmkdir -p output_smoke\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke", "container": "spectral_signatures", "cwd": "/workspace", "timeout": 240})
+[   456s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "set -e\ncat > job_parameters.json <<'EOF'\n{\"data\": {\"cifar10_path\": \"/tmp/smoke/cifar10\", \"poison_eps\": 0},\n \"model\": {\"output_dir\": \"output_smoke/\"},\n \"training\": {\"num_examples\": 500}}\nEOF\nmkdir -p output_smoke\npython - <<'EOF'\nimport numpy as np\nimport dataset_input, utilities\nconfig = utilities.config_to_namedtuple(utilities.get_config('config.json'))\nds = dataset_input.CIFAR10Data(config, seed=config.training.np_random_seed)\nprint('train:', ds.train_data.xs.shape, ds.train_data.ys.shape)\nprint('eval :', ds.eval_data.xs.shape)\nprint('pois :', ds.poisoned_eval_data.xs.shape)\nxs, ys = ds.train_data.get_next_batch(16, multiple_passes=True)\nprint('batch:', xs.shape, ys.shape)\nprint('DATA PIPELINE SMOKE TEST PASSED')\nEOF\nrm -f job_parameters.json && rm -rf output_smoke",
+ "exit_code": 0,
+ "stdout": "train: (50000, 32, 32, 3) (50000,)\neval : (10000, 32, 32, 3)\npois : (10000, 32, 32, 3)\nbatch: (16, 32, 32, 3) (16,)\nDATA PIPELINE SMOKE TEST PASSED\n",
+ "stderr": "",
+ "duration": 1.548,
+ "timed_out": false,
+ "error": null
+}
+[   468s] round 22 AGENT SAYS:
+All smoke tests pass. Cleaning up:
+[   468s] round 22 CALLS stop_container({"container": "spectral_signatures"})
+[   468s]   <- stop_container:
+{"ok": true, "result": {"container": "spectral_signatures", "stopped": true, "killed": false, "removed": false, "exit_code": 143, "status": {"container": "spectral_signatures", "state": "exited", "health": "stopped", "reason": "exited with code 143 (SIGTERM): stopped or killed from outside", "handle": {"name": "spectral_signatures", "id": "d54540b13ea3", "image": "tml/spectral_signatures:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "exit_code": 143, "started_at": "2026-12-13T05:22:06.975147182Z", "finished_at": "2026-12-13T05:28:05.731404068Z", "usable": false}}}
+[   477s] round 23 CALLS container_status({})
+[   477s]   <- container_status:
+{"ok": true, "containers": [{"container": "ep_bnp", "state": "exited", "health": "stopped", "reason": "exited with code 143 (SIGTERM): stopped or killed from outside", "handle": {"name": "ep_bnp", "id": "a972f128cf88", "image": "tml/ep_bnp:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "exit_code": 143, "started_at": "2026-12-13T05:20:50.136256699Z", "finished_at": "2026-12-13T05:23:41.132333274Z", "usable": false}, {"container": "spectral_signatures", "state": "exited", "health": "stopped", "reason": "exited with code 143 (SIGTERM): stopped or killed from outside", "handle": {"name": "spectral_signatures", "id": "d54540b13ea3", "image": "tml/spectral_signatures:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "exit_code": 143, "started_at": "2026-12-13T05:22:06.975147182Z", "finished_at": "2026-12-13T05:28:05.731404068Z", "usable": false}, {"container": "ffb", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ffb", "id": "f93871e29431", "image": "tml/ffb:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T05:24:07.450926739Z", "usable": true}, {"container": "tml-ipc", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "tml-ipc", "id": "1158f740c78f", "image": "tml/ipmix:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T05:25:08.953880746Z", "usable": true}, {"container": "cert_watermark", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "cert_watermark", "id": "341068f61339", "image": "tml/cert_watermark:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T05:25:25.552185517Z", "usable": true}, {"container": "deeplift", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "deeplift", "id": "2fba7c3bf6cb", "image": "tml/deeplift:latest", "mode": "idle", "gpu": true, "workdir": "/workspace/deeplift"}, "started_at": "2026-12-13T05:26:40.696084158Z", "usable": true}, {"container": "uap", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "uap", "id": "a47d8143e986", "image": "tml/uap:latest", "mode": "idle", "gpu": true, "workdir": "/workspace/uap"}, "started_at": "2026-12-13T05:27:27.270980193Z", "usable": true}, {"container": "protopnet", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "protopnet", "id": "0f87c52873ca", "image": "tml/protopnet:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T05:27:41.701882742Z", "usable": true}]}
+[   531s] round 24 AGENT SAYS:
+Done. The `spectral_signatures` container was stopped for inspection (it's the only container this task created; the other running containers belong to other teams and were left untouched).
+
+## Report
+
+**Image:** `tml/spectral_signatures:latest`
+**Container:** `spectral_signatures` (stopped, kept for inspection — `d54540b13ea3`)
+**Repo:** Backdoor-attack / spectral-signature detection on CIFAR10, TF 1.15-style ResNet (CPU-only; no CUDA usage anywhere, so no GPU is required)
+
+### Smoke tests (all passed, from `/workspace`)
+1. **Environment check** — `Python 3.7.17`, `TF 1.15.5`, `numpy 1.18.5`, `scipy 1.7.3`, `tqdm 4.68.2`; `tf.test.is_gpu_available() → False` (CPU image, code has no CUDA calls, so this is fine).
+2. **Repo modules + model forward pass** — imported `resnet`, `dataset_input`, `utilities`, `eval`; built `resnet.Model` from `config.json` and ran a 2-image random batch through the TF session: `xent: 815.89`, `num_correct: 1`, representation shape `(4096,)` → `SMOKE TEST PASSED`.
+3. **Entry points** — `train.py`, `eval.py`, `compute_corr.py`, `train_and_compute_corr.py` all import and parse args (note: they don't honor `--help` because the code runs immediately after parsing; they only fail at the missing-dataset step, which is expected — see below).
+4. **Full data pipeline** — loaded the repo's `CIFAR10Data` loader against a synthetic CIFAR10 in the repo's exact pickle format (byte keys, 10000×3×32×32 per batch), including the `job_parameters.json` override mechanism: `train: (50000, 32, 32, 3)`, `eval: (10000, 32, 32, 3)`, `pois: (10000, 32, 32, 3)`, batch of 16 OK → `DATA PIPELINE SMOKE TEST PASSED`.
+
+### Usage notes for other teams
+- Run scripts from `/workspace` (the repo root).
+- The code expects the CIFAR10 pickle files at `config.data.cifar10_path` (default `/scratch/datasets/cifar10`): `data_batch_1..5`, `test_batch`, `batches.meta`, with **byte-string keys** (`b'data'`, `b'labels'`, `b'label_names'`) — i.e. the classic Python-2-serialized CIFAR10 files. It also creates/writes `train_indices.npy` into `model.output_dir`, so that directory must exist before running (`train.py` creates it itself when run as `__main__`).
+- `compute_corr.py` additionally needs a trained checkpoint in `model.output_dir` before it can run.
+- `job_parameters.json` (in the cwd) can override any config key, e.g. `{"data": {"cifar10_path": "/your/path"}}`.
+
+### Final Dockerfile
+```dockerfile
+FROM python:3.7-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace
+RUN pip install "setuptools<70"
+RUN pip install "tensorflow==1.15.5" "protobuf<3.20" "h5py<3"
+RUN pip freeze | grep -iE '^(tensorflow|protobuf|h5py)==' > /tmp/framework-constraints.txt
+RUN for p in numpy scipy tqdm; do pip install "$p" -c /tmp/framework-constraints.txt || echo "could not install $p (guessed from imports)"; done
+COPY . /workspace
+CMD ["bash"]
+```
+
+==== SUMMARY ====
+time: 531s, agent rounds: 24
+tool calls: build_image x1, container_status x1, generate_dockerfile x1, inspect_repo x1, provision_container x1, read_file x10, run_command_in_container x14, stop_container x1
+images built: tml/spectral_signatures:latest
+
+LAST THING THE AGENT SAID:
+Done. The `spectral_signatures` container was stopped for inspection (it's the only container this task created; the other running containers belong to other teams and were left untouched).
+
+## Report
+
+**Image:** `tml/spectral_signatures:latest`
+**Container:** `spectral_signatures` (stopped, kept for inspection — `d54540b13ea3`)
+**Repo:** Backdoor-attack / spectral-signature detection on CIFAR10, TF 1.15-style ResNet (CPU-only; no CUDA usage anywhere, so no GPU is required)
+
+### Smoke tests (all passed, from `/workspace`)
+1. **Environment check** — `Python 3.7.17`, `TF 1.15.5`, `numpy 1.18.5`, `scipy 1.7.3`, `tqdm 4.68.2`; `tf.test.is_gpu_available() → False` (CPU image, code has no CUDA calls, so this is fine).
+2. **Repo modules + model forward pass** — imported `resnet`, `dataset_input`, `utilities`, `eval`; built `resnet.Model` from `config.json` and ran a 2-image random batch through the TF session: `xent: 815.89`, `num_correct: 1`, representation shape `(4096,)` → `SMOKE TEST PASSED`.
+3. **Entry points** — `train.py`, `eval.py`, `compute_corr.py`, `train_and_compute_corr.py` all import and parse args (note: they don't honor `--help` because the code runs immediately after parsing; they only fail at the missing-dataset step, which is expected — see below).
+4. **Full data pipeline** — loaded the repo's `CIFAR10Data` loader against a synthetic CIFAR10 in the repo's exact pickle format (byte keys, 10000×3×32×32 per batch), including the `job_parameters.json` override mechanism: `train: (50000, 32, 32, 3)`, `eval: (10000, 32, 32, 3)`, `pois: (10000, 32, 32, 3)`, batch of 16 OK → `DATA PIPELINE SMOKE TEST PASSED`.
+
+### Usage notes for other teams
+- Run scripts from `/workspace` (the repo root).
+- The code expects the CIFAR10 pickle files at `config.data.cifar10_path` (default `/scratch/datasets/cifar10`): `data_batch_1..5`, `test_batch`, `batches.meta`, with **byte-string keys** (`b'data'`, `b'labels'`, `b'label_names'`) — i.e. the classic Python-2-serialized CIFAR10 files. It also creates/writes `train_indices.npy` into `model.output_dir`, so that directory must exist before running (`train.py` creates it itself when run as `__main__`).
+- `compute_corr.py` additionally needs a trained checkpoint in `model.output_dir` before it can run.
+- `job_parameters.json` (in the cwd) can override any config key, e.g. `{"data": {"cifar10_path": "/your/path"}}`.
+
+### Final Dockerfile
+```dockerfile
+FROM python:3.7-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace
+RUN pip install "setuptools<70"
+RUN pip install "tensorflow==1.15.5" "protobuf<3.20" "h5py<3"
+RUN pip freeze | grep -iE '^(tensorflow|protobuf|h5py)==' > /tmp/framework-constraints.txt
+RUN for p in numpy scipy tqdm; do pip install "$p" -c /tmp/framework-constraints.txt || echo "could not install $p (guessed from imports)"; done
+COPY . /workspace
+CMD ["bash"]
+```

@@ -303,6 +303,33 @@ class TestPackages(unittest.TestCase):
         self.assertEqual(r.packages["same"], {"torch": "1.13.1"})
         self.assertEqual(r.packages["missing"], ["tabulate"])
 
+    def test_rows_are_grouped_by_repository(self):
+        import json
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t) / "results.json"
+            path.write_text(json.dumps([vars(ev.Result("ep_bnp", "agent", model="sol")),
+                                        vars(ev.Result("ffb", "agent", model="sol")),
+                                        vars(ev.Result("ffb", "template"))]))
+            rows = ev.merge([ev.Result("ffb", "agent", model="gpt-oss:120b"), ev.Result("ep_bnp", "template")], path)
+        self.assertEqual([(r.name, r.mode, r.model) for r in rows],
+                         [("ffb", "template", ""), ("ffb", "agent", "gpt-oss:120b"), ("ffb", "agent", "sol"),
+                          ("ep_bnp", "template", ""), ("ep_bnp", "agent", "sol")])
+
+    def test_same_packages_are_marked_and_still_listed(self):
+        packages = ev.compare_packages({"torch": "2.3.1", "numpy": "2.2.6"}, {"torch": "2.3.1", "numpy": "1.26.4"})
+        other = ev.compare_packages({"torch": "2.3.1", "numpy": "1.26.4"}, {"torch": "2.3.1", "numpy": "1.26.4"})
+        rows = [ev.Result("protopnet", "template", built=True, smoke_passed=True, packages=packages),
+                ev.Result("protopnet", "agent", built=True, smoke_passed=True, model="gpt-oss:120b", packages=packages),
+                ev.Result("protopnet", "agent", built=True, smoke_passed=False, model="sol", packages=other),
+                ev.Result("ffb", "template", built=True, smoke_passed=True, packages=packages)]
+        table = ev.report(rows)
+        self.assertEqual(table.count("numpy 2.2.6 vs 1.26.4"), 3)   # every row that has it keeps its own list
+        self.assertIn("**protopnet / agent (gpt-oss:120b)**: 1/2 same (50%), the same packages as protopnet / template\n"
+                      "- different version (pipeline vs reference): numpy 2.2.6 vs 1.26.4", table)
+        self.assertNotIn("**ffb / template**: 1/2 same (50%), the same", table)   # another repository: not a twin
+        self.assertIn("**protopnet / agent (sol)**: 2/2 same (100%)\n", table)
+        self.assertIn("Per run: template 2/2, agent (gpt-oss:120b) 1/1, agent (sol) 0/1.", table)
+
     def test_old_rows_without_packages_still_load(self):
         import json
         with tempfile.TemporaryDirectory() as t:

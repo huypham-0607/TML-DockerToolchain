@@ -1,0 +1,1431 @@
+PROMPT: Containerize the repository at /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet so that its code can run. At the end, show the final Dockerfile you used.
+step limit: 150
+
+[    15s] round 1 CALLS inspect_repo({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet"})
+[    15s]   <- inspect_repo:
+{
+ "root": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet",
+ "primary_language": "Python",
+ "languages": {
+  "Python": 19,
+  "Jupyter Notebook": 1
+ },
+ "total_files": 27,
+ "tree": "protopnet/\n\u251c\u2500\u2500 combine_models.ipynb\n\u251c\u2500\u2500 densenet_features.py\n\u251c\u2500\u2500 find_nearest.py\n\u251c\u2500\u2500 global_analysis.py\n\u251c\u2500\u2500 helpers.py\n\u251c\u2500\u2500 img_aug.py\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 links_to_datasets.txt\n\u251c\u2500\u2500 local_analysis.py\n\u251c\u2500\u2500 log.py\n\u251c\u2500\u2500 main.py\n\u251c\u2500\u2500 model.py\n\u251c\u2500\u2500 poster.pdf\n\u251c\u2500\u2500 preprocess.py\n\u251c\u2500\u2500 prune.py\n\u251c\u2500\u2500 push.py\n\u251c\u2500\u2500 README.txt\n\u251c\u2500\u2500 receptive_field.py\n\u251c\u2500\u2500 resnet_features.py\n\u251c\u2500\u2500 run_pruning.py\n\u251c\u2500\u2500 save.py\n\u251c\u2500\u2500 settings.py\n\u251c\u2500\u2500 slides.pdf\n\u251c\u2500\u2500 supp_this_looks_like_that.pdf\n\u251c\u2500\u2500 this_looks_like_that.pdf\n\u2514\u2500\u2500 ... (2 more)",
+ "important_files": {
+  "documentation": [
+   "README.txt"
+  ],
+  "entry_points": [
+   "main.py",
+   "run_pruning.py",
+   "train_and_test.py"
+  ],
+  "license": [
+   "LICENSE"
+  ]
+ },
+ "existing_docker": {
+  "present": false,
+  "dockerfiles": [],
+  "compose": [],
+  "apptainer": []
+ },
+ "large_files": [
+  "supp_this_looks_like_that.pdf"
+ ],
+ "dependency_files": [],
+ "python_requires": [],
+ "packages": {},
+ "conda_channels": [],
+ "index_urls": [],
+ "install_commands": [],
+ "setup_sections": [],
+ "search_results": [],
+ "environment": {
+  "python": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  },
+  "cuda": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  },
+  "cudnn": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  },
+  "torch": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  }
+ },
+ "frameworks": [
+  "torch"
+ ],
+ "third_party_imports": [
+  "Augmentor",
+  "PIL",
+  "cv2",
+  "matplotlib",
+  "numpy",
+  "torch",
+  "torchvision"
+ ],
+ "imports_itself_as": null,
+ "gpu": {
+  "uses_cuda": true,
+  "gpu_required": true,
+  "needs_nvcc": false,
+  "hardcoded_cuda": [
+   "combine_models.ipynb:64",
+   "combine_models.ipynb:68",
+   "combine_models.ipynb:116",
+   "combine_models.ipynb:117",
+   "combine_models.ipynb:133",
+   "find_nearest.py:93",
+   "global_analysis.py:42",
+   "local_analysis.py:76",
+   "local_analysis.py:183",
+   "main.py:106"
+  ]
+ },
+ "warnings": [
+  "CUDA is used without an availability check in 17 place(s) (e.g. .cuda() / device='cuda'); the code will likely fail on a machine without a GPU"
+ ]
+}
+[    43s] round 2 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/README.txt"})
+[    43s] round 2 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/main.py"})
+[    43s]   <- read_file:
+@@ lines 1-100 of 189 | next offset 100 @@
+import os
+import shutil
+
+import torch
+import torch.utils.data
+# import torch.utils.data.distributed
+import torchvision.transforms as transforms
+import torchvision.datasets as datasets
+
+import argparse
+import re
+
+from helpers import makedir
+import model
+import push
+import prune
+import train_and_test as tnt
+import save
+from log import create_logger
+from preprocess import mean, std, preprocess_input_function
+
+parser = argparse.ArgumentParser()
+parser.add_argument('-gpuid', nargs=1, type=str, default='0') # python3 main.py -gpuid=0,1,2,3
+args = parser.parse_args()
+os.environ['CUDA_VISIBLE_DEVICES'] = args.gpuid[0]
+print(os.environ['CUDA_VISIBLE_DEVICES'])
+
+# book keeping namings and code
+from settings import base_architecture, img_size, prototype_shape, num_classes, \
+                     prototype_activation_function, add_on_layers_type, experiment_run
+
+base_architecture_type = re.match('^[a-z]*', base_architecture).group(0)
+
+model_dir = './saved_models/' + base_architecture + '/' + experiment_run + '/'
+makedir(model_dir)
+shutil.copy(src=os.path.join(os.getcwd(), __file__), dst=model_dir)
+shutil.copy(src=os.path.join(os.getcwd(), 'settings.py'), dst=model_dir)
+shutil.copy(src=os.path.join(os.getcwd(), base_architecture_type + '_features.py'), dst=model_dir)
+shutil.copy(src=os.path.join(os.getcwd(), 'model.py'), dst=model_dir)
+shutil.copy(src=os.path.join(os.getcwd(), 'train_and_test.py'), dst=model_dir)
+
+log, logclose = create_logger(log_filename=os.path.join(model_dir, 'train.log'))
+img_dir = os.path.join(model_dir, 'img')
+makedir(img_dir)
+weight_matrix_filename = 'outputL_weights'
+prototype_img_filename_prefix = 'prototype-img'
+prototype_self_act_filename_prefix = 'prototype-self-act'
+proto_bound_boxes_filename_prefix = 'bb'
+
+# load the data
+from settings import train_dir, test_dir, train_push_dir, \
+                     train_batch_size, test_batch_size, train_push_batch_size
+
+normalize = transforms.Normalize(mean=mean,
+                                 std=std)
+
+# all datasets
+# train set
+train_dataset = datasets.ImageFolder(
+    train_dir,
+    transforms.Compose([
+        transforms.Resize(size=(img_size, img_size)),
+        transforms.ToTensor(),
+        normalize,
+    ]))
+train_loader = torch.utils.data.DataLoader(
+    train_dataset, batch_size=train_batch_size, shuffle=True,
+    num_workers=4, pin_memory=False)
+# push set
+train_push_dataset = datasets.ImageFolder(
+    train_push_dir,
+    transforms.Compose([
+        transforms.Resize(size=(img_size, img_size)),
+        transforms.ToTensor(),
+    ]))
+train_push_loader = torch.utils.data.DataLoader(
+    train_push_dataset, batch_size=train_push_batch_size, shuffle=False,
+    num_workers=4, pin_memory=False)
+# test set
+test_dataset = datasets.ImageFolder(
+    test_dir,
+    transforms.Compose([
+        transforms.Resize(size=(img_size, img_size)),
+        transforms.ToTensor(),
+        normalize,
+    ]))
+test_loader = torch.utils.data.DataLoader(
+    test_dataset, batch_size=test_batch_size, shuffle=False,
+    num_workers=4, pin_memory=False)
+
+# we should look into distributed sampler more carefully at torch.utils.data.distributed.DistributedSampler(train_dataset)
+log('training set size: {0}'.format(len(train_loader.dataset)))
+log('push set size: {0}'.format(len(train_push_loader.dataset)))
+log('test set size: {0}'.format(len(test_loader.dataset)))
+log('batch size: {0}'.format(train_batch_size))
+
+# construct the model
+ppnet = model.construct_PPNet(base_architecture=base_architecture,
+                              pretrained=True, img_size=img_size,
+                              prototype_shape=prototype_shape,
+[    43s]   <- read_file:
+@@ lines 1-63 of 63 @@
+This code package implements the prototypical part network (ProtoPNet)
+from the paper "This Looks Like That: Deep Learning for Interpretable Image Recognition"
+(to appear at NeurIPS 2019), by Chaofan Chen* (Duke University), Oscar Li* (Duke University),
+Chaofan Tao (Duke University), Alina Jade Barnett (Duke University),
+Jonathan Su (MIT Lincoln Laboratory), and Cynthia Rudin (Duke University)
+(* denotes equal contribution).
+
+This code package was SOLELY developed by the authors at Duke University,
+and licensed under MIT License (see LICENSE for more information regarding the use
+and the distribution of this code package).
+
+Prerequisites: PyTorch, NumPy, cv2, Augmentor (https://github.com/mdbloice/Augmentor)
+Recommended hardware: 4 NVIDIA Tesla P-100 GPUs or 8 NVIDIA Tesla K-80 GPUs
+
+Instructions for preparing the data:
+1. Download the dataset CUB_200_2011.tgz from http://www.vision.caltech.edu/visipedia/CUB-200-2011.html
+2. Unpack CUB_200_2011.tgz
+3. Crop the images using information from bounding_boxes.txt (included in the dataset)
+4. Split the cropped images into training and test sets, using train_test_split.txt (included in the dataset)
+5. Put the cropped training images in the directory "./datasets/cub200_cropped/train_cropped/"
+6. Put the cropped test images in the directory "./datasets/cub200_cropped/test_cropped/"
+7. Augment the training set using img_aug.py (included in this code package)
+   -- this will create an augmented training set in the following directory:
+      "./datasets/cub200_cropped/train_cropped_augmented/"
+
+Instructions for training the model:
+1. In settings.py, provide the appropriate strings for data_path, train_dir, test_dir,
+train_push_dir:
+(1) data_path is where the dataset resides
+    -- if you followed the instructions for preparing the data, data_path should be "./datasets/cub200_cropped/"
+(2) train_dir is the directory containing the augmented training set
+    -- if you followed the instructions for preparing the data, train_dir should be data_path + "train_cropped_augmented/"
+(3) test_dir is the directory containing the test set
+    -- if you followed the instructions for preparing the data, test_dir should be data_path + "test_cropped/"
+(4) train_push_dir is the directory containing the original (unaugmented) training set
+    -- if you followed the instructions for preparing the data, train_push_dir should be data_path + "train_cropped/"
+2. Run main.py
+
+Instructions for finding the nearest prototypes to a test image:
+1. Run local_analysis.py and supply the following arguments:
+-gpuid is the GPU device ID(s) you want to use (optional, default '0')
+-modeldir is the directory containing the model you want to analyze
+-model is the filename of the saved model you want to analyze
+-imgdir is the directory containing the image you want to analyze
+-img is the filename of the image you want to analyze
+-imgclass is the (0-based) index of the correct class of the image
+
+Instructions for finding the nearest patches to each prototype:
+1. Run global_analysis.py and supply the following arguments:
+-gpuid is the GPU device ID(s) you want to use (optional, default '0')
+-modeldir is the directory containing the model you want to analyze
+-model is the filename of the saved model you want to analyze
+
+Instructions for pruning the prototypes from a saved model:
+1. Run run_pruning.py and supply the following arguments:
+-gpuid is the GPU device ID(s) you want to use (optional, default '0')
+-modeldir is the directory containing the model you want to prune prototypes from
+-model is the filename of the saved model you want to prune prototypes from
+Note: the prototypes in the model must already have been projected (pushed) onto
+the nearest latent training patches, before running this script
+
+Instructions for combining several ProtoPNet models (Jupyter Notebook required):
+1. Run the Jupyter Notebook combine_models.ipynb
+[   180s] round 3 CALLS generate_dockerfile({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet"})
+[   180s]   <- generate_dockerfile:
+{
+ "dockerfile": "FROM python:3.10-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install \"setuptools<70\"\nRUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \"torch\" \"torchvision\"\nRUN pip freeze | grep -iE '^(torch|torchvision|torchaudio)==' > /tmp/torch-constraints.txt\nRUN for p in Augmentor Pillow opencv-python-headless matplotlib numpy; do pip install \"$p\" -c /tmp/torch-constraints.txt || echo \"could not install $p (guessed from imports)\"; done\nENV TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1\nCOPY . /workspace\nCMD [\"bash\"]\n",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/protopnet/Dockerfile",
+ "notes": [
+  "Python version not found; defaulting to 3.10",
+  "setuptools<70: older code and packages import pkg_resources, which newer setuptools removed",
+  "torch: CPU build (https://download.pytorch.org/whl/cpu). Docker on this machine cannot attach an NVIDIA GPU, or TML_TORCH_BUILD=cpu. On a GPU host, use the CUDA index instead (for example https://download.pytorch.org/whl/cu118)",
+  "installed from imports that no dependency file declares (unpinned, best effort): Augmentor Pillow opencv-python-headless matplotlib numpy. Pin them, or remove any that are not real dependencies",
+  "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1: the code calls torch.load without weights_only (combine_models.ipynb:63, global_analysis.py:41, local_analysis.py:75 ...), and torch unpinned (the newest) loads only weights by default since 2.6, so whole saved models fail to load. This restores the old default: load only files you trust",
+  "code calls CUDA without checking for a GPU (combine_models.ipynb:64, combine_models.ipynb:68, combine_models.ipynb:116 ...): that code needs an NVIDIA GPU (run the container with --gpus all on a GPU host); the rest may run on CPU"
+ ]
+}
+[   186s] round 4 CALLS grep({"pattern": "import", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet", "output_mode": "content", "glob": "*.py", "max_count": 200})
+[   186s] round 4 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/train_and_test.py"})
+[   186s]   <- read_file:
+@@ lines 1-100 of 176 | next offset 100 @@
+import time
+import torch
+
+from helpers import list_of_distances, make_one_hot
+
+def _train_or_test(model, dataloader, optimizer=None, class_specific=True, use_l1_mask=True,
+                   coefs=None, log=print):
+    '''
+    model: the multi-gpu model
+    dataloader:
+    optimizer: if None, will be test evaluation
+    '''
+    is_train = optimizer is not None
+    start = time.time()
+    n_examples = 0
+    n_correct = 0
+    n_batches = 0
+    total_cross_entropy = 0
+    total_cluster_cost = 0
+    # separation cost is meaningful only for class_specific
+    total_separation_cost = 0
+    total_avg_separation_cost = 0
+
+    for i, (image, label) in enumerate(dataloader):
+        input = image.cuda()
+        target = label.cuda()
+
+        # torch.enable_grad() has no effect outside of no_grad()
+        grad_req = torch.enable_grad() if is_train else torch.no_grad()
+        with grad_req:
+            # nn.Module has implemented __call__() function
+            # so no need to call .forward
+            output, min_distances = model(input)
+
+            # compute loss
+            cross_entropy = torch.nn.functional.cross_entropy(output, target)
+
+            if class_specific:
+                max_dist = (model.module.prototype_shape[1]
+                            * model.module.prototype_shape[2]
+                            * model.module.prototype_shape[3])
+
+                # prototypes_of_correct_class is a tensor of shape batch_size * num_prototypes
+                # calculate cluster cost
+                prototypes_of_correct_class = torch.t(model.module.prototype_class_identity[:,label]).cuda()
+                inverted_distances, _ = torch.max((max_dist - min_distances) * prototypes_of_correct_class, dim=1)
+                cluster_cost = torch.mean(max_dist - inverted_distances)
+
+                # calculate separation cost
+                prototypes_of_wrong_class = 1 - prototypes_of_correct_class
+                inverted_distances_to_nontarget_prototypes, _ = \
+                    torch.max((max_dist - min_distances) * prototypes_of_wrong_class, dim=1)
+                separation_cost = torch.mean(max_dist - inverted_distances_to_nontarget_prototypes)
+
+                # calculate avg cluster cost
+                avg_separation_cost = \
+                    torch.sum(min_distances * prototypes_of_wrong_class, dim=1) / torch.sum(prototypes_of_wrong_class, dim=1)
+                avg_separation_cost = torch.mean(avg_separation_cost)
+                
+                if use_l1_mask:
+                    l1_mask = 1 - torch.t(model.module.prototype_class_identity).cuda()
+                    l1 = (model.module.last_layer.weight * l1_mask).norm(p=1)
+                else:
+                    l1 = model.module.last_layer.weight.norm(p=1) 
+
+            else:
+                min_distance, _ = torch.min(min_distances, dim=1)
+                cluster_cost = torch.mean(min_distance)
+                l1 = model.module.last_layer.weight.norm(p=1)
+
+            # evaluation statistics
+            _, predicted = torch.max(output.data, 1)
+            n_examples += target.size(0)
+            n_correct += (predicted == target).sum().item()
+
+            n_batches += 1
+            total_cross_entropy += cross_entropy.item()
+            total_cluster_cost += cluster_cost.item()
+            total_separation_cost += separation_cost.item()
+            total_avg_separation_cost += avg_separation_cost.item()
+
+        # compute gradient and do SGD step
+        if is_train:
+            if class_specific:
+                if coefs is not None:
+                    loss = (coefs['crs_ent'] * cross_entropy
+                          + coefs['clst'] * cluster_cost
+                          + coefs['sep'] * separation_cost
+                          + coefs['l1'] * l1)
+                else:
+                    loss = cross_entropy + 0.8 * cluster_cost - 0.08 * separation_cost + 1e-4 * l1
+            else:
+                if coefs is not None:
+                    loss = (coefs['crs_ent'] * cross_entropy
+                          + coefs['clst'] * cluster_cost
+                          + coefs['l1'] * l1)
+                else:
+                    loss = cross_entropy + 0.8 * cluster_cost + 1e-4 * l1
+            optimizer.zero_grad()
+            loss.backward()
+[   186s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/densenet_features.py:
+  1: import re
+  2: import torch
+  3: import torch.nn as nn
+  4: import torch.nn.functional as F
+  5: import torch.utils.model_zoo as model_zoo
+  6: from collections import OrderedDict
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/find_nearest.py:
+  1: import torch
+  2: import numpy as np
+  4: import heapq
+  6: import matplotlib.pyplot as plt
+  7: import os
+  8: import copy
+  9: import time
+  11: import cv2
+  13: from receptive_field import compute_rf_prototype
+  14: from helpers import makedir, find_high_activation_crop
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/global_analysis.py:
+  1: import torch
+  2: import torch.utils.data
+  3: import torchvision.transforms as transforms
+  4: import torchvision.datasets as datasets
+  6: import numpy as np
+  7: import cv2
+  8: import matplotlib.pyplot as plt
+  10: import re
+  12: import os
+  14: from helpers import makedir
+  15: import model
+  16: import find_nearest
+  17: import train_and_test as tnt
+  19: from preprocess import preprocess_input_function
+  21: import argparse
+  49: from settings import train_push_dir, test_dir
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/helpers.py:
+  1: import os
+  2: import torch
+  3: import numpy as np
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/img_aug.py:
+  1: import Augmentor
+  2: import os
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/local_analysis.py:
+  2: import torch
+  3: import torch.utils.data
+  4: import torchvision.transforms as transforms
+  5: import torchvision.datasets as datasets
+  6: from torch.autograd import Variable
+  7: import numpy as np
+  8: import matplotlib.pyplot as plt
+  9: import cv2
+  10: from PIL import Image
+  12: import re
+  14: import os
+  15: import copy
+  17: from helpers import makedir, find_high_activation_crop
+  18: import model
+  19: import push
+  20: import train_and_test as tnt
+  21: import save
+  22: from log import create_logger
+  23: from preprocess import mean, std, preprocess_input_function, undo_preprocess_input_function
+  25: import argparse
+  89: from settings import test_dir
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/log.py:
+  1: import os
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/main.py:
+  1: import os
+  2: import shutil
+  4: import torch
+  5: import torch.utils.data
+  6: # import torch.utils.data.distributed
+  7: import torchvision.transforms as transforms
+  8: import torchvision.datasets as datasets
+  10: import argparse
+  11: import re
+  13: from helpers import makedir
+  14: import model
+  15: import push
+  16: import prune
+  17: import train_and_test as tnt
+  18: import save
+  19: from log import create_logger
+  20: from preprocess import mean, std, preprocess_input_function
+  29: from settings import base_architecture, img_size, prototype_shape, num_classes, \
+  51: from settings import train_dir, test_dir, train_push_dir, \
+  111: from settings import joint_optimizer_lrs, joint_lr_step_size
+  120: from settings import warm_optimizer_lrs
+  127: from settings import last_layer_optimizer_lr
+  132: from settings import coefs
+  135: from settings import num_train_epochs, num_warm_epochs, push_start, push_epochs
+  139: import copy
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/model.py:
+  1: import torch
+  2: import torch.nn as nn
+  3: import torch.utils.model_zoo as model_zoo
+  4: import torch.nn.functional as F
+  6: from resnet_features import resnet18_features, resnet34_features, resnet50_features, resnet101_features, resnet152_features
+  7: from densenet_features import densenet121_features, densenet161_features, densenet169_features, densenet201_features
+  8: from vgg_features import vgg11_features, vgg11_bn_features, vgg13_features, vgg13_bn_features, vgg16_features, vgg16_bn_features,\
+  11: from receptive_field import compute_proto_layer_rf_info_v2
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/preprocess.py:
+  1: import torch
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/prune.py:
+  1: import os
+  2: import shutil
+  3: from collections import Counter
+  4: import numpy as np
+  5: import torch
+  7: from helpers import makedir
+  8: import find_nearest
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/push.py:
+  1: import torch
+  2: import numpy as np
+  3: import matplotlib.pyplot as plt
+  4: import cv2
+  5: import os
+  6: import copy
+  7: import time
+  9: from receptive_field import compute_rf_prototype
+  10: from helpers import makedir, find_high_activation_crop
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/receptive_field.py:
+  1: import math
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/resnet_features.py:
+  1: import torch
+  2: import torch.nn as nn
+  3: import torch.utils.model_zoo as model_zoo
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/run_pruning.py:
+  1: import os
+  2: import shutil
+  4: import torch
+  5: import torch.utils.data
+  6: import torchvision.transforms as transforms
+  7: import torchvision.datasets as datasets
+  9: import argparse
+  11: from helpers import makedir
+  12: import model
+  13: import push
+  14: import prune
+  15: import train_and_test as tnt
+  16: import save
+  17: from log import create_logger
+  18: from preprocess import mean, std, preprocess_input_function
+  62: from settings import train_dir, test_dir, train_push_dir
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/save.py:
+  1: import os
+  2: import torch
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/train_and_test.py:
+  1: import time
+  2: import torch
+  4: from helpers import list_of_distances, make_one_hot
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/vgg_features.py:
+  1: import torch.nn as nn
+  2: import torch.utils.model_zoo as model_zoo
+[   200s] round 5 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/train_and_test.py", "offset": 100})
+[   200s] round 5 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/model.py", "limit": 60})
+[   200s]   <- read_file:
+@@ lines 1-60 of 307 | next offset 60 @@
+import torch
+import torch.nn as nn
+import torch.utils.model_zoo as model_zoo
+import torch.nn.functional as F
+
+from resnet_features import resnet18_features, resnet34_features, resnet50_features, resnet101_features, resnet152_features
+from densenet_features import densenet121_features, densenet161_features, densenet169_features, densenet201_features
+from vgg_features import vgg11_features, vgg11_bn_features, vgg13_features, vgg13_bn_features, vgg16_features, vgg16_bn_features,\
+                         vgg19_features, vgg19_bn_features
+
+from receptive_field import compute_proto_layer_rf_info_v2
+
+base_architecture_to_features = {'resnet18': resnet18_features,
+                                 'resnet34': resnet34_features,
+                                 'resnet50': resnet50_features,
+                                 'resnet101': resnet101_features,
+                                 'resnet152': resnet152_features,
+                                 'densenet121': densenet121_features,
+                                 'densenet161': densenet161_features,
+                                 'densenet169': densenet169_features,
+                                 'densenet201': densenet201_features,
+                                 'vgg11': vgg11_features,
+                                 'vgg11_bn': vgg11_bn_features,
+                                 'vgg13': vgg13_features,
+                                 'vgg13_bn': vgg13_bn_features,
+                                 'vgg16': vgg16_features,
+                                 'vgg16_bn': vgg16_bn_features,
+                                 'vgg19': vgg19_features,
+                                 'vgg19_bn': vgg19_bn_features}
+
+class PPNet(nn.Module):
+
+    def __init__(self, features, img_size, prototype_shape,
+                 proto_layer_rf_info, num_classes, init_weights=True,
+                 prototype_activation_function='log',
+                 add_on_layers_type='bottleneck'):
+
+        super(PPNet, self).__init__()
+        self.img_size = img_size
+        self.prototype_shape = prototype_shape
+        self.num_prototypes = prototype_shape[0]
+        self.num_classes = num_classes
+        self.epsilon = 1e-4
+        
+        # prototype_activation_function could be 'log', 'linear',
+        # or a generic function that converts distance to similarity score
+        self.prototype_activation_function = prototype_activation_function
+
+        '''
+        Here we are initializing the class identities of the prototypes
+        Without domain specific knowledge we allocate the same number of
+        prototypes for each class
+        '''
+        assert(self.num_prototypes % self.num_classes == 0)
+        # a onehot indication matrix for each prototype's class identity
+        self.prototype_class_identity = torch.zeros(self.num_prototypes,
+                                                    self.num_classes)
+
+        num_prototypes_per_class = self.num_prototypes // self.num_classes
+        for j in range(self.num_prototypes):
+[   200s]   <- read_file:
+@@ lines 101-176 of 176 @@
+            optimizer.step()
+
+        del input
+        del target
+        del output
+        del predicted
+        del min_distances
+
+    end = time.time()
+
+    log('\ttime: \t{0}'.format(end -  start))
+    log('\tcross ent: \t{0}'.format(total_cross_entropy / n_batches))
+    log('\tcluster: \t{0}'.format(total_cluster_cost / n_batches))
+    if class_specific:
+        log('\tseparation:\t{0}'.format(total_separation_cost / n_batches))
+        log('\tavg separation:\t{0}'.format(total_avg_separation_cost / n_batches))
+    log('\taccu: \t\t{0}%'.format(n_correct / n_examples * 100))
+    log('\tl1: \t\t{0}'.format(model.module.last_layer.weight.norm(p=1).item()))
+    p = model.module.prototype_vectors.view(model.module.num_prototypes, -1).cpu()
+    with torch.no_grad():
+        p_avg_pair_dist = torch.mean(list_of_distances(p, p))
+    log('\tp dist pair: \t{0}'.format(p_avg_pair_dist.item()))
+
+    return n_correct / n_examples
+
+
+def train(model, dataloader, optimizer, class_specific=False, coefs=None, log=print):
+    assert(optimizer is not None)
+    
+    log('\ttrain')
+    model.train()
+    return _train_or_test(model=model, dataloader=dataloader, optimizer=optimizer,
+                          class_specific=class_specific, coefs=coefs, log=log)
+
+
+def test(model, dataloader, class_specific=False, log=print):
+    log('\ttest')
+    model.eval()
+    return _train_or_test(model=model, dataloader=dataloader, optimizer=None,
+                          class_specific=class_specific, log=log)
+
+
+def last_only(model, log=print):
+    for p in model.module.features.parameters():
+        p.requires_grad = False
+    for p in model.module.add_on_layers.parameters():
+        p.requires_grad = False
+    model.module.prototype_vectors.requires_grad = False
+    for p in model.module.last_layer.parameters():
+        p.requires_grad = True
+    
+    log('\tlast layer')
+
+
+def warm_only(model, log=print):
+    for p in model.module.features.parameters():
+        p.requires_grad = False
+    for p in model.module.add_on_layers.parameters():
+        p.requires_grad = True
+    model.module.prototype_vectors.requires_grad = True
+    for p in model.module.last_layer.parameters():
+        p.requires_grad = True
+    
+    log('\twarm')
+
+
+def joint(model, log=print):
+    for p in model.module.features.parameters():
+        p.requires_grad = True
+    for p in model.module.add_on_layers.parameters():
+        p.requires_grad = True
+    model.module.prototype_vectors.requires_grad = True
+    for p in model.module.last_layer.parameters():
+        p.requires_grad = True
+    
+    log('\tjoint')
+[   228s] round 6 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/resnet_features.py"})
+[   228s] round 6 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/main.py", "offset": 100})
+[   228s]   <- read_file:
+@@ lines 1-100 of 312 | next offset 100 @@
+import torch
+import torch.nn as nn
+import torch.utils.model_zoo as model_zoo
+
+model_urls = {
+    'resnet18': 'https://download.pytorch.org/models/resnet18-5c106cde.pth',
+    'resnet34': 'https://download.pytorch.org/models/resnet34-333f7ec4.pth',
+    'resnet50': 'https://download.pytorch.org/models/resnet50-19c8e357.pth',
+    'resnet101': 'https://download.pytorch.org/models/resnet101-5d3b4d8f.pth',
+    'resnet152': 'https://download.pytorch.org/models/resnet152-b121ed2d.pth',
+}
+
+model_dir = './pretrained_models'
+
+def conv3x3(in_planes, out_planes, stride=1):
+    """3x3 convolution with padding"""
+    return nn.Conv2d(in_planes, out_planes, kernel_size=3, stride=stride,
+                     padding=1, bias=False)
+
+
+def conv1x1(in_planes, out_planes, stride=1):
+    """1x1 convolution"""
+    return nn.Conv2d(in_planes, out_planes, kernel_size=1, stride=stride, bias=False)
+
+
+class BasicBlock(nn.Module):
+    # class attribute
+    expansion = 1
+    num_layers = 2
+
+    def __init__(self, inplanes, planes, stride=1, downsample=None):
+        super(BasicBlock, self).__init__()
+        # only conv with possibly not 1 stride
+        self.conv1 = conv3x3(inplanes, planes, stride)
+        self.bn1 = nn.BatchNorm2d(planes)
+        self.relu = nn.ReLU(inplace=True)
+        self.conv2 = conv3x3(planes, planes)
+        self.bn2 = nn.BatchNorm2d(planes)
+
+        # if stride is not 1 then self.downsample cannot be None
+        self.downsample = downsample
+        self.stride = stride
+
+    def forward(self, x):
+        identity = x
+
+        out = self.conv1(x)
+        out = self.bn1(out)
+        out = self.relu(out)
+
+        out = self.conv2(out)
+        out = self.bn2(out)
+
+        if self.downsample is not None:
+            identity = self.downsample(x)
+
+        # the residual connection
+        out += identity
+        out = self.relu(out)
+
+        return out
+
+    def block_conv_info(self):
+        block_kernel_sizes = [3, 3]
+        block_strides = [self.stride, 1]
+        block_paddings = [1, 1]
+
+        return block_kernel_sizes, block_strides, block_paddings
+
+
+class Bottleneck(nn.Module):
+    # class attribute
+    expansion = 4
+    num_layers = 3
+
+    def __init__(self, inplanes, planes, stride=1, downsample=None):
+        super(Bottleneck, self).__init__()
+        self.conv1 = conv1x1(inplanes, planes)
+        self.bn1 = nn.BatchNorm2d(planes)
+        # only conv with possibly not 1 stride
+        self.conv2 = conv3x3(planes, planes, stride)
+        self.bn2 = nn.BatchNorm2d(planes)
+        self.conv3 = conv1x1(planes, planes * self.expansion)
+        self.bn3 = nn.BatchNorm2d(planes * self.expansion)
+        self.relu = nn.ReLU(inplace=True)
+
+        # if stride is not 1 then self.downsample cannot be None
+        self.downsample = downsample
+        self.stride = stride
+
+    def forward(self, x):
+        identity = x
+
+        out = self.conv1(x)
+        out = self.bn1(out)
+        out = self.relu(out)
+
+        out = self.conv2(out)
+        out = self.bn2(out)
+        out = self.relu(out)
+[   228s]   <- read_file:
+@@ lines 101-189 of 189 @@
+                              num_classes=num_classes,
+                              prototype_activation_function=prototype_activation_function,
+                              add_on_layers_type=add_on_layers_type)
+#if prototype_activation_function == 'linear':
+#    ppnet.set_last_layer_incorrect_connection(incorrect_strength=0)
+ppnet = ppnet.cuda()
+ppnet_multi = torch.nn.DataParallel(ppnet)
+class_specific = True
+
+# define optimizer
+from settings import joint_optimizer_lrs, joint_lr_step_size
+joint_optimizer_specs = \
+[{'params': ppnet.features.parameters(), 'lr': joint_optimizer_lrs['features'], 'weight_decay': 1e-3}, # bias are now also being regularized
+ {'params': ppnet.add_on_layers.parameters(), 'lr': joint_optimizer_lrs['add_on_layers'], 'weight_decay': 1e-3},
+ {'params': ppnet.prototype_vectors, 'lr': joint_optimizer_lrs['prototype_vectors']},
+]
+joint_optimizer = torch.optim.Adam(joint_optimizer_specs)
+joint_lr_scheduler = torch.optim.lr_scheduler.StepLR(joint_optimizer, step_size=joint_lr_step_size, gamma=0.1)
+
+from settings import warm_optimizer_lrs
+warm_optimizer_specs = \
+[{'params': ppnet.add_on_layers.parameters(), 'lr': warm_optimizer_lrs['add_on_layers'], 'weight_decay': 1e-3},
+ {'params': ppnet.prototype_vectors, 'lr': warm_optimizer_lrs['prototype_vectors']},
+]
+warm_optimizer = torch.optim.Adam(warm_optimizer_specs)
+
+from settings import last_layer_optimizer_lr
+last_layer_optimizer_specs = [{'params': ppnet.last_layer.parameters(), 'lr': last_layer_optimizer_lr}]
+last_layer_optimizer = torch.optim.Adam(last_layer_optimizer_specs)
+
+# weighting of different training losses
+from settings import coefs
+
+# number of training epochs, number of warm epochs, push start epoch, push epochs
+from settings import num_train_epochs, num_warm_epochs, push_start, push_epochs
+
+# train the model
+log('start training')
+import copy
+for epoch in range(num_train_epochs):
+    log('epoch: \t{0}'.format(epoch))
+
+    if epoch < num_warm_epochs:
+        tnt.warm_only(model=ppnet_multi, log=log)
+        _ = tnt.train(model=ppnet_multi, dataloader=train_loader, optimizer=warm_optimizer,
+                      class_specific=class_specific, coefs=coefs, log=log)
+    else:
+        tnt.joint(model=ppnet_multi, log=log)
+        joint_lr_scheduler.step()
+        _ = tnt.train(model=ppnet_multi, dataloader=train_loader, optimizer=joint_optimizer,
+                      class_specific=class_specific, coefs=coefs, log=log)
+
+    accu = tnt.test(model=ppnet_multi, dataloader=test_loader,
+                    class_specific=class_specific, log=log)
+    save.save_model_w_condition(model=ppnet, model_dir=model_dir, model_name=str(epoch) + 'nopush', accu=accu,
+                                target_accu=0.70, log=log)
+
+    if epoch >= push_start and epoch in push_epochs:
+        push.push_prototypes(
+            train_push_loader, # pytorch dataloader (must be unnormalized in [0,1])
+            prototype_network_parallel=ppnet_multi, # pytorch network with prototype_vectors
+            class_specific=class_specific,
+            preprocess_input_function=preprocess_input_function, # normalize if needed
+            prototype_layer_stride=1,
+            root_dir_for_saving_prototypes=img_dir, # if not None, prototypes will be saved here
+            epoch_number=epoch, # if not provided, prototypes saved previously will be overwritten
+            prototype_img_filename_prefix=prototype_img_filename_prefix,
+            prototype_self_act_filename_prefix=prototype_self_act_filename_prefix,
+            proto_bound_boxes_filename_prefix=proto_bound_boxes_filename_prefix,
+            save_prototype_class_identity=True,
+            log=log)
+        accu = tnt.test(model=ppnet_multi, dataloader=test_loader,
+                        class_specific=class_specific, log=log)
+        save.save_model_w_condition(model=ppnet, model_dir=model_dir, model_name=str(epoch) + 'push', accu=accu,
+                                    target_accu=0.70, log=log)
+
+        if prototype_activation_function != 'linear':
+            tnt.last_only(model=ppnet_multi, log=log)
+            for i in range(20):
+                log('iteration: \t{0}'.format(i))
+                _ = tnt.train(model=ppnet_multi, dataloader=train_loader, optimizer=last_layer_optimizer,
+                              class_specific=class_specific, coefs=coefs, log=log)
+                accu = tnt.test(model=ppnet_multi, dataloader=test_loader,
+                                class_specific=class_specific, log=log)
+                save.save_model_w_condition(model=ppnet, model_dir=model_dir, model_name=str(epoch) + '_' + str(i) + 'push', accu=accu,
+                                            target_accu=0.70, log=log)
+   
+logclose()
+
+[   244s] round 7 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/vgg_features.py", "limit": 40})
+[   244s] round 7 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/densenet_features.py", "limit": 40})
+[   244s]   <- read_file:
+@@ lines 1-40 of 342 | next offset 40 @@
+import re
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import torch.utils.model_zoo as model_zoo
+from collections import OrderedDict
+
+
+model_urls = {
+    'densenet121': 'https://download.pytorch.org/models/densenet121-a639ec97.pth',
+    'densenet169': 'https://download.pytorch.org/models/densenet169-b2777c0a.pth',
+    'densenet201': 'https://download.pytorch.org/models/densenet201-c1103571.pth',
+    'densenet161': 'https://download.pytorch.org/models/densenet161-8d451a50.pth',
+}
+model_dir = './pretrained_models'
+
+
+class _DenseLayer(nn.Sequential):
+
+    num_layers = 2
+
+    def __init__(self, num_input_features, growth_rate, bn_size, drop_rate):
+        super(_DenseLayer, self).__init__()
+        self.add_module('norm1', nn.BatchNorm2d(num_input_features)),
+        self.add_module('relu1', nn.ReLU(inplace=True)),
+        self.add_module('conv1', nn.Conv2d(num_input_features, bn_size *
+                        growth_rate, kernel_size=1, stride=1, bias=False)),
+        self.add_module('norm2', nn.BatchNorm2d(bn_size * growth_rate)),
+        self.add_module('relu2', nn.ReLU(inplace=True)),
+        self.add_module('conv2', nn.Conv2d(bn_size * growth_rate, growth_rate,
+                        kernel_size=3, stride=1, padding=1, bias=False)),
+        self.drop_rate = drop_rate
+
+    def forward(self, x):
+        new_features = super(_DenseLayer, self).forward(x)
+        if self.drop_rate > 0:
+            new_features = F.dropout(new_features, p=self.drop_rate, training=self.training)
+
+        # channelwise concatenation
+        return torch.cat([x, new_features], 1)
+[   244s]   <- read_file:
+@@ lines 1-40 of 296 | next offset 40 @@
+import torch.nn as nn
+import torch.utils.model_zoo as model_zoo
+
+model_urls = {
+    'vgg11': 'https://download.pytorch.org/models/vgg11-bbd30ac9.pth',
+    'vgg13': 'https://download.pytorch.org/models/vgg13-c768596a.pth',
+    'vgg16': 'https://download.pytorch.org/models/vgg16-397923af.pth',
+    'vgg19': 'https://download.pytorch.org/models/vgg19-dcbb9e9d.pth',
+    'vgg11_bn': 'https://download.pytorch.org/models/vgg11_bn-6002323d.pth',
+    'vgg13_bn': 'https://download.pytorch.org/models/vgg13_bn-abd245e5.pth',
+    'vgg16_bn': 'https://download.pytorch.org/models/vgg16_bn-6c64b313.pth',
+    'vgg19_bn': 'https://download.pytorch.org/models/vgg19_bn-c79401a0.pth',
+}
+
+model_dir = './pretrained_models'
+
+cfg = {
+    'A': [64, 'M', 128, 'M', 256, 256, 'M', 512, 512, 'M', 512, 512, 'M'],
+    'B': [64, 64, 'M', 128, 128, 'M', 256, 256, 'M', 512, 512, 'M', 512, 512, 'M'],
+    'D': [64, 64, 'M', 128, 128, 'M', 256, 256, 256, 'M', 512, 512, 512, 'M', 512, 512, 512, 'M'],
+    'E': [64, 64, 'M', 128, 128, 'M', 256, 256, 256, 256, 'M', 512, 512, 512, 512, 'M', 512, 512, 512, 512, 'M'],
+}
+
+class VGG_features(nn.Module):
+
+    def __init__(self, cfg, batch_norm=False, init_weights=True):
+        super(VGG_features, self).__init__()
+
+        self.batch_norm = batch_norm
+
+        self.kernel_sizes = []
+        self.strides = []
+        self.paddings = []
+
+        self.features = self._make_layers(cfg, batch_norm)
+
+        if init_weights:
+            self._initialize_weights()
+
+    def forward(self, x):
+[   256s] round 8 CALLS grep({"pattern": "model_zoo", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet", "output_mode": "content", "glob": "*.py"})
+[   256s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/densenet_features.py:
+  5: import torch.utils.model_zoo as model_zoo
+  194:         state_dict = model_zoo.load_url(model_urls['densenet121'], model_dir=model_dir)
+  231:         state_dict = model_zoo.load_url(model_urls['densenet169'], model_dir=model_dir)
+  268:         state_dict = model_zoo.load_url(model_urls['densenet201'], model_dir=model_dir)
+  308:         state_dict = model_zoo.load_url(model_urls['densenet161'], model_dir=model_dir)
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/model.py:
+  3: import torch.utils.model_zoo as model_zoo
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/resnet_features.py:
+  3: import torch.utils.model_zoo as model_zoo
+  234:         my_dict = model_zoo.load_url(model_urls['resnet18'], model_dir=model_dir)
+  248:         my_dict = model_zoo.load_url(model_urls['resnet34'], model_dir=model_dir)
+  262:         my_dict = model_zoo.load_url(model_urls['resnet50'], model_dir=model_dir)
+  276:         my_dict = model_zoo.load_url(model_urls['resnet101'], model_dir=model_dir)
+  290:         my_dict = model_zoo.load_url(model_urls['resnet152'], model_dir=model_dir)
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/vgg_features.py:
+  2: import torch.utils.model_zoo as model_zoo
+  114:         my_dict = model_zoo.load_url(model_urls['vgg11'], model_dir=model_dir)
+  135:         my_dict = model_zoo.load_url(model_urls['vgg11_bn'], model_dir=model_dir)
+  156:         my_dict = model_zoo.load_url(model_urls['vgg13'], model_dir=model_dir)
+  177:         my_dict = model_zoo.load_url(model_urls['vgg13_bn'], model_dir=model_dir)
+  198:         my_dict = model_zoo.load_url(model_urls['vgg16'], model_dir=model_dir)
+  219:         my_dict = model_zoo.load_url(model_urls['vgg16_bn'], model_dir=model_dir)
+  240:         my_dict = model_zoo.load_url(model_urls['vgg19'], model_dir=model_dir)
+  261:         my_dict = model_zoo.load_url(model_urls['vgg19_bn'], model_dir=model_dir)
+[   300s] round 9 AGENT SAYS:
+The repo uses `torch.utils.model_zoo.load_url(..., model_dir=...)`, which was removed in torch 2.0 — so this codebase requires torch 1.x. Pinning to torch 1.13.1 (CPU build).
+[   300s] round 9 CALLS write_file({"file_path": "/agent_scratch/protopnet.Dockerfile", "content": "FROM python:3.10-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\n# The code calls torch.utils.model_zoo.load_url(..., model_dir=...) which was\n# removed in torch 2.0, so pin a torch 1.x (CPU build; no GPU on this host).\nRUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \\\n    \"torch==1.13.1+cpu\" \"torchvision==0.14.1+cpu\"\nRUN pip install \"numpy<2\" \"Pillow\" \"opencv-python-headless\" \"matplotlib\" \"Augmentor\"\nCOPY . /workspace\nCMD [\"bash\"]\n"})
+[   300s]   <- write_file:
+Updated file /agent_scratch/protopnet.Dockerfile
+[   311s] round 10 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet", "dockerfile": "FROM python:3.10-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\n# The code calls torch.utils.model_zoo.load_url(..., model_dir=...) which was\n# removed in torch 2.0, so pin a torch 1.x (CPU build; no GPU on this host).\nRUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \\\n    \"torch==1.13.1+cpu\" \"torchvision==0.14.1+cpu\"\nRUN pip install \"numpy<2\" \"Pillow\" \"opencv-python-headless\" \"matplotlib\" \"Augmentor\"\nCOPY . /workspace\nCMD [\"bash\"]", "tag": "tml/protopnet:latest"})
+[   432s]   <- build_image:
+{
+ "success": true,
+ "image": "tml/protopnet:latest",
+ "exit_code": 0,
+ "log_tail": "B)\n#9 44.29      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 62.5/62.5 MB 6.6 MB/s eta 0:00:00\n#9 44.35   Downloading opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (54.0 MB)\n#9 51.21      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 54.0/54.0 MB 10.0 MB/s eta 0:00:00\n#9 51.27   Downloading opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (50.0 MB)\n#9 55.28      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 50.0/50.0 MB 16.5 MB/s eta 0:00:00\n#9 55.36 Collecting cycler>=0.10\n#9 55.37   Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)\n#9 55.48 Collecting contourpy>=1.0.1\n#9 55.49   Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)\n#9 55.51      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 325.0/325.0 kB 19.4 MB/s eta 0:00:00\n#9 55.74 Collecting fonttools>=4.22.0\n#9 55.76   Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)\n#9 56.16      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 5.3/5.3 MB 12.9 MB/s eta 0:00:00\n#9 56.29 Collecting kiwisolver>=1.3.1\n#9 56.31   Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)\n#9 56.47      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.6/1.6 MB 10.2 MB/s eta 0:00:00\n#9 56.55 Collecting python-dateutil>=2.7\n#9 56.57   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)\n#9 56.58      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 94.7/94.7 kB 10.7 MB/s eta 0:00:00\n#9 56.66 Collecting pyparsing>=3\n#9 56.69   Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)\n#9 56.70      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 126.4/126.4 kB 11.3 MB/s eta 0:00:00\n#9 56.71 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from matplotlib) (26.3)\n#9 56.80 Collecting tqdm>=4.9.0\n#9 56.84   Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)\n#9 56.84      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 80.2/80.2 kB 11.1 MB/s eta 0:00:00\n#9 56.92 Collecting six>=1.6\n#9 56.94   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)\n#9 56.98 Collecting tzdata\n#9 57.02   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)\n#9 57.06      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 348.2/348.2 kB 8.1 MB/s eta 0:00:00\n#9 57.19 Installing collected packages: tzdata, tqdm, six, pyparsing, numpy, kiwisolver, fonttools, cycler, python-dateutil, opencv-python-headless, contourpy, Augmentor, matplotlib\n#9 57.30   Attempting uninstall: numpy\n#9 57.30     Found existing installation: numpy 2.2.6\n#9 57.36     Uninstalling numpy-2.2.6:\n#9 57.59       Successfully uninstalled numpy-2.2.6\n#9 60.44 Successfully installed Augmentor-0.2.12 contourpy-1.3.2 cycler-0.12.1 fonttools-4.65.0 kiwisolver-1.5.1 matplotlib-3.10.9 numpy-1.26.4 opencv-python-headless-4.11.0.86 pyparsing-3.3.3 python-dateutil-3.0.0 six-1.17.0 tqdm-4.70.1 tzdata-2026.6\n#9 60.44 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n#9 60.63 \n#9 60.63 [notice] A new release of pip is available: 23.0.1 -> 26.3.1\n#9 60.63 [notice] To update, run: pip install --upgrade pip\n#9 DONE 60.8s\n\n#10 [6/6] COPY . /workspace\n#10 DONE 0.2s\n\n#11 exporting to image\n#11 exporting layers\n#11 exporting layers 22.1s done\n#11 exporting manifest sha256:5fa71f37c89a64338fea25e7987f57474c59ec3e44a132253d480d3260ddc399 done\n#11 exporting config sha256:4e279e92cfa344a86020843eb351568450f3927ab217dc2a13d2972daa9771f2 done\n#11 exporting attestation manifest sha256:e717d9ebe6ce22757687804bd5c2a6c92b910c02f76ea49d33403f194e57d8e6 done\n#11 exporting manifest list sha256:63d70f5b614a4e8966bf5d9336adaf1a6d1510d057abea749398ded2d3a41b04 done\n#11 naming to docker.io/tml/protopnet:latest done\n#11 unpacking to docker.io/tml/protopnet:latest\n#11 unpacking to docker.io/tml/protopnet:latest 5.5s done\n#11 DONE 27.6s\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/protopnet/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/protopnet/Dockerfile",
+ "timed_out": false
+}
+[   444s] round 11 AGENT SAYS:
+Build succeeded. Now provisioning the container.
+[   444s] round 11 CALLS provision_container({"image": "tml/protopnet:latest", "name": "protopnet", "mode": "idle", "memory": "8g"})
+[   445s]   <- provision_container:
+{"ok": true, "action": "created", "image": {"id": "63d70f5b614a", "tag": "tml/protopnet:latest", "built": false}, "status": {"container": "protopnet", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "protopnet", "id": "0f87c52873ca", "image": "tml/protopnet:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T05:27:41.701882742Z", "usable": true}}
+[   457s] round 12 CALLS run_command_in_container({"container": "protopnet", "command": "cd /workspace && python -c \"import sys, torch, torchvision, cv2, numpy, matplotlib, Augmentor; print(sys.version); print('torch', torch.__version__, 'cuda_available', torch.cuda.is_available()); print('torchvision', torchvision.__version__); print('numpy', numpy.__version__); print('cv2', cv2.__version__)\" && python -c \"import torch.utils.model_zoo; print('model_zoo ok')\"", "timeout": 120})
+[   459s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "cd /workspace && python -c \"import sys, torch, torchvision, cv2, numpy, matplotlib, Augmentor; print(sys.version); print('torch', torch.__version__, 'cuda_available', torch.cuda.is_available()); print('torchvision', torchvision.__version__); print('numpy', numpy.__version__); print('cv2', cv2.__version__)\" && python -c \"import torch.utils.model_zoo; print('model_zoo ok')\"",
+ "exit_code": 0,
+ "stdout": "3.10.22 (main, Oct  6 2026, 02:05:33) [GCC 14.2.0]\ntorch 1.13.1+cpu cuda_available False\ntorchvision 0.14.1+cpu\nnumpy 1.26.4\ncv2 4.11.0\nmodel_zoo ok\n",
+ "stderr": "",
+ "duration": 1.971,
+ "timed_out": false,
+ "error": null
+}
+[   474s] round 13 AGENT SAYS:
+Environment checks out. Now a repo-code smoke test: build the PPNet model without pretrained weights and run a forward pass on a random tensor.
+[   474s] round 13 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/settings.py"})
+[   474s]   <- read_file:
+@@ lines 1-39 of 39 @@
+base_architecture = 'vgg19'
+img_size = 224
+prototype_shape = (2000, 128, 1, 1)
+num_classes = 200
+prototype_activation_function = 'log'
+add_on_layers_type = 'regular'
+
+experiment_run = '003'
+
+data_path = './datasets/cub200_cropped/'
+train_dir = data_path + 'train_cropped_augmented/'
+test_dir = data_path + 'test_cropped/'
+train_push_dir = data_path + 'train_cropped/'
+train_batch_size = 80
+test_batch_size = 100
+train_push_batch_size = 75
+
+joint_optimizer_lrs = {'features': 1e-4,
+                       'add_on_layers': 3e-3,
+                       'prototype_vectors': 3e-3}
+joint_lr_step_size = 5
+
+warm_optimizer_lrs = {'add_on_layers': 3e-3,
+                      'prototype_vectors': 3e-3}
+
+last_layer_optimizer_lr = 1e-4
+
+coefs = {
+    'crs_ent': 1,
+    'clst': 0.8,
+    'sep': -0.08,
+    'l1': 1e-4,
+}
+
+num_train_epochs = 1000
+num_warm_epochs = 5
+
+push_start = 10
+push_epochs = [i for i in range(num_train_epochs) if i % 10 == 0]
+[   484s] round 14 CALLS run_command_in_container({"command": "cd /workspace && python - <<'EOF'\nimport torch\nimport model\nfrom resnet_features import resnet18_features\nfrom receptive_field import compute_proto_layer_rf_info_v2\n\nfeatures, proto_layer_rf_info = resnet18_features(img_size=64, pretrained=False)\nrf = compute_proto_layer_rf_info_v2(proto_shape=(8, 2, 1, 1),\n                                    current_rf_shape=(64, 64),\n                                    target_rf_shape=(1, 1),\n                                    base_architecture_rf_info=proto_layer_rf_info)\nppnet = model.PPNet(features=features, img_size=64, prototype_shape=(8, 2, 1, 1),\n                    proto_layer_rf_info=rf, num_classes=4)\nx = torch.rand(2, 3, 64, 64)\nout, min_dist = ppnet(x)\nprint('forward ok:', tuple(out.shape), tuple(min_dist.shape))\nprint('num_prototypes:', ppnet.num_prototypes, 'last_layer:', tuple(ppnet.last_layer.weight.shape))\nEOF", "cwd": "/workspace", "timeout": 300, "container": "protopnet"})
+[   485s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "cd /workspace && python - <<'EOF'\nimport torch\nimport model\nfrom resnet_features import resnet18_features\nfrom receptive_field import compute_proto_layer_rf_info_v2\n\nfeatures, proto_layer_rf_info = resnet18_features(img_size=64, pretrained=False)\nrf = compute_proto_layer_rf_info_v2(proto_shape=(8, 2, 1, 1),\n                                    current_rf_shape=(64, 64),\n                                    target_rf_shape=(1, 1),\n                                    base_architecture_rf_info=proto_layer_rf_info)\nppnet = model.PPNet(features=features, img_size=64, prototype_shape=(8, 2, 1, 1),\n                    proto_layer_rf_info=rf, num_classes=4)\nx = torch.rand(2, 3, 64, 64)\nout, min_dist = ppnet(x)\nprint('forward ok:', tuple(out.shape), tuple(min_dist.shape))\nprint('num_prototypes:', ppnet.num_prototypes, 'last_layer:', tuple(ppnet.last_layer.weight.shape))\nEOF",
+ "exit_code": 1,
+ "stdout": "",
+ "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"/workspace/resnet_features.py\", line 232, in resnet18_features\n    model = ResNet_features(BasicBlock, [2, 2, 2, 2], **kwargs)\nTypeError: ResNet_features.__init__() got an unexpected keyword argument 'img_size'\n",
+ "duration": 0.822,
+ "timed_out": false,
+ "error": null
+}
+[   512s] round 15 AGENT SAYS:
+That's my test's fault, not the image's. Let me check the actual signature.
+[   512s] round 15 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/resnet_features.py", "offset": 225})
+[   512s]   <- read_file:
+@@ lines 226-312 of 312 @@
+
+def resnet18_features(pretrained=False, **kwargs):
+    """Constructs a ResNet-18 model.
+    Args:
+        pretrained (bool): If True, returns a model pre-trained on ImageNet
+    """
+    model = ResNet_features(BasicBlock, [2, 2, 2, 2], **kwargs)
+    if pretrained:
+        my_dict = model_zoo.load_url(model_urls['resnet18'], model_dir=model_dir)
+        my_dict.pop('fc.weight')
+        my_dict.pop('fc.bias')
+        model.load_state_dict(my_dict, strict=False)
+    return model
+
+
+def resnet34_features(pretrained=False, **kwargs):
+    """Constructs a ResNet-34 model.
+    Args:
+        pretrained (bool): If True, returns a model pre-trained on ImageNet
+    """
+    model = ResNet_features(BasicBlock, [3, 4, 6, 3], **kwargs)
+    if pretrained:
+        my_dict = model_zoo.load_url(model_urls['resnet34'], model_dir=model_dir)
+        my_dict.pop('fc.weight')
+        my_dict.pop('fc.bias')
+        model.load_state_dict(my_dict, strict=False)
+    return model
+
+
+def resnet50_features(pretrained=False, **kwargs):
+    """Constructs a ResNet-50 model.
+    Args:
+        pretrained (bool): If True, returns a model pre-trained on ImageNet
+    """
+    model = ResNet_features(Bottleneck, [3, 4, 6, 3], **kwargs)
+    if pretrained:
+        my_dict = model_zoo.load_url(model_urls['resnet50'], model_dir=model_dir)
+        my_dict.pop('fc.weight')
+        my_dict.pop('fc.bias')
+        model.load_state_dict(my_dict, strict=False)
+    return model
+
+
+def resnet101_features(pretrained=False, **kwargs):
+    """Constructs a ResNet-101 model.
+    Args:
+        pretrained (bool): If True, returns a model pre-trained on ImageNet
+    """
+    model = ResNet_features(Bottleneck, [3, 4, 23, 3], **kwargs)
+    if pretrained:
+        my_dict = model_zoo.load_url(model_urls['resnet101'], model_dir=model_dir)
+        my_dict.pop('fc.weight')
+        my_dict.pop('fc.bias')
+        model.load_state_dict(my_dict, strict=False)
+    return model
+
+
+def resnet152_features(pretrained=False, **kwargs):
+    """Constructs a ResNet-152 model.
+    Args:
+        pretrained (bool): If True, returns a model pre-trained on ImageNet
+    """
+    model = ResNet_features(Bottleneck, [3, 8, 36, 3], **kwargs)
+    if pretrained:
+        my_dict = model_zoo.load_url(model_urls['resnet152'], model_dir=model_dir)
+        my_dict.pop('fc.weight')
+        my_dict.pop('fc.bias')
+        model.load_state_dict(my_dict, strict=False)
+    return model
+
+
+if __name__ == '__main__':
+
+    r18_features = resnet18_features(pretrained=True)
+    print(r18_features)
+
+    r34_features = resnet34_features(pretrained=True)
+    print(r34_features)
+
+    r50_features = resnet50_features(pretrained=True)
+    print(r50_features)
+
+    r101_features = resnet101_features(pretrained=True)
+    print(r101_features)
+
+    r152_features = resnet152_features(pretrained=True)
+    print(r152_features)
+[   515s] round 16 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/model.py", "offset": 180})
+[   515s]   <- read_file:
+@@ lines 181-280 of 307 | next offset 280 @@
+    def distance_2_similarity(self, distances):
+        if self.prototype_activation_function == 'log':
+            return torch.log((distances + 1) / (distances + self.epsilon))
+        elif self.prototype_activation_function == 'linear':
+            return -distances
+        else:
+            return self.prototype_activation_function(distances)
+
+    def forward(self, x):
+        distances = self.prototype_distances(x)
+        '''
+        we cannot refactor the lines below for similarity scores
+        because we need to return min_distances
+        '''
+        # global min pooling
+        min_distances = -F.max_pool2d(-distances,
+                                      kernel_size=(distances.size()[2],
+                                                   distances.size()[3]))
+        min_distances = min_distances.view(-1, self.num_prototypes)
+        prototype_activations = self.distance_2_similarity(min_distances)
+        logits = self.last_layer(prototype_activations)
+        return logits, min_distances
+
+    def push_forward(self, x):
+        '''this method is needed for the pushing operation'''
+        conv_output = self.conv_features(x)
+        distances = self._l2_convolution(conv_output)
+        return conv_output, distances
+
+    def prune_prototypes(self, prototypes_to_prune):
+        '''
+        prototypes_to_prune: a list of indices each in
+        [0, current number of prototypes - 1] that indicates the prototypes to
+        be removed
+        '''
+        prototypes_to_keep = list(set(range(self.num_prototypes)) - set(prototypes_to_prune))
+
+        self.prototype_vectors = nn.Parameter(self.prototype_vectors.data[prototypes_to_keep, ...],
+                                              requires_grad=True)
+
+        self.prototype_shape = list(self.prototype_vectors.size())
+        self.num_prototypes = self.prototype_shape[0]
+
+        # changing self.last_layer in place
+        # changing in_features and out_features make sure the numbers are consistent
+        self.last_layer.in_features = self.num_prototypes
+        self.last_layer.out_features = self.num_classes
+        self.last_layer.weight.data = self.last_layer.weight.data[:, prototypes_to_keep]
+
+        # self.ones is nn.Parameter
+        self.ones = nn.Parameter(self.ones.data[prototypes_to_keep, ...],
+                                 requires_grad=False)
+        # self.prototype_class_identity is torch tensor
+        # so it does not need .data access for value update
+        self.prototype_class_identity = self.prototype_class_identity[prototypes_to_keep, :]
+
+    def __repr__(self):
+        # PPNet(self, features, img_size, prototype_shape,
+        # proto_layer_rf_info, num_classes, init_weights=True):
+        rep = (
+            'PPNet(\n'
+            '\tfeatures: {},\n'
+            '\timg_size: {},\n'
+            '\tprototype_shape: {},\n'
+            '\tproto_layer_rf_info: {},\n'
+            '\tnum_classes: {},\n'
+            '\tepsilon: {}\n'
+            ')'
+        )
+
+        return rep.format(self.features,
+                          self.img_size,
+                          self.prototype_shape,
+                          self.proto_layer_rf_info,
+                          self.num_classes,
+                          self.epsilon)
+
+    def set_last_layer_incorrect_connection(self, incorrect_strength):
+        '''
+        the incorrect strength will be actual strength if -0.5 then input -0.5
+        '''
+        positive_one_weights_locations = torch.t(self.prototype_class_identity)
+        negative_one_weights_locations = 1 - positive_one_weights_locations
+
+        correct_class_connection = 1
+        incorrect_class_connection = incorrect_strength
+        self.last_layer.weight.data.copy_(
+            correct_class_connection * positive_one_weights_locations
+            + incorrect_class_connection * negative_one_weights_locations)
+
+    def _initialize_weights(self):
+        for m in self.add_on_layers.modules():
+            if isinstance(m, nn.Conv2d):
+                # every init technique has an underscore _ in the name
+                nn.init.kaiming_normal_(m.weight, mode='fan_out', nonlinearity='relu')
+
+                if m.bias is not None:
+                    nn.init.constant_(m.bias, 0)
+
+            elif isinstance(m, nn.BatchNorm2d):
+[   522s] round 17 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/protopnet/model.py", "offset": 280})
+[   522s]   <- read_file:
+@@ lines 281-307 of 307 @@
+                nn.init.constant_(m.weight, 1)
+                nn.init.constant_(m.bias, 0)
+
+        self.set_last_layer_incorrect_connection(incorrect_strength=-0.5)
+
+
+
+def construct_PPNet(base_architecture, pretrained=True, img_size=224,
+                    prototype_shape=(2000, 512, 1, 1), num_classes=200,
+                    prototype_activation_function='log',
+                    add_on_layers_type='bottleneck'):
+    features = base_architecture_to_features[base_architecture](pretrained=pretrained)
+    layer_filter_sizes, layer_strides, layer_paddings = features.conv_info()
+    proto_layer_rf_info = compute_proto_layer_rf_info_v2(img_size=img_size,
+                                                         layer_filter_sizes=layer_filter_sizes,
+                                                         layer_strides=layer_strides,
+                                                         layer_paddings=layer_paddings,
+                                                         prototype_kernel_size=prototype_shape[2])
+    return PPNet(features=features,
+                 img_size=img_size,
+                 prototype_shape=prototype_shape,
+                 proto_layer_rf_info=proto_layer_rf_info,
+                 num_classes=num_classes,
+                 init_weights=True,
+                 prototype_activation_function=prototype_activation_function,
+                 add_on_layers_type=add_on_layers_type)
+
+[   529s] round 18 AGENT SAYS:
+Now using the repo's own `construct_PPNet` with small dimensions and `pretrained=False` (stays offline):
+[   529s] round 18 CALLS run_command_in_container({"command": "cd /workspace && python - <<'EOF'\nimport torch\nfrom model import construct_PPNet\n\nppnet = construct_PPNet(base_architecture='resnet18', pretrained=False,\n                        img_size=64, prototype_shape=(8, 2, 1, 1), num_classes=4)\nx = torch.rand(2, 3, 64, 64)\nout, min_dist = ppnet(x)\nprint('forward ok:', tuple(out.shape), tuple(min_dist.shape))\nprint('num_prototypes:', ppnet.num_prototypes)\nprint('PPNet repr head:', repr(ppnet).splitlines()[0])\nEOF", "container": "protopnet", "cwd": "/workspace", "timeout": 300})
+[   531s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "cd /workspace && python - <<'EOF'\nimport torch\nfrom model import construct_PPNet\n\nppnet = construct_PPNet(base_architecture='resnet18', pretrained=False,\n                        img_size=64, prototype_shape=(8, 2, 1, 1), num_classes=4)\nx = torch.rand(2, 3, 64, 64)\nout, min_dist = ppnet(x)\nprint('forward ok:', tuple(out.shape), tuple(min_dist.shape))\nprint('num_prototypes:', ppnet.num_prototypes)\nprint('PPNet repr head:', repr(ppnet).splitlines()[0])\nEOF",
+ "exit_code": 0,
+ "stdout": "forward ok: (2, 4) (2, 8)\nnum_prototypes: 8\nPPNet repr head: PPNet(\n",
+ "stderr": "",
+ "duration": 1.832,
+ "timed_out": false,
+ "error": null
+}
+[   541s] round 19 AGENT SAYS:
+The model runs. Let me also verify the entry scripts parse arguments (quick offline check):
+[   541s] round 19 CALLS run_command_in_container({"command": "cd /workspace && python main.py --help && python run_pruning.py --help", "container": "protopnet", "cwd": "/workspace", "timeout": 120})
+[   544s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "cd /workspace && python main.py --help && python run_pruning.py --help",
+ "exit_code": 0,
+ "stdout": "usage: main.py [-h] [-gpuid GPUID]\n\noptions:\n  -h, --help    show this help message and exit\n  -gpuid GPUID\nusage: run_pruning.py [-h] [-gpuid GPUID] [-modeldir MODELDIR] [-model MODEL]\n\noptions:\n  -h, --help          show this help message and exit\n  -gpuid GPUID\n  -modeldir MODELDIR\n  -model MODEL\n",
+ "stderr": "",
+ "duration": 2.466,
+ "timed_out": false,
+ "error": null
+}
+[   553s] round 20 CALLS stop_container({"container": "protopnet"})
+[   553s]   <- stop_container:
+{"ok": true, "result": {"container": "protopnet", "stopped": true, "killed": false, "removed": false, "exit_code": 143, "status": {"container": "protopnet", "state": "exited", "health": "stopped", "reason": "exited with code 143 (SIGTERM): stopped or killed from outside", "handle": {"name": "protopnet", "id": "0f87c52873ca", "image": "tml/protopnet:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "exit_code": 143, "started_at": "2026-12-13T05:27:41.701882742Z", "finished_at": "2026-12-13T05:29:30.612267816Z", "usable": false}}}
+[   574s] round 21 AGENT SAYS:
+All done. The container was stopped (kept, not removed) for inspection — restart it with `provision_container(image="tml/protopnet:latest", name="protopnet")` if you want it running again.
+
+## Summary
+
+**Repository:** ProtoPNet ("This Looks Like That", NeurIPS 2019) — PyTorch interpretable prototype network, no dependency files, no own Dockerfile.
+
+**Image:** `tml/protopnet:latest`
+**Container:** `protopnet` (stopped, kept for inspection)
+
+### Key decisions
+- **Pinned torch 1.13.1+cpu / torchvision 0.14.1+cpu** — the code calls `torch.utils.model_zoo.load_url(..., model_dir=...)` (in `resnet_features.py`, `vgg_features.py`, `densenet_features.py`), which was removed in torch 2.0. The generated Dockerfile's unpinned latest torch would have worked for imports but broken at runtime.
+- **CPU build** — this host's Docker has no NVIDIA GPU to attach, so a CUDA build isn't useful here.
+- **numpy<2** — torch 1.13.1 predates numpy 2.x.
+- `opencv-python-headless` (no GUI libs needed), `Augmentor` (used by `img_aug.py`), matplotlib for the analysis scripts.
+
+### Smoke tests (all passed, exit 0)
+1. **Versions:** Python 3.10.22, torch 1.13.1+cpu (`cuda_available: False`), torchvision 0.14.1+cpu, numpy 1.26.4, cv2 4.11.0; `torch.utils.model_zoo` imports.
+2. **Repo code, real model:** `construct_PPNet(base_architecture='resnet18', pretrained=False, img_size=64, prototype_shape=(8,2,1,1), num_classes=4)` from the repo's own `model.py`, then a forward pass on a random `(2,3,64,64)` tensor → `forward ok: (2, 4) (2, 8)`. `pretrained=False` was used to stay offline (online would download the pretrained weights).
+3. **Entry points:** `python main.py --help` and `python run_pruning.py --help` both run.
+
+### GPU note
+The training/analysis scripts hardcode `.cuda()` with no availability check: `main.py:106` (`ppnet.cuda()`), `train_and_test.py` (`image.cuda()`), `local_analysis.py`, `global_analysis.py`, `run_pruning.py`, `combine_models.ipynb`. **They require an NVIDIA GPU at runtime** (README recommends Tesla P-100/K-80). On a GPU host, rebuild with the CUDA index (`https://download.pytorch.org/whl/cu118` for torch 1.13.1) and run the container with `--gpus all`. On this host the environment is complete but CUDA-unavailable; only CPU-safe paths (model construction as tested, imports, `--help`) can run here.
+
+### Final Dockerfile
+```dockerfile
+FROM python:3.10-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace
+# The code calls torch.utils.model_zoo.load_url(..., model_dir=...) which was
+# removed in torch 2.0, so pin a torch 1.x (CPU build; no GPU on this host).
+RUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \
+    "torch==1.13.1+cpu" "torchvision==0.14.1+cpu"
+RUN pip install "numpy<2" "Pillow" "opencv-python-headless" "matplotlib" "Augmentor"
+COPY . /workspace
+CMD ["bash"]
+```
+
+### Final container status
+- `protopnet` — stopped (exited code 143, SIGTERM from my stop), kept with files and logs for inspection; nothing removed.
+
+==== SUMMARY ====
+time: 574s, agent rounds: 21
+tool calls: build_image x1, generate_dockerfile x1, grep x2, inspect_repo x1, provision_container x1, read_file x13, run_command_in_container x4, stop_container x1, write_file x1
+images built: tml/protopnet:latest
+
+LAST THING THE AGENT SAID:
+All done. The container was stopped (kept, not removed) for inspection — restart it with `provision_container(image="tml/protopnet:latest", name="protopnet")` if you want it running again.
+
+## Summary
+
+**Repository:** ProtoPNet ("This Looks Like That", NeurIPS 2019) — PyTorch interpretable prototype network, no dependency files, no own Dockerfile.
+
+**Image:** `tml/protopnet:latest`
+**Container:** `protopnet` (stopped, kept for inspection)
+
+### Key decisions
+- **Pinned torch 1.13.1+cpu / torchvision 0.14.1+cpu** — the code calls `torch.utils.model_zoo.load_url(..., model_dir=...)` (in `resnet_features.py`, `vgg_features.py`, `densenet_features.py`), which was removed in torch 2.0. The generated Dockerfile's unpinned latest torch would have worked for imports but broken at runtime.
+- **CPU build** — this host's Docker has no NVIDIA GPU to attach, so a CUDA build isn't useful here.
+- **numpy<2** — torch 1.13.1 predates numpy 2.x.
+- `opencv-python-headless` (no GUI libs needed), `Augmentor` (used by `img_aug.py`), matplotlib for the analysis scripts.
+
+### Smoke tests (all passed, exit 0)
+1. **Versions:** Python 3.10.22, torch 1.13.1+cpu (`cuda_available: False`), torchvision 0.14.1+cpu, numpy 1.26.4, cv2 4.11.0; `torch.utils.model_zoo` imports.
+2. **Repo code, real model:** `construct_PPNet(base_architecture='resnet18', pretrained=False, img_size=64, prototype_shape=(8,2,1,1), num_classes=4)` from the repo's own `model.py`, then a forward pass on a random `(2,3,64,64)` tensor → `forward ok: (2, 4) (2, 8)`. `pretrained=False` was used to stay offline (online would download the pretrained weights).
+3. **Entry points:** `python main.py --help` and `python run_pruning.py --help` both run.
+
+### GPU note
+The training/analysis scripts hardcode `.cuda()` with no availability check: `main.py:106` (`ppnet.cuda()`), `train_and_test.py` (`image.cuda()`), `local_analysis.py`, `global_analysis.py`, `run_pruning.py`, `combine_models.ipynb`. **They require an NVIDIA GPU at runtime** (README recommends Tesla P-100/K-80). On a GPU host, rebuild with the CUDA index (`https://download.pytorch.org/whl/cu118` for torch 1.13.1) and run the container with `--gpus all`. On this host the environment is complete but CUDA-unavailable; only CPU-safe paths (model construction as tested, imports, `--help`) can run here.
+
+### Final Dockerfile
+```dockerfile
+FROM python:3.10-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace
+# The code calls torch.utils.model_zoo.load_url(..., model_dir=...) which was
+# removed in torch 2.0, so pin a torch 1.x (CPU build; no GPU on this host).
+RUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \
+    "torch==1.13.1+cpu" "torchvision==0.14.1+cpu"
+RUN pip install "numpy<2" "Pillow" "opencv-python-headless" "matplotlib" "Augmentor"
+COPY . /workspace
+CMD ["bash"]
+```
+
+### Final container status
+- `protopnet` — stopped (exited code 143, SIGTERM from my stop), kept with files and logs for inspection; nothing removed.

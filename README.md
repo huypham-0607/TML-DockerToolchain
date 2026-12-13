@@ -268,6 +268,7 @@ Repositories that pin no version get the newest PyTorch, and work. To use the CP
    uv run python -m scripts.evaluate --agent ffb     # the full agent on one repository (about 2 minutes)
    uv run python -m scripts.evaluate --agent --model qwen3.6:27b ffb   # the same tools, another LLM
    uv run python -m scripts.evaluate --jobs 3 ffb uap deeplift         # 3 repositories at the same time
+   uv run python -m scripts.save_results                               # keep the results: references/, a file per model
    ```
 
 For each repository, `scripts/evaluate.py` clones it at the pinned commit (`references/repos.txt`), lets the pipeline build an image, and reports:
@@ -279,7 +280,9 @@ For each repository, `scripts/evaluate.py` clones it at the pinned commit (`refe
 | Packages vs reference | How many of the reference image's Python packages the pipeline's image has at the same version (`pip list` in both; pip, setuptools, wheel and the NVIDIA libraries of CUDA builds are left out). The report lists the packages with another version, the missing ones and the extra ones. |
 | Smoke test | The reference `smoke.py` passes in the pipeline's image. |
 
-The table is saved to `runs/eval/results.md` and `runs/eval/results.json`, and the package comparison, one line per package, to `runs/eval/packages.csv` (for a spreadsheet). Each run adds or replaces one row per repository, mode and model, and keeps the other rows, so repositories and models can be run one at a time (`--fresh` starts over). `--skip-build` scores the image that an earlier run built, without running the pipeline again. The agent's transcript is saved to `runs/eval/<name>-agent-<model>.log`.
+The table is saved to `runs/eval/results.md` and `runs/eval/results.json`, and the package comparison, one line per package, to `runs/eval/packages.csv` (for a spreadsheet). Each run adds or replaces one row per repository, mode and model, and keeps the other rows, so repositories and models can be run one at a time (`--fresh` starts over). The table puts each repository's rows together (template first, then each model) and gives the smoke-test count per run. When two rows of a repository have the same packages (an agent that kept the template's Dockerfile), the second one says so, above its own package list. `--skip-build` scores the image that an earlier run built, without running the pipeline again. The agent's transcript is saved to `runs/eval/<name>-agent-<model>.log`.
+
+**Keeping results.** `runs/` is not in git. `scripts/save_results.py` copies the results to `references/`, one file per model: `results-<date>-<model>.md` holds the template rows (the baseline) and that model's rows, and `results-<date>-<model>-packages.csv` holds their package comparison. The run logs that were copied to `runs/eval/archive/<template|model>/` (Dockerfiles, build logs, transcripts) go to `references/results-<date>/`. Give model names to save only those, for example `save_results gpt-oss:120b`.
 
 **Several at a time.** `--jobs N` evaluates N repositories at the same time, in one process. Each one's output goes to `runs/eval/logs/<name>-template.out` (or `-agent-<model>.out`), and the terminal shows one line per finished repository. In agent mode, the runs share one model and its rate limiter, so the provider's limit holds in total (RCAC: 20 requests a minute). Each smoke test gets an equal share of the CPU threads, so parallel tests do not slow each other down. Two runs for two models can go in two terminals: a lock keeps both runs' rows in `results.json`. Do not run two models on the same repository at the same time: both tag their image `tml/<name>:latest`.
 

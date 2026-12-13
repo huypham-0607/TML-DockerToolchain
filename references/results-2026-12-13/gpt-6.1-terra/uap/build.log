@@ -1,0 +1,57 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.07kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 0.2s
+
+#3 [ 1/10] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#3 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.46kB done
+#5 DONE 0.0s
+
+#6 [ 9/10] COPY . /workspace/uap
+#6 CACHED
+
+#7 [ 7/10] RUN printf '%s\n' 'adversarial_robustness_toolbox==1.17.1' 'matplotlib==3.7.5' 'numpy==1.24.3' 'Pillow==10.2.0' 'scikit_learn==1.3.2' 'torch==2.2.0' 'torchvision==0.16.0' 'tqdm==4.66.1' > /tmp/requirements-src-0.txt
+#7 CACHED
+
+#8 [ 8/10] RUN grep -viE '^\s*(torch|torchvision|torchaudio)\s*($|[=<>!~;\[])' /tmp/requirements-src-0.txt > /tmp/requirements-0.txt; pip install -r /tmp/requirements-0.txt -c /tmp/torch-constraints.txt
+#8 CACHED
+
+#9 [ 3/10] WORKDIR /workspace
+#9 CACHED
+
+#10 [ 5/10] RUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple "torch==2.2.0" "torchvision==0.17.*"
+#10 CACHED
+
+#11 [ 2/10] RUN apt-get update && apt-get install -y --no-install-recommends build-essential git     && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [ 4/10] RUN pip install "setuptools<70"
+#12 CACHED
+
+#13 [ 6/10] RUN pip freeze | grep -iE '^(torch|torchvision|torchaudio)==' > /tmp/torch-constraints.txt
+#13 CACHED
+
+#14 [10/10] WORKDIR /workspace/uap
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:679b2d6de6a25c9f320cd94fe84af3567043d06edcad36a2a40769547bd18ad0 done
+#15 exporting config sha256:368f3761017a542be1e758ba72ebc40ab039e7b919bc060d605ae9b0feb35384 done
+#15 exporting attestation manifest sha256:ad74669f834eb97d6e17e3cf26f5aeda9e92c08f44a02fc2cf5cde300a715d00 done
+#15 exporting manifest list sha256:4eb1b7eca2ddaea3aed7e80a46bfbce28daa54724295eb8821b74b00fe8d8cae done
+#15 naming to docker.io/tml/uap:latest done
+#15 unpacking to docker.io/tml/uap:latest done
+#15 DONE 0.1s

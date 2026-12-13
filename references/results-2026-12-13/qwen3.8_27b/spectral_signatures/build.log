@@ -1,0 +1,51 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 635B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.7-slim
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 3.27kB done
+#4 DONE 0.0s
+
+#5 [1/8] FROM docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+#5 resolve docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b 0.0s done
+#5 DONE 0.0s
+
+#6 [2/8] RUN apt-get update && apt-get install -y --no-install-recommends build-essential git     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/8] WORKDIR /workspace
+#7 CACHED
+
+#8 [4/8] RUN pip install "setuptools<70"
+#8 CACHED
+
+#9 [5/8] RUN pip install "tensorflow==1.15.5" "protobuf<3.20" "h5py<3"
+#9 CACHED
+
+#10 [6/8] RUN pip freeze | grep -iE '^(tensorflow|protobuf|h5py)==' > /tmp/framework-constraints.txt
+#10 CACHED
+
+#11 [7/8] RUN for p in numpy scipy tqdm; do pip install "$p" -c /tmp/framework-constraints.txt || echo "could not install $p (guessed from imports)"; done
+#11 CACHED
+
+#12 [8/8] COPY . /workspace
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:042bfa7e486e11f7afcdfbfe2d4719648fd74888ad6914db9360410c92063128 done
+#13 exporting config sha256:572f959154ca8d1c8099bc739b273e7f5d17af91b1e3be0ca2d0352b3eead7f4 done
+#13 exporting attestation manifest sha256:16ccd253bd2d6b332df251d0aa67414be0353651df5f6ed5b93866b3994b8993 done
+#13 exporting manifest list sha256:042d965bdbad93db33627309dd6f4a2658f307ddee3202258c26d81bf12538a9 done
+#13 naming to docker.io/tml/spectral_signatures:latest done
+#13 unpacking to docker.io/tml/spectral_signatures:latest done
+#13 DONE 0.0s

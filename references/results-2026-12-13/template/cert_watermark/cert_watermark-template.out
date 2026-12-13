@@ -1,0 +1,21 @@
+
+=== cert_watermark: https://github.com/arpitbansal297/Certified_Watermarks @ 411e00e (template)
+--- cert_watermark: generated /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/cert_watermark/Dockerfile
+    note: setuptools<70: older code and packages import pkg_resources, which newer setuptools removed
+    note: torch: CPU build (https://download.pytorch.org/whl/cpu). Docker on this machine cannot attach an NVIDIA GPU, or TML_TORCH_BUILD=cpu. On a GPU host, use the CUDA index instead (for example https://download.pytorch.org/whl/cu118)
+    note: installed from imports that no dependency file declares (unpinned, best effort): Pillow numpy scipy. Pin them, or remove any that are not real dependencies
+    note: TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1: the code calls torch.load without weights_only (cifar100_attack.py:108, cifar100_certify.py:82, cifar10_attack.py:105 ...), and torch unpinned (the newest) loads only weights by default since 2.6, so whole saved models fail to load. This restores the old default: load only files you trust
+    note: code calls CUDA without checking for a GPU (cifar10.py:46, cifar10.py:75, cifar10.py:100 ...): that code needs an NVIDIA GPU (run the container with --gpus all on a GPU host); the rest may run on CPU
+--- cert_watermark: smoke test in tml-eval/cert_watermark:template
+python 3.10.22 | torch 2.14.1+cpu | torchvision 0.29.2+cpu | numpy 2.2.6 | scipy 1.15.3 | Pillow 12.3.0 | cuda available False
+watermark sets ok: textoverlay, noise, unrelated x mnist, cifar10, cifar100 (0s)
+models forward ok: mnist, cifar10, cifar100 ResNets (1s)
+mnist.py ok: certified watermark training, checkpoint watermark_textoverlay_mnist_certify.pth (25s)
+mnist_attack.py ok: distil_hard attack (59s)
+cifar10.py ok: certified watermark training (23s)
+cifar10_certify.py ok: certificate for 10 epsilons (18s)
+attacks ok: distil_soft, distil_hard_l2, fine_tune (32s)
+mnist_certify.py: KNOWN REPO BUG: AttributeError: 'Namespace' object has no attribute 'times'
+cifar100_certify.py: KNOWN REPO BUG: IndexError: list index out of range
+mnist_attack.py --attack finetune: KNOWN REPO BUG: NameError: name 'test_finetune' is not defined
+SMOKE OK

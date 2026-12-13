@@ -1,0 +1,15 @@
+
+=== ffb: https://github.com/ahxt/fair_fairness_benchmark @ 394f020 (template)
+--- ffb: generated /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ffb/Dockerfile
+    note: the code imports tkinter, which needs libtk8.6 on a slim image: added to apt-get
+    note: the code uses wandb: WANDB_MODE=disabled so that scripts run without a wandb login (set WANDB_MODE=online at run time to log)
+    note: setuptools<70: older code and packages import pkg_resources, which newer setuptools removed
+    note: torch: CPU build (https://download.pytorch.org/whl/cpu). Docker on this machine cannot attach an NVIDIA GPU, or TML_TORCH_BUILD=cpu. On a GPU host, use the CUDA index instead (for example https://download.pytorch.org/whl/cu118)
+    note: requirements pin local versions (cu116) that exist only on the PyTorch index: installed without the suffix from the index above, and filtered out of requirements files
+    note: installed from imports that no dependency file declares (unpinned, best effort): folktables matplotlib seaborn. Pin them, or remove any that are not real dependencies
+    note: code calls CUDA without checking for a GPU (src/loss.py:85, src/loss.py:86, src/loss.py:89 ...): that code needs an NVIDIA GPU (run the container with --gpus all on a GPU host); the rest may run on CPU
+--- ffb: smoke test in tml-eval/ffb:template
+python 3.8.20 | torch 1.13.1+cpu | numpy 1.24.2 | pandas 1.5.3 | scikit-learn 1.2.2 | cuda available False
+ffb_tabular_erm.py ok (70 lines of output)
+ffb_tabular_diffdp.py ok (72 lines of output)
+SMOKE OK

@@ -1,0 +1,21 @@
+
+=== ep_bnp: https://github.com/RJ-T/NIPS2022_EP_BNP @ af5150d (template)
+--- ep_bnp: generated /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ep_bnp/Dockerfile
+    note: setuptools<70: older code and packages import pkg_resources, which newer setuptools removed
+    note: torch: CPU build (https://download.pytorch.org/whl/cpu). Docker on this machine cannot attach an NVIDIA GPU, or TML_TORCH_BUILD=cpu. On a GPU host, use the CUDA index instead (for example https://download.pytorch.org/whl/cu118)
+    note: installed from imports that no dependency file declares (unpinned, best effort): torchattacks tqdm. Pin them, or remove any that are not real dependencies
+    note: TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1: the code calls torch.load without weights_only (data.py:62, utils.py:57), and torch unpinned (the newest) loads only weights by default since 2.6, so whole saved models fail to load. This restores the old default: load only files you trust
+    note: code calls CUDA without checking for a GPU (defense.py:102, defense.py:106, test.py:105 ...): that code needs an NVIDIA GPU (run the container with --gpus all on a GPU host); the rest may run on CPU
+--- ep_bnp: smoke test in tml-eval/ep_bnp:template
+Epoch 5:
+Epoch 6:
+Epoch 7:
+Epoch 8:
+Epoch 9:
+Validation accuracy: 25.00
+Test clean accuracy: 10.00
+Test attack success rate: 100.00
+Checkpoint saved at /tmp/ep-bnp-ckpt-tiwteir1/resnet18_badnets_3_0.1_0.pth
+Training finished
+checkpoint ok: resnet18_badnets_3_0.1_0.pth
+SMOKE OK

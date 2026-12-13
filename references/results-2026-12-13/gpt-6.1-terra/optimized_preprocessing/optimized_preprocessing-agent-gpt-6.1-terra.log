@@ -1,0 +1,1195 @@
+PROMPT: Containerize the repository at /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing so that its code can run. At the end, show the final Dockerfile you used.
+step limit: 150
+
+[     6s] round 1 CALLS inspect_repo({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "search": false})
+[     6s]   <- inspect_repo:
+{
+ "root": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing",
+ "primary_language": "Python",
+ "languages": {
+  "Jupyter Notebook": 4,
+  "Python": 2
+ },
+ "total_files": 134,
+ "tree": "optimized_preprocessing/\n\u251c\u2500\u2500 Adult/\n\u2502   \u251c\u2500\u2500 code/\n\u2502   \u2502   \u251c\u2500\u2500 nips_plots/\n\u2502   \u2502   \u251c\u2500\u2500 .DS_Store\n\u2502   \u2502   \u251c\u2500\u2500 DTools3.py\n\u2502   \u2502   \u251c\u2500\u2500 DTools3.pyc\n\u2502   \u2502   \u251c\u2500\u2500 Generate_Adult_Data.ipynb\n\u2502   \u2502   \u2514\u2500\u2500 run_classifiers_preprocessed.ipynb\n\u2502   \u251c\u2500\u2500 data/\n\u2502   \u2502   \u251c\u2500\u2500 adult.data\n\u2502   \u2502   \u2514\u2500\u2500 adult.names\n\u2502   \u251c\u2500\u2500 experiment_data1/\n\u2502   \u2502   \u251c\u2500\u2500 .DS_Store\n\u2502   \u2502   \u251c\u2500\u2500 epsilon\n\u2502   \u2502   \u251c\u2500\u2500 test_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_3.csv\n\u2502   \u2502   \u2514\u2500\u2500 train_new_4.csv\n\u2502   \u2514\u2500\u2500 experiment_data2/\n\u2502       \u251c\u2500\u2500 epsilon\n\u2502       \u251c\u2500\u2500 test_0.csv\n\u2502       \u251c\u2500\u2500 test_1.csv\n\u2502       \u251c\u2500\u2500 test_2.csv\n\u2502       \u251c\u2500\u2500 test_3.csv\n\u2502       \u251c\u2500\u2500 test_4.csv\n\u2502       \u251c\u2500\u2500 test_new_0.csv\n\u2502       \u251c\u2500\u2500 test_new_1.csv\n\u2502       \u251c\u2500\u2500 test_new_2.csv\n\u2502       \u251c\u2500\u2500 test_new_3.csv\n\u2502       \u251c\u2500\u2500 test_new_4.csv\n\u2502       \u251c\u2500\u2500 train_0.csv\n\u2502       \u251c\u2500\u2500 train_1.csv\n\u2502       \u251c\u2500\u2500 train_2.csv\n\u2502       \u251c\u2500\u2500 train_3.csv\n\u2502       \u251c\u2500\u2500 train_4.csv\n\u2502       \u251c\u2500\u2500 train_new_0.csv\n\u2502       \u251c\u2500\u2500 train_new_1.csv\n\u2502       \u251c\u2500\u2500 train_new_2.csv\n\u2502       \u251c\u2500\u2500 train_new_3.csv\n\u2502       \u2514\u2500\u2500 train_new_4.csv\n\u251c\u2500\u2500 compas/\n\u2502   \u251c\u2500\u2500 code/\n\u2502   \u2502   \u251c\u2500\u2500 nips_plots/\n\u2502   \u2502   \u251c\u2500\u2500 .DS_Store\n\u2502   \u2502   \u251c\u2500\u2500 DTools2.py\n\u2502   \u2502   \u251c\u2500\u2500 DTools2.pyc\n\u2502   \u2502   \u251c\u2500\u2500 Generate_Compas_Data.ipynb\n\u2502   \u2502   \u2514\u2500\u2500 run_classifiers_preprocessed.ipynb\n\u2502   \u251c\u2500\u2500 data/\n\u2502   \u2502   \u2514\u2500\u2500 compas-scores-two-years.csv\n\u2502   \u251c\u2500\u2500 experiment_data1/\n\u2502   \u2502   \u251c\u2500\u2500 test_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_3.csv\n\u2502   \u2502   \u2514\u2500\u2500 train_new_4.csv\n\u2502   \u251c\u2500\u2500 experiment_data2/\n\u2502   \u2502   \u251c\u2500\u2500 test_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_3.csv\n\u2502   \u2502   \u2514\u2500\u2500 train_new_4.csv\n\u2502   \u2514\u2500\u2500 experiment_data3/\n\u2502       \u251c\u2500\u2500 test_0.csv\n\u2502       \u251c\u2500\u2500 test_1.csv\n\u2502       \u251c\u2500\u2500 test_2.csv\n\u2502       \u251c\u2500\u2500 test_3.csv\n\u2502       \u251c\u2500\u2500 test_4.csv\n\u2502       \u251c\u2500\u2500 test_new_0.csv\n\u2502       \u251c\u2500\u2500 test_new_1.csv\n\u2502       \u251c\u2500\u2500 test_new_2.csv\n\u2502       \u251c\u2500\u2500 test_new_3.csv\n\u2502       \u251c\u2500\u2500 test_new_4.csv\n\u2502       \u251c\u2500\u2500 train_0.csv\n\u2502       \u251c\u2500\u2500 train_1.csv\n\u2502       \u251c\u2500\u2500 train_2.csv\n\u2502       \u251c\u2500\u2500 train_3.csv\n\u2502       \u251c\u2500\u2500 train_4.csv\n\u2502       \u251c\u2500\u2500 train_new_0.csv\n\u2502       \u251c\u2500\u2500 train_new_1.csv\n\u2502       \u251c\u2500\u2500 train_new_2.csv\n\u2502       \u251c\u2500\u2500 train_new_3.csv\n\u2502       \u2514\u2500\u2500 train_new_4.csv\n\u251c\u2500\u2500 LICENSE\n\u2514\u2500\u2500 README.md",
+ "important_files": {
+  "documentation": [
+   "README.md"
+  ],
+  "license": [
+   "LICENSE"
+  ]
+ },
+ "existing_docker": {
+  "present": false,
+  "dockerfiles": [],
+  "compose": [],
+  "apptainer": []
+ },
+ "large_files": [],
+ "dependency_files": [],
+ "python_requires": [],
+ "packages": {},
+ "conda_channels": [],
+ "index_urls": [],
+ "install_commands": [],
+ "setup_sections": [
+  "README.md > Dependencies"
+ ],
+ "search_results": [],
+ "environment": {
+  "python": {
+   "value": "2.7",
+   "confidence": 0.5,
+   "constraints": [],
+   "conflict": false
+  },
+  "cuda": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  },
+  "cudnn": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  }
+ },
+ "frameworks": [],
+ "third_party_imports": [
+  "DTools",
+  "cvxpy",
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "scipy",
+  "seaborn",
+  "sklearn",
+  "tqdm"
+ ],
+ "imports_itself_as": null,
+ "gpu": {
+  "uses_cuda": false,
+  "gpu_required": false,
+  "needs_nvcc": false,
+  "hardcoded_cuda": []
+ },
+ "warnings": [
+  "no CUDA usage found; a CPU image may be enough"
+ ]
+}
+[    12s] round 2 CALLS generate_dockerfile({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing"})
+[    13s]   <- generate_dockerfile:
+{
+ "dockerfile": "FROM python:2.7-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN (apt-get update || (sed -i -e 's|http://deb.debian.org/debian|http://archive.debian.org/debian|' -e 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' -e '/-updates/d' /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update)) && apt-get install -y --no-install-recommends build-essential git \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install \"setuptools<70\"\nRUN for p in DTools cvxpy matplotlib numpy pandas scipy seaborn scikit-learn tqdm; do pip install \"$p\" || echo \"could not install $p (guessed from imports)\"; done\nCOPY . /workspace\nCMD [\"bash\"]\n",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/Dockerfile",
+ "notes": [
+  "python:2.7-slim is on an old Debian release: if apt-get update fails, the package sources are switched to archive.debian.org",
+  "setuptools<70: older code and packages import pkg_resources, which newer setuptools removed",
+  "installed from imports that no dependency file declares (unpinned, best effort): DTools cvxpy matplotlib numpy pandas scipy seaborn scikit-learn tqdm. Pin them, or remove any that are not real dependencies"
+ ]
+}
+[    17s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/README.md", "offset": 0, "limit": 200})
+[    17s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/DTools3.py", "offset": 0, "limit": 200})
+[    17s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/DTools2.py", "offset": 0, "limit": 160})
+[    17s]   <- read_file:
+@@ lines 1-200 of 305 | next offset 200 @@
+"""
+Created on Fri Aug  5 11:17:36 2016
+
+@author: fdcalmon
+"""
+
+import numpy as np
+import pandas as pd
+from cvxpy import *
+
+
+class DTools():
+    '''
+    Class that contains the optimization problem for the data discrimination problem.
+    The class is initialized with a data frame, and a set of features (columns) of the
+    data frame that will be used for computing the joint frequency (estimated distribution)
+    across the dataset.
+    '''
+    
+    def __init__(self, df=[],features = []):
+        self.df = df.copy()
+        
+        if len(df)==0:
+            print 'Initialize with a dataframe...'
+            return
+        
+        if not features:
+            self.features = list(df)
+        else:
+            self.features = features
+        
+        # build joint distribution
+        self.dfJoint = self.df.groupby(self.features).size().reset_index()        
+        self.dfJoint.rename(columns={0:'Count'},inplace=True)
+        #print 'Here'
+        self.dfJoint['Frequency'] = self.dfJoint['Count'].apply(lambda x : x/float(len(self.df)))
+                
+        # initialize the features that will be used for optimization
+        self.D_features = []    # discriminatory features
+        self.Y_features = []    # binary decision variable
+        self.X_features = []    # variables used for decision making
+        
+        # values that each feature can assume
+        self.D_values = []
+        self.Y_values = [] 
+        
+        # place holder for mapping dataframe
+        self.dfP = [] # this will hold the conditional mappings 
+        
+        # place holder for the distortion mapping
+        self.dfD = []
+        
+        # excess distortion constraint placeholder
+        self.clist = []
+        
+        # excess distortion matrices
+        self.CMlist = []
+        
+    # this is a general function that creates a mask based on overlapping,
+    # multilevel indices. It is not a beautiful function, but it's what we have.
+    def getMask(self,dfRef):
+        # generates a mask assuming the multindex column is a subset of the multindex rows
+        dfRows = pd.DataFrame(index = dfRef.index).reset_index()
+        dfCols = pd.DataFrame(index = dfRef.columns).reset_index()
+        target_ix = list(dfRef.columns.names)
+        for i in range(dfRef.shape[0]):
+            val1 = dfRows.loc[i,target_ix].tolist()
+            for j in range(dfRef.shape[1]):
+                val2 = dfCols.loc[j,target_ix].tolist()
+                if all([x == y  for (x,y) in zip(val1,val2)]):
+                    dfRef.iloc[[i],[j]] = 1.0
+                    
+        return dfRef
+            
+    # method for setting the features
+    def setFeatures(self,D=[],X=[],Y=[]):
+        self.D_features = D
+        self.Y_features = Y
+        self.X_features = X
+        
+        # Get values for Pandas multindex
+        self.D_values = [self.dfJoint[feature].unique().tolist() for feature in self.D_features]
+        self.Y_values = [self.dfJoint[feature].unique().tolist() for feature in self.Y_features]
+        self.X_values = [self.dfJoint[feature].unique().tolist() for feature in self.X_features]
+        
+        # Create multindex for mapping dataframe
+        self.DXY_features = self.D_features+self.X_features+self.Y_features
+        self.DXY_values = self.D_values+self.X_values+self.Y_values
+        self.DXY_index = pd.MultiIndex.from_product(self.DXY_values, names = self.DXY_features)
+
+
+
+        # Create multindex for distortion dataframe
+        self.XY_features = self.X_features+self.Y_features
+        self.XY_values = self.X_values+self.Y_values
+        self.XY_index = pd.MultiIndex.from_product(self.XY_values, names = self.XY_features)
+        
+        # Initialize mapping dataframe
+        self.dfP = pd.DataFrame(np.zeros((len(self.DXY_index),len(self.XY_index))), \
+                    index=self.DXY_index, columns = self.XY_index)
+
+        # Initialize distortion dataframe
+        self.dfD = pd.DataFrame(np.zeros((len(self.XY_index),len(self.XY_index))), \
+                    index=self.XY_index.copy(), columns = self.XY_index.copy())
+        
+        ###
+        # Generate masks for recovering marginals
+        ###
+        self.dfPxyd = pd.DataFrame(index=self.dfP.index,columns=['Frequency'])
+        index_list = [list(x) for x in self.dfPxyd.index.tolist()]
+
+        # find corresponding frequency value
+        i = 0
+        for comb in self.dfJoint[self.DXY_features].values.tolist():
+            idx = index_list.index(comb) # get the entry corresponding to the combination
+            # add marginal to list
+            self.dfPxyd.iloc[idx,0] = self.dfJoint.loc[i,'Frequency']
+            i+=1
+    
+        # create mask that reduces Pxyd to Pxy
+        # so Pxyd.dot(dfMask1) = Pxy
+        self.dfMask_Pxyd_to_Pxy = pd.DataFrame(np.zeros((len(self.dfP),len(self.dfD))),index = self.dfP.index, columns = self.dfD.index)
+        self.dfMask_Pxyd_to_Pxy = self.getMask(self.dfMask_Pxyd_to_Pxy)    
+
+        # compute mask that reduces Pxyd to Pyd
+        self.YD_features_index = self.dfJoint.groupby(self.Y_features+self.D_features)['Frequency'].sum().index
+        self.dfMask_Pxyd_to_Pyd = pd.DataFrame(np.zeros((len(self.dfP),len(self.YD_features_index))),\
+                                    index = self.dfP.index,columns = self.YD_features_index)
+        self.dfMask_Pxyd_to_Pyd = self.getMask(self.dfMask_Pxyd_to_Pyd)
+    
+        # get  matrix for p_yd, with y varying in the columns
+        self.dfD_to_Y_address = pd.DataFrame(range(len(list(self.dfMask_Pxyd_to_Pyd))),index=self.dfMask_Pxyd_to_Pyd.columns)
+        self.dfD_to_Y_address = pd.pivot_table(self.dfD_to_Y_address.reset_index(),columns=self.D_features,index=self.Y_features,values=0)
+        
+        # compute mask that reduces Pxyd to Py
+        self.y_index = self.dfD_to_Y_address.index
+        self.dfMask_Pxyd_to_Py = pd.DataFrame(np.zeros((len(self.dfP),len(self.y_index))), \
+                                index = self.dfP.index,columns = self.y_index)
+        self.dfMask_Pxyd_to_Py = self.getMask(self.dfMask_Pxyd_to_Py)
+        
+        # compute mask that reduces Pxy to Py
+        self.dfMask_Pxy_to_Py = pd.DataFrame(np.zeros((len(list(self.dfP)),len(self.y_index))),\
+                                index = self.dfP.columns,columns = self.y_index)
+        self.dfMask_Pxy_to_Py = self.getMask(self.dfMask_Pxy_to_Py)
+        
+        # compute mask that reduces Pxyd to Pd
+        self.dfMask_Pxyd_to_Pd = pd.DataFrame(np.zeros((len(self.dfP),self.dfD_to_Y_address.shape[1])),\
+                                index = self.dfP.index,columns = self.dfD_to_Y_address.columns)
+        self.dfMask_Pxyd_to_Pd = self.getMask(self.dfMask_Pxyd_to_Pd)    
+            
+    
+    # method for passing the distortion value
+    def setDistortion(self,Dclass,clist=[]):
+        '''
+            Inputs:
+            * 'Dclass' is a class with a method 'getDistortion' that computes the distortion between two dictionaries of features
+            * clist: list of excess disotion constraints. Sould be of the form (delta_i,c_i) (see paper)
+        '''
+        
+        # set constraint list
+        self.clist = clist        
+        
+        # create row dictionay (rows represent old values)
+        # this will make it easier to compute distrotion metric
+        rows_tuple = self.dfD.index.tolist()
+        rows_dict = [{self.XY_features[i]:t[i] for i in range(len(self.XY_features))} for t in rows_tuple]
+
+        # create columns dictionay (columns represent new values)
+        cols_tuple = self.dfD.columns.tolist()
+        cols_dict = [{self.XY_features[i]:t[i] for i in range(len(self.XY_features))} for t in cols_tuple]
+
+
+        for i in range(self.dfD.shape[0]):
+            old_values = rows_dict[i]    
+            for j in range(self.dfD.shape[1]):
+                new_values = cols_dict[j]
+                self.dfD.iloc[[i],[j]] = Dclass.getDistortion(old_values,new_values)
+        
+        Dmatrix = self.dfD.as_matrix()
+
+        # Create constraint matrix list for excess distortion
+        # since old values index the rows, we go through the D matrix line by line, marking as 1 events where
+        # the threshold is violated. This will be multiplied by the probability matrix, resulting in the excess
+        # distortion metric
+
+        self.CMlist = [np.zeros(Dmatrix.shape) for i in range(len(self.clist))]
+        
+        # This part of the code is slow and stupid.
+        # It can be improved.
+        for x in range(len(self.CMlist)):
+            c = self.clist[x]
+            for i in range(Dmatrix.shape[0]):
+                for j in range(Dmatrix.shape[1]):
+                    if Dmatrix[i,j] >= c:
+                        self.CMlist[x][i,j] =1.0
+
+
+    def optimize(self,epsilon=1.,dlist=[],verbose=True,mean_distortion=1e6):
+
+        self.epsilon = epsilon
+[    17s]   <- read_file:
+@@ lines 1-160 of 332 | next offset 160 @@
+"""
+Created on Fri Aug  5 11:17:36 2016
+
+@author: fdcalmon
+"""
+
+import numpy as np
+import pandas as pd
+from cvxpy import *
+
+
+class DTools():
+    '''
+    Class that contains the optimization problem for the data discrimination problem.
+    The class is initialized with a data frame, and a set of features (columns) of the
+    data frame that will be used for computing the joint frequency (estimated distribution)
+    across the dataset.
+    '''
+    
+    def __init__(self, df=[],features = []):
+        self.df = df.copy()
+        
+        if len(df)==0:
+            print 'Initialize with a dataframe...'
+            return
+        
+        if not features:
+            self.features = list(df)
+        else:
+            self.features = features
+        
+        # build joint distribution
+        self.dfJoint = self.df.groupby(self.features).size().reset_index()        
+        self.dfJoint.rename(columns={0:'Count'},inplace=True)
+        #print 'Here'
+        self.dfJoint['Frequency'] = self.dfJoint['Count'].apply(lambda x : x/float(len(self.df)))
+                
+        # initialize the features that will be used for optimization
+        self.D_features = []    # discriminatory features
+        self.Y_features = []    # binary decision variable
+        self.X_features = []    # variables used for decision making
+        
+        # values that each feature can assume
+        self.D_values = []
+        self.Y_values = [] 
+        
+        # place holder for mapping dataframe
+        self.dfP = [] # this will hold the conditional mappings 
+        
+        # place holder for the distortion mapping
+        self.dfD = []
+        
+        # excess distortion constraint placeholder
+        self.clist = []
+        
+        # excess distortion matrices
+        self.CMlist = []
+        
+    # this is a general function that creates a mask based on overlapping,
+    # multilevel indices. It is not a beautiful function, but it's what we have.
+    def getMask(self,dfRef):
+        # generates a mask assuming the multindex column is a subset of the multindex rows
+        dfRows = pd.DataFrame(index = dfRef.index).reset_index()
+        dfCols = pd.DataFrame(index = dfRef.columns).reset_index()
+        target_ix = list(dfRef.columns.names)
+        for i in range(dfRef.shape[0]):
+            val1 = dfRows.loc[i,target_ix].tolist()
+            for j in range(dfRef.shape[1]):
+                val2 = dfCols.loc[j,target_ix].tolist()
+                if all([x == y  for (x,y) in zip(val1,val2)]):
+                    dfRef.iloc[[i],[j]] = 1.0
+                    
+        return dfRef
+            
+    # method for setting the features
+    def setFeatures(self,D=[],X=[],Y=[]):
+        self.D_features = D
+        self.Y_features = Y
+        self.X_features = X
+        
+        # Get values for Pandas multindex
+        self.D_values = [self.dfJoint[feature].unique().tolist() for feature in self.D_features]
+        self.Y_values = [self.dfJoint[feature].unique().tolist() for feature in self.Y_features]
+        self.X_values = [self.dfJoint[feature].unique().tolist() for feature in self.X_features]
+        
+        # Create multindex for mapping dataframe
+        self.DXY_features = self.D_features+self.X_features+self.Y_features
+        self.DXY_values = self.D_values+self.X_values+self.Y_values
+        self.DXY_index = pd.MultiIndex.from_product(self.DXY_values, names = self.DXY_features)
+
+
+
+        # Create multindex for distortion dataframe
+        self.XY_features = self.X_features+self.Y_features
+        self.XY_values = self.X_values+self.Y_values
+        self.XY_index = pd.MultiIndex.from_product(self.XY_values, names = self.XY_features)
+        
+        # Initialize mapping dataframe
+        self.dfP = pd.DataFrame(np.zeros((len(self.DXY_index),len(self.XY_index))), \
+                    index=self.DXY_index, columns = self.XY_index)
+
+        # Initialize distortion dataframe
+        self.dfD = pd.DataFrame(np.zeros((len(self.XY_index),len(self.XY_index))), \
+                    index=self.XY_index.copy(), columns = self.XY_index.copy())
+        
+        ###
+        # Generate masks for recovering marginals
+        ###
+        self.dfPxyd = pd.DataFrame(index=self.dfP.index,columns=['Frequency'])
+        index_list = [list(x) for x in self.dfPxyd.index.tolist()]
+
+        # find corresponding frequency value
+        i = 0
+        for comb in self.dfJoint[self.DXY_features].values.tolist():
+            idx = index_list.index(comb) # get the entry corresponding to the combination
+            # add marginal to list
+            self.dfPxyd.iloc[idx,0] = self.dfJoint.loc[i,'Frequency']
+            i+=1
+    
+        # create mask that reduces Pxyd to Pxy
+        # so Pxyd.dot(dfMask1) = Pxy
+        self.dfMask_Pxyd_to_Pxy = pd.DataFrame(np.zeros((len(self.dfP),len(self.dfD))),index = self.dfP.index, columns = self.dfD.index)
+        self.dfMask_Pxyd_to_Pxy = self.getMask(self.dfMask_Pxyd_to_Pxy)    
+
+        # compute mask that reduces Pxyd to Pyd
+        self.YD_features_index = self.dfJoint.groupby(self.Y_features+self.D_features)['Frequency'].sum().index
+        self.dfMask_Pxyd_to_Pyd = pd.DataFrame(np.zeros((len(self.dfP),len(self.YD_features_index))),\
+                                    index = self.dfP.index,columns = self.YD_features_index)
+        self.dfMask_Pxyd_to_Pyd = self.getMask(self.dfMask_Pxyd_to_Pyd)
+    
+        # get  matrix for p_yd, with y varying in the columns
+        self.dfD_to_Y_address = pd.DataFrame(range(len(list(self.dfMask_Pxyd_to_Pyd))),index=self.dfMask_Pxyd_to_Pyd.columns)
+        self.dfD_to_Y_address = pd.pivot_table(self.dfD_to_Y_address.reset_index(),columns=self.D_features,index=self.Y_features,values=0)
+        
+        # compute mask that reduces Pxyd to Py
+        self.y_index = self.dfD_to_Y_address.index
+        self.dfMask_Pxyd_to_Py = pd.DataFrame(np.zeros((len(self.dfP),len(self.y_index))), \
+                                index = self.dfP.index,columns = self.y_index)
+        self.dfMask_Pxyd_to_Py = self.getMask(self.dfMask_Pxyd_to_Py)
+        
+        # compute mask that reduces Pxy to Py
+        self.dfMask_Pxy_to_Py = pd.DataFrame(np.zeros((len(list(self.dfP)),len(self.y_index))),\
+                                index = self.dfP.columns,columns = self.y_index)
+        self.dfMask_Pxy_to_Py = self.getMask(self.dfMask_Pxy_to_Py)
+        
+        # compute mask that reduces Pxyd to Pd
+        self.dfMask_Pxyd_to_Pd = pd.DataFrame(np.zeros((len(self.dfP),self.dfD_to_Y_address.shape[1])),\
+                                index = self.dfP.index,columns = self.dfD_to_Y_address.columns)
+        self.dfMask_Pxyd_to_Pd = self.getMask(self.dfMask_Pxyd_to_Pd)    
+            
+    
+    # method for passing the distortion value
+    def setDistortion(self,Dclass,clist=[]):
+        '''
+            Inputs:
+            * 'Dclass' is a class with a method 'getDistortion' that computes the distortion between two dictionaries of features
+            * clist: list of excess disotion constraints. Sould be of the form (delta_i,c_i) (see paper)
+        '''
+        
+        # set constraint list
+[    17s]   <- read_file:
+@@ lines 1-21 of 21 @@
+# Optimized Pre-Processing for Discrimination Prevention
+
+This repository provides code for our optimization-based pre-processing framework for reducing discrimination introduced in our <a href="https://arxiv.org/abs/1704.03354" target="_blank">NIPS17</a> paper.
+
+#### Dependencies 
+1. [CVXPY](https://github.com/cvxgrp/cvxpy)
+2. [Jupyter](https://github.com/jupyter)
+
+
+#### Using the code
+
+1. Jupyter Notebook for pre-processing the Adult dataset can be found in the directory "Adult".
+2. Jupyter Notebook for pre-processing the Compas dataset can be found in the directory "Compas".
+
+Please cite the corresponding paper when using the code.
+
+#### References
+1. <a href="https://arxiv.org/abs/1704.03354" target="_blank">Optimized Pre-Processing for Discrimination Prevention</a> <br>
+Flavio Calmon, Dennis Wei, Bhanukiran Vinzamuri, Karthikeyan Natesan Ramamurthy and Kush R. Varshney. <br>
+31st Advances in Neural Information Processing Systems (NIPS), Long Beach, CA, December 2017.
+
+[    21s] round 4 CALLS grep({"pattern": "import ", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 100})
+[    21s] round 4 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/DTools3.py", "offset": 195, "limit": 110})
+[    21s]   <- read_file:
+@@ lines 196-305 of 305 @@
+
+
+    def optimize(self,epsilon=1.,dlist=[],verbose=True,mean_distortion=1e6):
+
+        self.epsilon = epsilon
+        self.dlist = dlist
+        self.mean_distortion = mean_distortion
+
+        Pmap = Variable(self.dfP.shape[0],self.dfP.shape[1])  # main conditional map
+        #PmapXY = Variable(dfP.shape[1],dfP.shape[1])  # main conditional map
+        PXhYh = Variable(self.dfMask_Pxyd_to_Pxy.shape[1]) # marginal distribution of (Xh Yh)
+        PYhgD = Variable(self.dfD_to_Y_address.shape[1],self.dfD_to_Y_address.shape[0]) # rows represent p_(y|D)
+        PYhD = Variable(self.dfD_to_Y_address.shape[1],self.dfD_to_Y_address.shape[0])
+
+        # marginal distribution
+        dfMarginal = self.dfJoint.groupby(self.DXY_features)['Frequency'].sum()
+        PxydMarginal = pd.concat([self.dfP,dfMarginal],axis=1).fillna(0)['Frequency'].values
+        self.PxydMarginal = PxydMarginal
+        PyMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Py).T
+        PdMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Pd).T
+        PxyMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Pxy).T
+        # add constraints
+
+        # valid distribution
+        constraints = [sum_entries(Pmap, axis=1)==1]
+        constraints.append(Pmap>=0)
+
+        # definition of marginal PxhYh
+        constraints.append(PXhYh == sum_entries(np.diag(PxydMarginal)*Pmap,axis=0).T)
+
+        # Define the joint distribution P_{YH,D}
+        # constraints.append(PYhD == (self.dfMask_Pxyd_to_Pd.values.T).dot(np.diag(PxydMarginal))*Pmap*self.dfMask_Pxy_to_Py.values)
+
+        # add the conditional mapping
+        # constraints.append(PYhgD == np.diag(PdMarginal**(-1))*PYhD)
+        constraints.append(PYhgD == np.diag(np.ravel(PdMarginal)**(-1)).dot(self.dfMask_Pxyd_to_Pd.values.T).dot(np.diag(PxydMarginal))*Pmap*self.dfMask_Pxy_to_Py.values)
+
+
+        # add excess distorion 
+        Pxy_xhyh = np.nan_to_num(np.diag(PxyMarginal**(-1))).dot(self.dfMask_Pxyd_to_Pxy.values.T).dot(np.diag(PxydMarginal))*Pmap
+
+        for i in range(len(self.CMlist)):
+            #Cost = mul_elemwise(self.CMlist[i],Pxy_xhyh)
+            constraints.append(sum_entries(mul_elemwise(self.CMlist[i],Pxy_xhyh),axis=1)<=self.dlist[i])
+
+        # epsilon definition for discrimination control
+        #epsilon = .1
+        #disc_upper = Variable()
+        #disc_lower = Variable()
+        
+                # Discrimination control
+        for d in range(self.dfMask_Pxyd_to_Pd.shape[1]):
+            #constraints.append(sum(kl_div(PYhgD[d,:].T,PyMarginal))<=self.epsilon)
+            #constraints.append(norm(PYhgD[d,:].T-PyMarginal,1)<=disc)
+            # constraints.append(PYhgD[d,:].T-PyMarginal<=PyMarginal*(self.epsilon))
+            # constraints.append(PYhgD[d,:].T-PyMarginal>=-PyMarginal*(self.epsilon))
+            for d2 in range(self.dfMask_Pxyd_to_Pd.shape[1]):
+            	if d>d2:
+            		continue
+            	constraints.append(PYhgD[d,:].T<=PYhgD[d2,:].T*(1+self.epsilon))
+            	constraints.append(PYhgD[d2,:].T<=PYhgD[d,:].T*(1+self.epsilon))
+        
+
+            
+            
+        # Mean distortion
+        #Pxy_xhyhJoint = (self.dfMask_Pxyd_to_Pxy.values.T).dot(np.diag(PxydMarginal))*Pmap
+        #constraints.append(sum_entries(mul_elemwise(self.dfD.as_matrix(),Pxy_xhyhJoint),axis=1)<=self.mean_distortion)
+            
+        #constraints.append(disc<=self.epsilon)
+            
+        # add objective
+        #constraints.append(norm(PXhYh-PxyMarginal, 1)<=self.epsilon)
+
+        obj = Minimize(norm(PXhYh-PxyMarginal, 1)/2)
+        #obj = Minimize(sum(kl_div(PXhYh,PxyMarginal)))
+
+        prob = Problem(obj,constraints)
+        prob.solve(verbose=verbose)
+
+        self.dfP.loc[:,:] = Pmap.value
+        self.optimum = prob.value
+        self.const = []
+        for i in range(len(self.CMlist)):
+            #Cost = mul_elemwise(self.CMlist[i],Pxy_xhyh)
+            self.const.append(sum_entries(mul_elemwise(self.CMlist[i],Pxy_xhyh),axis=1).value.max())
+
+    def computeMarginals(self):
+        #mask = self.dfMask_Pxyd_to_Pxy.T.values
+        self.dfFull = pd.DataFrame((np.diag(self.PxydMarginal)).dot(self.dfP.values),index = self.dfP.index, columns=self.dfP.columns)
+
+        self.dfPyMarginal = pd.DataFrame(self.PxydMarginal.dot(self.dfMask_Pxyd_to_Py).T,index=self.dfMask_Pxyd_to_Py.columns)
+        self.dfPdMarginal = pd.DataFrame(self.PxydMarginal.dot(self.dfMask_Pxyd_to_Pd).T,index = self.dfMask_Pxyd_to_Pd.columns)
+        self.dfPxyMarginal = pd.DataFrame(self.PxydMarginal.dot(self.dfMask_Pxyd_to_Pxy).T,index = self.dfMask_Pxyd_to_Pxy.columns)
+
+        self.dfPyhgD = pd.DataFrame(np.diag(np.ravel(self.dfPdMarginal.values)**(-1)).dot(self.dfMask_Pxyd_to_Pd.values.T).dot(self.dfFull.values).dot(self.dfMask_Pxy_to_Py.values),index = self.dfPdMarginal.index, columns =self.dfMask_Pxy_to_Py.columns )
+        
+        self.dfPxydMarginal = pd.DataFrame(self.PxydMarginal, index = self.dfMask_Pxyd_to_Pxy.index)
+        
+        self.dfPxygdPrior = self.dfPxydMarginal.reset_index().groupby(self.D_features+self.Y_features)[0].sum().unstack(self.Y_features)
+        self.dfPxygdPrior = self.dfPxygdPrior.div(self.dfPxygdPrior.sum(axis=1),axis=0)
+
+
+
+
+
+
+
+
+    
+[    21s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/Generate_Adult_Data.ipynb:
+  11:     "import numpy as np\n",
+  12:     "import pandas as pd\n",
+  13:     "import scipy\n",
+  14:     "import matplotlib.pyplot as plt\n",
+  15:     "import seaborn as sns\n",
+  16:     "from tqdm import tqdm\n",
+  17:     "from cvxpy import *\n",
+  18:     "from DTools3 import *\n",
+  19:     "from matplotlib import gridspec\n",
+  20:     "from matplotlib.patches import Rectangle\n",
+  176:     "from sklearn.model_selection import ShuffleSplit\n",
+  837:     "from sklearn.ensemble import RandomForestClassifier\n",
+  838:     "from sklearn.linear_model import LogisticRegression\n",
+  1079:     "from sklearn.ensemble import RandomForestClassifier\n",
+  1080:     "from sklearn.linear_model import LogisticRegression\n",
+  1081:     "import warnings\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/run_classifiers_preprocessed.ipynb:
+  11:     "import numpy as np\n",
+  12:     "import pandas as pd\n",
+  13:     "import scipy\n",
+  14:     "import matplotlib.pyplot as plt\n",
+  15:     "import seaborn as sns\n",
+  16:     "from tqdm import tqdm\n",
+  17:     "from cvxpy import *\n",
+  18:     "from DTools import *\n",
+  19:     "from matplotlib import gridspec\n",
+  20:     "from matplotlib.patches import Rectangle\n",
+  72:     "from sklearn.ensemble import RandomForestClassifier\n",
+  73:     "from sklearn.linear_model import LogisticRegression\n",
+  74:     "from sklearn.svm import SVC, LinearSVC\n",
+  75:     "from sklearn.naive_bayes import MultinomialNB\n",
+  76:     "from sklearn.tree import DecisionTreeClassifier\n",
+  77:     "from sklearn.metrics import confusion_matrix, roc_auc_score, auc, classification_report"
+  362:     "from scipy.stats import t\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/Generate_Compas_Data.ipynb:
+  11:     "import numpy as np\n",
+  12:     "import pandas as pd\n",
+  13:     "import scipy\n",
+  14:     "import matplotlib.pyplot as plt\n",
+  15:     "import itertools\n",
+  16:     "import seaborn as sns\n",
+  17:     "from tqdm import tqdm\n",
+  18:     "from cvxpy import *\n",
+  19:     "from DTools2 import *\n",
+  20:     "from matplotlib import gridspec\n",
+  21:     "from matplotlib.patches import Rectangle\n",
+  479:     "from sklearn.model_selection import ShuffleSplit\n",
+  1056:     "from sklearn.ensemble import RandomForestClassifier\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/run_classifiers_preprocessed.ipynb:
+  11:     "import numpy as np\n",
+  12:     "import pandas as pd\n",
+  13:     "import scipy\n",
+  14:     "import matplotlib.pyplot as plt\n",
+  15:     "import seaborn as sns\n",
+  16:     "from tqdm import tqdm\n",
+  17:     "from cvxpy import *\n",
+  18:     "from DTools import *\n",
+  19:     "from matplotlib import gridspec\n",
+  20:     "from matplotlib.patches import Rectangle\n",
+  72:     "from sklearn.ensemble import RandomForestClassifier\n",
+  73:     "from sklearn.linear_model import LogisticRegression\n",
+  74:     "from sklearn.svm import SVC, LinearSVC\n",
+  75:     "from sklearn.naive_bayes import MultinomialNB\n",
+  76:     "from sklearn.metrics import confusion_matrix, roc_auc_score, auc, classification_report"
+  338:     "from scipy.stats import t\n",
+[    29s] round 5 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "dockerfile": "FROM python:2.7-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive MPLBACKEND=Agg\nRUN (apt-get update || (sed -i -e 's|http://deb.debian.org/debian|http://archive.debian.org/debian|' -e 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' -e '/-updates/d' /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update)) && apt-get install -y --no-install-recommends build-essential gfortran libblas-dev liblapack-dev && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install 'pip<21' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'jupyter==1.0.0' 'cvxpy==0.4.11'\nCOPY . /workspace\nRUN ln -s DTools3.py Adult/code/DTools.py && ln -s DTools2.py compas/code/DTools.py\nCMD [\"bash\"]\n", "tag": ""})
+[    88s]   <- build_image:
+{
+ "success": false,
+ "image": null,
+ "exit_code": 1,
+ "log_tail": "tall --upgrade pip' command.\n#8 28.04   ----------------------------------------\n#8 28.24 ERROR: Command errored out with exit status 1: /usr/local/bin/python /usr/local/lib/python2.7/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-OXRRba/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- 'numpy >= 2.0.0; python_version > '\"'\"'3.8'\"'\"'' 'oldest-supported-numpy; python_version <= '\"'\"'3.8'\"'\"'' wheel setuptools Check the logs for full command output.\n#8 28.58 WARNING: You are using pip version 20.0.2; however, version 20.3.4 is available.\n#8 28.58 You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.\n#8 ERROR: process \"/bin/sh -c pip install 'pip<21' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'jupyter==1.0.0' 'cvxpy==0.4.11'\" did not complete successfully: exit code: 1\n------\n > [4/6] RUN pip install 'pip<21' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'jupyter==1.0.0' 'cvxpy==0.4.11':\n28.04   DEPRECATION: Python 2.7 reached the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 is no longer maintained. A future version of pip will drop support for Python 2.7. More details about Python 2 support in pip, can be found at https://pip.pypa.io/en/latest/development/release-process/#python-2-support\n28.04   Ignoring numpy: markers 'python_version > \"3.8\"' don't match your environment\n28.04   ERROR: Could not find a version that satisfies the requirement oldest-supported-numpy (from versions: none)\n28.04   ERROR: No matching distribution found for oldest-supported-numpy\n28.04   WARNING: You are using pip version 20.0.2; however, version 20.3.4 is available.\n28.04   You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.\n28.04   ----------------------------------------\n28.24 ERROR: Command errored out with exit status 1: /usr/local/bin/python /usr/local/lib/python2.7/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-OXRRba/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- 'numpy >= 2.0.0; python_version > '\"'\"'3.8'\"'\"'' 'oldest-supported-numpy; python_version <= '\"'\"'3.8'\"'\"'' wheel setuptools Check the logs for full command output.\n28.58 WARNING: You are using pip version 20.0.2; however, version 20.3.4 is available.\n28.58 You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.\n------\nDockerfile:5\n--------------------\n   3 |     RUN (apt-get update || (sed -i -e 's|http://deb.debian.org/debian|http://archive.debian.org/debian|' -e 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' -e '/-updates/d' /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update)) && apt-get install -y --no-install-recommends build-essential gfortran libblas-dev liblapack-dev && rm -rf /var/lib/apt/lists/*\n   4 |     WORKDIR /workspace\n   5 | >>> RUN pip install 'pip<21' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'jupyter==1.0.0' 'cvxpy==0.4.11'\n   6 |     COPY . /workspace\n   7 |     RUN ln -s DTools3.py Adult/code/DTools.py && ln -s DTools2.py compas/code/DTools.py\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c pip install 'pip<21' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'jupyter==1.0.0' 'cvxpy==0.4.11'\" did not complete successfully: exit code: 1\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/Dockerfile",
+ "timed_out": false
+}
+[    91s] round 6 CALLS grep({"pattern": "Downloading", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/build.log", "glob": null, "output_mode": "content", "max_count": 120})
+[    91s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/build.log:
+  450: #8 4.022   Downloading numpy-1.16.6-cp27-cp27mu-manylinux1_x86_64.whl (17.0 MB)
+  452: #8 6.862   Downloading scipy-1.2.3-cp27-cp27mu-manylinux1_x86_64.whl (24.8 MB)
+  454: #8 10.22   Downloading pandas-0.24.2-cp27-cp27mu-manylinux1_x86_64.whl (10.1 MB)
+  456: #8 11.81   Downloading scikit_learn-0.20.4-cp27-cp27mu-manylinux1_x86_64.whl (5.5 MB)
+  458: #8 13.10   Downloading matplotlib-2.2.5-cp27-cp27mu-manylinux1_x86_64.whl (12.8 MB)
+  460: #8 14.39   Downloading seaborn-0.9.1-py2.py3-none-any.whl (216 kB)
+  462: #8 14.54   Downloading tqdm-4.64.1-py2.py3-none-any.whl (78 kB)
+  464: #8 14.61   Downloading jupyter-1.0.0-py2.py3-none-any.whl (2.7 kB)
+  466: #8 15.03   Downloading cvxpy-0.4.11-py2-none-any.whl (379 kB)
+  468: #8 15.20   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+  470: #8 15.44   Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+  472: #8 15.71   Downloading pyparsing-2.4.7-py2.py3-none-any.whl (67 kB)
+  474: #8 15.83   Downloading backports.functools_lru_cache-1.6.6-py2.py3-none-any.whl (5.9 kB)
+  476: #8 15.92   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+  478: #8 16.01   Downloading cycler-0.10.0-py2.py3-none-any.whl (6.5 kB)
+  480: #8 16.41   Downloading kiwisolver-1.1.0-cp27-cp27mu-manylinux1_x86_64.whl (93 kB)
+  482: #8 16.54   Downloading subprocess32-3.5.4-cp27-cp27mu-manylinux2014_x86_64.whl (69 kB)
+  484: #8 16.69   Downloading importlib_resources-3.3.1-py2.py3-none-any.whl (26 kB)
+  486: #8 16.86   Downloading notebook-5.7.16-py2.py3-none-any.whl (9.6 MB)
+  488: #8 18.20   Downloading jupyter_console-5.2.0-py2.py3-none-any.whl (20 kB)
+  490: #8 18.36   Downloading ipykernel-4.10.1-py2-none-any.whl (109 kB)
+  492: #8 18.54   Downloading nbconvert-5.6.1-py2.py3-none-any.whl (455 kB)
+  494: #8 18.79   Downloading qtconsole-4.7.7-py2.py3-none-any.whl (118 kB)
+  496: #8 19.14   Downloading ipywidgets-7.8.5-py2.py3-none-any.whl (124 kB)
+  498: #8 19.39   Downloading CVXcanon-0.1.2.tar.gz (692 kB)
+  500: #8 26.97   Downloading ecos-2.0.14.tar.gz (142 kB)
+[    97s] round 7 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "dockerfile": "FROM python:2.7-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive MPLBACKEND=Agg\nRUN (apt-get update || (sed -i -e 's|http://deb.debian.org/debian|http://archive.debian.org/debian|' -e 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' -e '/-updates/d' /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update)) && apt-get install -y --no-install-recommends build-essential gfortran libblas-dev liblapack-dev swig && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install 'pip<21' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'notebook==5.7.16' && pip install 'ecos==2.0.7.post1' 'scs==2.1.2' 'cvxpy==0.4.11'\nCOPY . /workspace\nRUN ln -s DTools3.py Adult/code/DTools.py && ln -s DTools2.py compas/code/DTools.py\nCMD [\"bash\"]\n", "tag": ""})
+[   155s]   <- build_image:
+{
+ "success": false,
+ "image": null,
+ "exit_code": 1,
+ "log_tail": ".1, 12.0.2, 12.0.3, 12.0.4, 12.0.5, 12.1, 12.2, 12.3, 12.4, 13.0.1, 13.0.2, 14.0, 14.1, 14.1.1, 14.2, 14.3, 14.3.1, 15.0, 15.1, 15.2, 16.0, 17.0, 17.1, 17.1.1, 18.0, 18.0.1, 18.1, 18.2, 18.3, 18.3.1, 18.3.2, 18.4, 18.5, 18.6, 18.6.1, 18.7, 18.7.1, 18.8, 18.8.1, 19.0, 19.1, 19.1.1, 19.2, 19.3, 19.4, 19.4.1, 19.5, 19.6, 19.6.1, 19.6.2, 19.7, 20.0, 20.1, 20.1.1, 20.2.2, 20.3, 20.3.1, 20.4, 20.6.6, 20.6.7, 20.6.8, 20.7.0, 20.8.0, 20.8.1, 20.9.0, 20.10.1, 21.0.0, 21.1.0, 21.2.0, 21.2.1, 21.2.2, 22.0.0, 22.0.1, 22.0.2, 22.0.4, 22.0.5, 23.0.0, 23.1.0, 23.2.0, 23.2.1, 24.0.0, 24.0.1, 24.0.2, 24.0.3, 24.1.0, 24.1.1, 24.2.0, 24.2.1, 24.3.0, 24.3.1, 25.0.0, 25.0.1, 25.0.2, 25.1.0, 25.1.1, 25.1.2, 25.1.3, 25.1.4, 25.1.5, 25.1.6, 25.2.0, 25.3.0, 25.4.0, 26.0.0, 26.1.0, 26.1.1, 27.0.0, 27.1.0, 27.1.2, 27.2.0, 27.3.0, 27.3.1, 28.0.0, 28.1.0, 28.2.0, 28.3.0, 28.4.0, 28.5.0, 28.6.0, 28.6.1, 28.7.0, 28.7.1, 28.8.0, 28.8.1, 29.0.0, 29.0.1, 30.0.0, 30.1.0, 30.2.0, 30.2.1, 30.3.0, 30.4.0, 31.0.0, 31.0.1, 32.0.0, 32.1.0, 32.1.1, 32.1.2, 32.1.3, 32.2.0, 32.3.0, 32.3.1, 33.1.0, 33.1.1, 34.0.0, 34.0.1, 34.0.2, 34.0.3, 34.1.0, 34.1.1, 34.2.0, 34.3.0, 34.3.1, 34.3.2, 34.3.3, 34.4.0, 34.4.1, 35.0.0, 35.0.1, 35.0.2, 36.0.1, 36.1.0, 36.1.1, 36.2.0, 36.2.1, 36.2.2, 36.2.3, 36.2.4, 36.2.5, 36.2.6, 36.2.7, 36.3.0, 36.4.0, 36.5.0, 36.6.0, 36.6.1, 36.7.0, 36.7.1, 36.7.2, 36.8.0, 37.0.0, 38.0.0, 38.1.0, 38.2.0, 38.2.1, 38.2.3, 38.2.4, 38.2.5, 38.3.0, 38.4.0, 38.4.1, 38.5.0, 38.5.1, 38.5.2, 38.6.0, 38.6.1, 38.7.0, 39.0.0, 39.0.1, 39.1.0, 39.2.0, 40.0.0, 40.1.0, 40.1.1, 40.2.0, 40.3.0, 40.4.0, 40.4.1, 40.4.2, 40.4.3, 40.5.0, 40.6.0, 40.6.1, 40.6.2, 40.6.3, 40.7.0, 40.7.1, 40.7.2, 40.7.3, 40.8.0, 40.9.0, 41.0.0, 41.0.1, 41.1.0, 41.2.0, 41.3.0, 41.4.0, 41.5.0, 41.5.1, 41.6.0, 42.0.0, 42.0.1, 42.0.2, 43.0.0, 44.0.0, 44.1.0, 44.1.1)\n16.78   ERROR: No matching distribution found for setuptools>=75.3.1\n16.78   WARNING: You are using pip version 20.0.2; however, version 20.3.4 is available.\n16.78   You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.\n16.78   ----------------------------------------\n16.98 ERROR: Command errored out with exit status 1: /usr/local/bin/python /usr/local/lib/python2.7/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-XRHVM8/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- 'setuptools >= 75.3.1' Check the logs for full command output.\n17.17 WARNING: You are using pip version 20.0.2; however, version 20.3.4 is available.\n17.17 You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.\n------\nDockerfile:5\n--------------------\n   3 |     RUN (apt-get update || (sed -i -e 's|http://deb.debian.org/debian|http://archive.debian.org/debian|' -e 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' -e '/-updates/d' /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update)) && apt-get install -y --no-install-recommends build-essential gfortran libblas-dev liblapack-dev swig && rm -rf /var/lib/apt/lists/*\n   4 |     WORKDIR /workspace\n   5 | >>> RUN pip install 'pip<21' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'notebook==5.7.16' && pip install 'ecos==2.0.7.post1' 'scs==2.1.2' 'cvxpy==0.4.11'\n   6 |     COPY . /workspace\n   7 |     RUN ln -s DTools3.py Adult/code/DTools.py && ln -s DTools2.py compas/code/DTools.py\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c pip install 'pip<21' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'notebook==5.7.16' && pip install 'ecos==2.0.7.post1' 'scs==2.1.2' 'cvxpy==0.4.11'\" did not complete successfully: exit code: 1\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/Dockerfile",
+ "timed_out": false
+}
+[   157s] round 8 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/build.log", "offset": 430, "limit": 100})
+[   157s]   <- read_file:
+@@ lines 431-530 of 543 | next offset 530 @@
+#6 39.41 Setting up libstdc++-8-dev:amd64 (8.3.0-6) ...
+#6 39.41 Setting up libgfortran-8-dev:amd64 (8.3.0-6) ...
+#6 39.42 Setting up liblapack3:amd64 (3.8.0-2) ...
+#6 39.42 update-alternatives: using /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3 to provide /usr/lib/x86_64-linux-gnu/liblapack.so.3 (liblapack.so.3-x86_64-linux-gnu) in auto mode
+#6 39.42 Setting up gcc-8 (8.3.0-6) ...
+#6 39.43 Setting up gfortran-8 (8.3.0-6) ...
+#6 39.43 Setting up gcc (4:8.3.0-1) ...
+#6 39.44 Setting up dpkg-dev (1.19.8) ...
+#6 39.45 Setting up liblapack-dev:amd64 (3.8.0-2) ...
+#6 39.45 update-alternatives: using /usr/lib/x86_64-linux-gnu/lapack/liblapack.so to provide /usr/lib/x86_64-linux-gnu/liblapack.so (liblapack.so-x86_64-linux-gnu) in auto mode
+#6 39.46 Setting up g++-8 (8.3.0-6) ...
+#6 39.46 Setting up gfortran (4:8.3.0-1) ...
+#6 39.48 update-alternatives: using /usr/bin/gfortran to provide /usr/bin/f95 (f95) in auto mode
+#6 39.48 update-alternatives: using /usr/bin/gfortran to provide /usr/bin/f77 (f77) in auto mode
+#6 39.48 Setting up g++ (4:8.3.0-1) ...
+#6 39.50 update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+#6 39.51 Setting up build-essential (12.6) ...
+#6 39.51 Processing triggers for libc-bin (2.28-10) ...
+#6 DONE 39.8s
+
+#7 [3/6] WORKDIR /workspace
+#7 DONE 0.1s
+
+#8 [4/6] RUN pip install 'pip<21' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'notebook==5.7.16' && pip install 'ecos==2.0.7.post1' 'scs==2.1.2' 'cvxpy==0.4.11'
+#8 0.946 DEPRECATION: Python 2.7 reached the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 is no longer maintained. A future version of pip will drop support for Python 2.7. More details about Python 2 support in pip, can be found at https://pip.pypa.io/en/latest/development/release-process/#python-2-support
+#8 0.979 Requirement already satisfied: pip<21 in /usr/local/lib/python2.7/site-packages (20.0.2)
+#8 0.981 Requirement already satisfied: setuptools<45 in /usr/local/lib/python2.7/site-packages (44.1.0)
+#8 0.984 Requirement already satisfied: wheel<0.38 in /usr/local/lib/python2.7/site-packages (0.34.2)
+#8 1.239 WARNING: You are using pip version 20.0.2; however, version 20.3.4 is available.
+#8 1.239 You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.
+#8 1.423 DEPRECATION: Python 2.7 reached the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 is no longer maintained. A future version of pip will drop support for Python 2.7. More details about Python 2 support in pip, can be found at https://pip.pypa.io/en/latest/development/release-process/#python-2-support
+#8 2.638 Collecting numpy==1.16.6
+#8 2.723   Downloading numpy-1.16.6-cp27-cp27mu-manylinux1_x86_64.whl (17.0 MB)
+#8 5.369 Collecting scipy==1.2.3
+#8 5.384   Downloading scipy-1.2.3-cp27-cp27mu-manylinux1_x86_64.whl (24.8 MB)
+#8 8.455 Collecting pandas==0.24.2
+#8 8.476   Downloading pandas-0.24.2-cp27-cp27mu-manylinux1_x86_64.whl (10.1 MB)
+#8 9.948 Collecting scikit-learn==0.20.4
+#8 9.965   Downloading scikit_learn-0.20.4-cp27-cp27mu-manylinux1_x86_64.whl (5.5 MB)
+#8 10.99 Collecting matplotlib==2.2.5
+#8 11.01   Downloading matplotlib-2.2.5-cp27-cp27mu-manylinux1_x86_64.whl (12.8 MB)
+#8 12.03 Collecting seaborn==0.9.1
+#8 12.04   Downloading seaborn-0.9.1-py2.py3-none-any.whl (216 kB)
+#8 12.25 Collecting tqdm==4.64.1
+#8 12.27   Downloading tqdm-4.64.1-py2.py3-none-any.whl (78 kB)
+#8 12.45 Collecting notebook==5.7.16
+#8 12.47   Downloading notebook-5.7.16-py2.py3-none-any.whl (9.6 MB)
+#8 13.68 Collecting python-dateutil>=2.5.0
+#8 13.71   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#8 14.03 Collecting pytz>=2011k
+#8 14.04   Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#8 14.40 Collecting pyparsing!=2.0.4,!=2.1.2,!=2.1.6,>=2.0.1
+#8 14.42   Downloading pyparsing-2.4.7-py2.py3-none-any.whl (67 kB)
+#8 14.47 Collecting backports.functools-lru-cache
+#8 14.49   Downloading backports.functools_lru_cache-1.6.6-py2.py3-none-any.whl (5.9 kB)
+#8 14.55 Collecting six>=1.10
+#8 14.57   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#8 14.62 Collecting cycler>=0.10
+#8 14.63   Downloading cycler-0.10.0-py2.py3-none-any.whl (6.5 kB)
+#8 15.10 Collecting kiwisolver>=1.0.1
+#8 15.12   Downloading kiwisolver-1.1.0-cp27-cp27mu-manylinux1_x86_64.whl (93 kB)
+#8 15.16 Collecting subprocess32
+#8 15.18   Downloading subprocess32-3.5.4-cp27-cp27mu-manylinux2014_x86_64.whl (69 kB)
+#8 15.25 Collecting importlib-resources; python_version < "3.7"
+#8 15.27   Downloading importlib_resources-3.3.1-py2.py3-none-any.whl (26 kB)
+#8 15.33 Collecting jupyter-core>=4.4.0
+#8 15.35   Downloading jupyter_core-4.6.3-py2.py3-none-any.whl (83 kB)
+#8 15.44 Collecting traitlets>=4.2.1
+#8 15.45   Downloading traitlets-4.3.3-py2.py3-none-any.whl (75 kB)
+#8 15.57 Collecting prometheus-client
+#8 15.58   Downloading prometheus_client-0.12.0-py2.py3-none-any.whl (57 kB)
+#8 15.71 Collecting nbconvert<6.0
+#8 15.73   Downloading nbconvert-5.6.1-py2.py3-none-any.whl (455 kB)
+#8 15.85 Collecting Send2Trash
+#8 15.87   Downloading send2trash-2.0.0.tar.gz (17 kB)
+#8 15.88   Installing build dependencies: started
+#8 16.78   Installing build dependencies: finished with status 'error'
+#8 16.78   ERROR: Command errored out with exit status 1:
+#8 16.78    command: /usr/local/bin/python /usr/local/lib/python2.7/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-XRHVM8/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- 'setuptools >= 75.3.1'
+#8 16.78        cwd: None
+#8 16.78   Complete output (5 lines):
+#8 16.78   DEPRECATION: Python 2.7 reached the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 is no longer maintained. A future version of pip will drop support for Python 2.7. More details about Python 2 support in pip, can be found at https://pip.pypa.io/en/latest/development/release-process/#python-2-support
+#8 16.78   ERROR: Could not find a version that satisfies the requirement setuptools>=75.3.1 (from versions: 0.6b1, 0.6b2, 0.6b3, 0.6b4, 0.6rc1, 0.6rc2, 0.6rc3, 0.6rc4, 0.6rc5, 0.6rc6, 0.6rc7, 0.6rc8, 0.6rc9, 0.6rc10, 0.6rc11, 0.7.2, 0.7.3, 0.7.4, 0.7.5, 0.7.6, 0.7.7, 0.7.8, 0.8, 0.9, 0.9.1, 0.9.2, 0.9.3, 0.9.4, 0.9.5, 0.9.6, 0.9.7, 0.9.8, 1.0, 1.1, 1.1.1, 1.1.2, 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.2, 1.3, 1.3.1, 1.3.2, 1.4, 1.4.1, 1.4.2, 2.0, 2.0.1, 2.0.2, 2.1, 2.1.1, 2.1.2, 2.2, 3.0, 3.0.1, 3.0.2, 3.1, 3.2, 3.3, 3.4, 3.4.1, 3.4.2, 3.4.3, 3.4.4, 3.5, 3.5.1, 3.5.2, 3.6, 3.7, 3.7.1, 3.8, 3.8.1, 4.0, 4.0.1, 5.0, 5.0.1, 5.0.2, 5.1, 5.2, 5.3, 5.4, 5.4.1, 5.4.2, 5.5, 5.5.1, 5.6, 5.7, 5.8, 6.0.1, 6.0.2, 6.1, 7.0, 8.0, 8.0.1, 8.0.2, 8.0.3, 8.0.4, 8.1, 8.2, 8.2.1, 8.3, 9.0, 9.0.1, 9.1, 10.0, 10.0.1, 10.1, 10.2, 10.2.1, 11.0, 11.1, 11.2, 11.3, 11.3.1, 12.0, 12.0.1, 12.0.2, 12.0.3, 12.0.4, 12.0.5, 12.1, 12.2, 12.3, 12.4, 13.0.1, 13.0.2, 14.0, 14.1, 14.1.1, 14.2, 14.3, 14.3.1, 15.0, 15.1, 15.2, 16.0, 17.0, 17.1, 17.1.1, 18.0, 18.0.1, 18.1, 18.2, 18.3, 18.3.1, 18.3.2, 18.4, 18.5, 18.6, 18.6.1, 18.7, 18.7.1, 18.8, 18.8.1, 19.0, 19.1, 19.1.1, 19.2, 19.3, 19.4, 19.4.1, 19.5, 19.6, 19.6.1, 19.6.2, 19.7, 20.0, 20.1, 20.1.1, 20.2.2, 20.3, 20.3.1, 20.4, 20.6.6, 20.6.7, 20.6.8, 20.7.0, 20.8.0, 20.8.1, 20.9.0, 20.10.1, 21.0.0, 21.1.0, 21.2.0, 21.2.1, 21.2.2, 22.0.0, 22.0.1, 22.0.2, 22.0.4, 22.0.5, 23.0.0, 23.1.0, 23.2.0, 23.2.1, 24.0.0, 24.0.1, 24.0.2, 24.0.3, 24.1.0, 24.1.1, 24.2.0, 24.2.1, 24.3.0, 24.3.1, 25.0.0, 25.0.1, 25.0.2, 25.1.0, 25.1.1, 25.1.2, 25.1.3, 25.1.4, 25.1.5, 25.1.6, 25.2.0, 25.3.0, 25.4.0, 26.0.0, 26.1.0, 26.1.1, 27.0.0, 27.1.0, 27.1.2, 27.2.0, 27.3.0, 27.3.1, 28.0.0, 28.1.0, 28.2.0, 28.3.0, 28.4.0, 28.5.0, 28.6.0, 28.6.1, 28.7.0, 28.7.1, 28.8.0, 28.8.1, 29.0.0, 29.0.1, 30.0.0, 30.1.0, 30.2.0, 30.2.1, 30.3.0, 30.4.0, 31.0.0, 31.0.1, 32.0.0, 32.1.0, 32.1.1, 32.1.2, 32.1.3, 32.2.0, 32.3.0, 32.3.1, 33.1.0, 33.1.1, 34.0.0, 34.0.1, 34.0.2, 34.0.3, 34.1.0, 34.1.1, 34.2.0, 34.3.0, 34.3.1, 34.3.2, 34.3.3, 34.4.0, 34.4.1, 35.0.0, 35.0.1, 35.0.2, 36.0.1, 36.1.0, 36.1.1, 36.2.0, 36.2.1, 36.2.2, 36.2.3, 36.2.4, 36.2.5, 36.2.6, 36.2.7, 36.3.0, 36.4.0, 36.5.0, 36.6.0, 36.6.1, 36.7.0, 36.7.1, 36.7.2, 36.8.0, 37.0.0, 38.0.0, 38.1.0, 38.2.0, 38.2.1, 38.2.3, 38.2.4, 38.2.5, 38.3.0, 38.4.0, 38.4.1, 38.5.0, 38.5.1, 38.5.2, 38.6.0, 38.6.1, 38.7.0, 39.0.0, 39.0.1, 39.1.0, 39.2.0, 40.0.0, 40.1.0, 40.1.1, 40.2.0, 40.3.0, 40.4.0, 40.4.1, 40.4.2, 40.4.3, 40.5.0, 40.6.0, 40.6.1, 40.6.2, 40.6.3, 40.7.0, 40.7.1, 40.7.2, 40.7.3, 40.8.0, 40.9.0, 41.0.0, 41.0.1, 41.1.0, 41.2.0, 41.3.0, 41.4.0, 41.5.0, 41.5.1, 41.6.0, 42.0.0, 42.0.1, 42.0.2, 43.0.0, 44.0.0, 44.1.0, 44.1.1)
+#8 16.78   ERROR: No matching distribution found for setuptools>=75.3.1
+#8 16.78   WARNING: You are using pip version 20.0.2; however, version 20.3.4 is available.
+#8 16.78   You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.
+#8 16.78   ----------------------------------------
+#8 16.98 ERROR: Command errored out with exit status 1: /usr/local/bin/python /usr/local/lib/python2.7/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-XRHVM8/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- 'setuptools >= 75.3.1' Check the logs for full command output.
+#8 17.17 WARNING: You are using pip version 20.0.2; however, version 20.3.4 is available.
+#8 17.17 You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.
+#8 ERROR: process "/bin/sh -c pip install 'pip<21' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'notebook==5.7.16' && pip install 'ecos==2.0.7.post1' 'scs==2.1.2' 'cvxpy==0.4.11'" did not complete successfully: exit code: 1
+------
+ > [4/6] RUN pip install 'pip<21' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'notebook==5.7.16' && pip install 'ecos==2.0.7.post1' 'scs==2.1.2' 'cvxpy==0.4.11':
+16.78   Complete output (5 lines):
+16.78   DEPRECATION: Python 2.7 reached the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 is no longer maintained. A future version of pip will drop support for Python 2.7. More details about Python 2 support in pip, can be found at https://pip.pypa.io/en/latest/development/release-process/#python-2-support
+16.78   ERROR: Could not find a version that satisfies the requirement setuptools>=75.3.1 (from versions: 0.6b1, 0.6b2, 0.6b3, 0.6b4, 0.6rc1, 0.6rc2, 0.6rc3, 0.6rc4, 0.6rc5, 0.6rc6, 0.6rc7, 0.6rc8, 0.6rc9, 0.6rc10, 0.6rc11, 0.7.2, 0.7.3, 0.7.4, 0.7.5, 0.7.6, 0.7.7, 0.7.8, 0.8, 0.9, 0.9.1, 0.9.2, 0.9.3, 0.9.4, 0.9.5, 0.9.6, 0.9.7, 0.9.8, 1.0, 1.1, 1.1.1, 1.1.2, 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.2, 1.3, 1.3.1, 1.3.2, 1.4, 1.4.1, 1.4.2, 2.0, 2.0.1, 2.0.2, 2.1, 2.1.1, 2.1.2, 2.2, 3.0, 3.0.1, 3.0.2, 3.1, 3.2, 3.3, 3.4, 3.4.1, 3.4.2, 3.4.3, 3.4.4, 3.5, 3.5.1, 3.5.2, 3.6, 3.7, 3.7.1, 3.8, 3.8.1, 4.0, 4.0.1, 5.0, 5.0.1, 5.0.2, 5.1, 5.2, 5.3, 5.4, 5.4.1, 5.4.2, 5.5, 5.5.1, 5.6, 5.7, 5.8, 6.0.1, 6.0.2, 6.1, 7.0, 8.0, 8.0.1, 8.0.2, 8.0.3, 8.0.4, 8.1, 8.2, 8.2.1, 8.3, 9.0, 9.0.1, 9.1, 10.0, 10.0.1, 10.1, 10.2, 10.2.1, 11.0, 11.1, 11.2, 11.3, 11.3.1, 12.0, 12.0.1, 12.0.2, 12.0.3, 12.0.4, 12.0.5, 12.1, 12.2, 12.3, 12.4, 13.0.1, 13.0.2, 14.0, 14.1, 14.1.1, 14.2, 14.3, 14.3.1, 15.0, 15.1, 15.2, 16.0, 17.0, 17.1, 17.1.1, 18.0, 18.0.1, 18.1, 18.2, 18.3, 18.3.1, 18.3.2, 18.4, 18.5, 18.6, 18.6.1, 18.7, 18.7.1, 18.8, 18.8.1, 19.0, 19.1, 19.1.1, 19.2, 19.3, 19.4, 19.4.1, 19.5, 19.6, 19.6.1, 19.6.2, 19.7, 20.0, 20.1, 20.1.1, 20.2.2, 20.3, 20.3.1, 20.4, 20.6.6, 20.6.7, 20.6.8, 20.7.0, 20.8.0, 20.8.1, 20.9.0, 20.10.1, 21.0.0, 21.1.0, 21.2.0, 21.2.1, 21.2.2, 22.0.0, 22.0.1, 22.0.2, 22.0.4, 22.0.5, 23.0.0, 23.1.0, 23.2.0, 23.2.1, 24.0.0, 24.0.1, 24.0.2, 24.0.3, 24.1.0, 24.1.1, 24.2.0, 24.2.1, 24.3.0, 24.3.1, 25.0.0, 25.0.1, 25.0.2, 25.1.0, 25.1.1, 25.1.2, 25.1.3, 25.1.4, 25.1.5, 25.1.6, 25.2.0, 25.3.0, 25.4.0, 26.0.0, 26.1.0, 26.1.1, 27.0.0, 27.1.0, 27.1.2, 27.2.0, 27.3.0, 27.3.1, 28.0.0, 28.1.0, 28.2.0, 28.3.0, 28.4.0, 28.5.0, 28.6.0, 28.6.1, 28.7.0, 28.7.1, 28.8.0, 28.8.1, 29.0.0, 29.0.1, 30.0.0, 30.1.0, 30.2.0, 30.2.1, 30.3.0, 30.4.0, 31.0.0, 31.0.1, 32.0.0, 32.1.0, 32.1.1, 32.1.2, 32.1.3, 32.2.0, 32.3.0, 32.3.1, 33.1.0, 33.1.1, 34.0.0, 34.0.1, 34.0.2, 34.0.3, 34.1.0, 34.1.1, 34.2.0, 34.3.0, 34.3.1, 34.3.2, 34.3.3, 34.4.0, 34.4.1, 35.0.0, 35.0.1, 35.0.2, 36.0.1, 36.1.0, 36.1.1, 36.2.0, 36.2.1, 36.2.2, 36.2.3, 36.2.4, 36.2.5, 36.2.6, 36.2.7, 36.3.0, 36.4.0, 36.5.0, 36.6.0, 36.6.1, 36.7.0, 36.7.1, 36.7.2, 36.8.0, 37.0.0, 38.0.0, 38.1.0, 38.2.0, 38.2.1, 38.2.3, 38.2.4, 38.2.5, 38.3.0, 38.4.0, 38.4.1, 38.5.0, 38.5.1, 38.5.2, 38.6.0, 38.6.1, 38.7.0, 39.0.0, 39.0.1, 39.1.0, 39.2.0, 40.0.0, 40.1.0, 40.1.1, 40.2.0, 40.3.0, 40.4.0, 40.4.1, 40.4.2, 40.4.3, 40.5.0, 40.6.0, 40.6.1, 40.6.2, 40.6.3, 40.7.0, 40.7.1, 40.7.2, 40.7.3, 40.8.0, 40.9.0, 41.0.0, 41.0.1, 41.1.0, 41.2.0, 41.3.0, 41.4.0, 41.5.0, 41.5.1, 41.6.0, 42.0.0, 42.0.1, 42.0.2, 43.0.0, 44.0.0, 44.1.0, 44.1.1)
+16.78   ERROR: No matching distribution found for setuptools>=75.3.1
+16.78   WARNING: You are using pip version 20.0.2; however, version 20.3.4 is available.
+16.78   You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.
+16.78   ----------------------------------------
+[   165s] round 9 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "dockerfile": "FROM python:2.7-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive MPLBACKEND=Agg\nRUN (apt-get update || (sed -i -e 's|http://deb.debian.org/debian|http://archive.debian.org/debian|' -e 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' -e '/-updates/d' /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update)) && apt-get install -y --no-install-recommends build-essential gfortran libblas-dev liblapack-dev swig && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install --upgrade 'pip==20.3.4' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'python-dateutil==2.8.2' 'Send2Trash==1.8.0' 'notebook==5.7.16' && pip install 'ecos==2.0.7.post1' 'scs==2.1.2' 'cvxpy==0.4.11'\nCOPY . /workspace\nRUN ln -s DTools3.py Adult/code/DTools.py && ln -s DTools2.py compas/code/DTools.py\nCMD [\"bash\"]\n", "tag": ""})
+[   246s]   <- build_image:
+{
+ "success": true,
+ "image": "tml/optimized_preprocessing:latest",
+ "exit_code": 0,
+ "log_tail": "s: finished with status 'done'\n#8 45.81   Getting requirements to build wheel: started\n#8 45.91   Getting requirements to build wheel: finished with status 'done'\n#8 45.91   Installing backend dependencies: started\n#8 46.72   Installing backend dependencies: finished with status 'done'\n#8 46.72     Preparing wheel metadata: started\n#8 46.82     Preparing wheel metadata: finished with status 'done'\n#8 46.87 Collecting dill>=0.3.5.1\n#8 46.89   Downloading dill-0.3.5.1-py2.py3-none-any.whl (95 kB)\n#8 46.92 Building wheels for collected packages: scs, CVXcanon, fastcache, toolz, multiprocess\n#8 46.92   Building wheel for scs (setup.py): started\n#8 48.53   Building wheel for scs (setup.py): finished with status 'done'\n#8 48.53   Created wheel for scs: filename=scs-2.1.2-cp27-cp27mu-linux_x86_64.whl size=494095 sha256=7cf6ff8afe563614bdce80c700137225f718762a8e549e914286ecd1e8a36d98\n#8 48.53   Stored in directory: /tmp/pip-ephem-wheel-cache-WGVvQw/wheels/5b/3d/7c/923ce3499f6605387a89dcfc08a5e006594552856343c684a6\n#8 48.53   Building wheel for CVXcanon (setup.py): started\n#8 62.14   Building wheel for CVXcanon (setup.py): finished with status 'done'\n#8 62.14   Created wheel for CVXcanon: filename=CVXcanon-0.1.2-cp27-cp27mu-linux_x86_64.whl size=2194690 sha256=7af514168ce3a6409bfd874e6e67ab397290024a784358eae7587bffecd77afe\n#8 62.14   Stored in directory: /tmp/pip-ephem-wheel-cache-WGVvQw/wheels/0e/00/db/48623c6e3a9ace83fafba6ec21c7af1610c0d80b2de25ddd57\n#8 62.14   Building wheel for fastcache (setup.py): started\n#8 62.43   Building wheel for fastcache (setup.py): finished with status 'done'\n#8 62.43   Created wheel for fastcache: filename=fastcache-1.1.0-cp27-cp27mu-linux_x86_64.whl size=42435 sha256=ddb863a6d6f1c6f287c1c3461392510e5a4e5a88ae683b1acffc72560c9c400b\n#8 62.43   Stored in directory: /tmp/pip-ephem-wheel-cache-WGVvQw/wheels/21/39/28/83569a5b23f5d39b87b748e8b1c99665a13a0570d6c12ead13\n#8 62.43   Building wheel for toolz (setup.py): started\n#8 62.54   Building wheel for toolz (setup.py): finished with status 'done'\n#8 62.54   Created wheel for toolz: filename=toolz-0.10.0-py2-none-any.whl size=55574 sha256=971ca66a1db303e78a96bb328e1419e814dbd106025505d01b166c1552a5a431\n#8 62.54   Stored in directory: /tmp/pip-ephem-wheel-cache-WGVvQw/wheels/be/61/47/7646faed0f0cb2f31a08e02c394ba9d6c0b15dcd0d63db2686\n#8 62.54   Building wheel for multiprocess (PEP 517): started\n#8 62.92   Building wheel for multiprocess (PEP 517): finished with status 'done'\n#8 62.92   Created wheel for multiprocess: filename=multiprocess-0.70.13-cp27-cp27mu-linux_x86_64.whl size=127790 sha256=a849655ff752079f19dc65db25e412827c93b1ba6d0fa3cfd6d3c36d647e8dd5\n#8 62.92   Stored in directory: /tmp/pip-ephem-wheel-cache-WGVvQw/wheels/d3/ca/58/d20c4e58f71e3b46f8fed8b0273a4898e278792e599e3c7b9a\n#8 62.92 Successfully built scs CVXcanon fastcache toolz multiprocess\n#8 63.06 Installing collected packages: ecos, scs, CVXcanon, fastcache, toolz, dill, multiprocess, cvxpy\n#8 63.35 Successfully installed CVXcanon-0.1.2 cvxpy-0.4.11 dill-0.3.5.1 ecos-2.0.7.post1 fastcache-1.1.0 multiprocess-0.70.13 scs-2.1.2 toolz-0.10.0\n#8 DONE 63.7s\n\n#9 [5/6] COPY . /workspace\n#9 DONE 0.2s\n\n#10 [6/6] RUN ln -s DTools3.py Adult/code/DTools.py && ln -s DTools2.py compas/code/DTools.py\n#10 DONE 0.1s\n\n#11 exporting to image\n#11 exporting layers\n#11 exporting layers 12.1s done\n#11 exporting manifest sha256:d39dc4428eb651c47acb493e435a1f77c6656d115b38b9c54872cddd8251e0f1 done\n#11 exporting config sha256:527e39cc34305b39dcef87a7d879d93bd1d0ea15b786fe03ef885fc75ac9f84c done\n#11 exporting attestation manifest sha256:c7f9ac9ea0ea4fb6fd787b38686200b9923b0f1f533241e0ad0692603d47fffb done\n#11 exporting manifest list sha256:92128fdad935c1c7025b7c442effd0c14a4097e0cadb861fcc353e851e72118a done\n#11 naming to docker.io/tml/optimized_preprocessing:latest done\n#11 unpacking to docker.io/tml/optimized_preprocessing:latest\n#11 unpacking to docker.io/tml/optimized_preprocessing:latest 4.2s done\n#11 DONE 16.4s\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/Dockerfile",
+ "timed_out": false
+}
+[   248s] round 10 CALLS provision_container({"image": "tml/optimized_preprocessing:latest", "gpu": "auto"})
+[   249s]   <- provision_container:
+{"ok": true, "action": "created", "image": {"id": "92128fdad935", "tag": "tml/optimized_preprocessing:latest", "built": false}, "status": {"container": "tml-optimized_preprocessing-6cf755", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "tml-optimized_preprocessing-6cf755", "id": "7d71f1313d8e", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T05:58:12.541124552Z", "usable": true}}
+[   251s] round 11 CALLS container_status({"container": "tml-optimized_preprocessing-6cf755"})
+[   251s]   <- container_status:
+{"ok": true, "status": {"container": "tml-optimized_preprocessing-6cf755", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "tml-optimized_preprocessing-6cf755", "id": "7d71f1313d8e", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T05:58:12.541124552Z", "usable": true}}
+[   255s] round 12 CALLS run_command_in_container({"container": "tml-optimized_preprocessing-6cf755", "command": "python -c 'import sys, cvxpy, numpy, pandas, sklearn; print(\"Python\", sys.version); print(\"CVXPY\", cvxpy.__version__, \"NumPy\", numpy.__version__, \"pandas\", pandas.__version__, \"scikit-learn\", sklearn.__version__); print(\"CUDA: not used by this repository\")' && jupyter notebook --version && for d in Adult compas; do (cd /workspace/$d/code && python -c 'import DTools, numpy, pandas, scipy, matplotlib.pyplot, seaborn, tqdm, sklearn; print(\"imported\", DTools.__file__)') || exit 1; done", "cwd": "/workspace", "timeout": 120})
+[   257s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "python -c 'import sys, cvxpy, numpy, pandas, sklearn; print(\"Python\", sys.version); print(\"CVXPY\", cvxpy.__version__, \"NumPy\", numpy.__version__, \"pandas\", pandas.__version__, \"scikit-learn\", sklearn.__version__); print(\"CUDA: not used by this repository\")' && jupyter notebook --version && for d in Adult compas; do (cd /workspace/$d/code && python -c 'import DTools, numpy, pandas, scipy, matplotlib.pyplot, seaborn, tqdm, sklearn; print(\"imported\", DTools.__file__)') || exit 1; done",
+ "exit_code": 0,
+ "stdout": "('Python', '2.7.18 (default, Apr 20 2020, 19:34:11) \\n[GCC 8.3.0]')\n('CVXPY', '0.4.11', 'NumPy', '1.16.6', 'pandas', u'0.24.2', 'scikit-learn', '0.20.4')\nCUDA: not used by this repository\n5.7.16\n('imported', 'DTools.py')\n('imported', 'DTools.py')\n",
+ "stderr": "",
+ "duration": 1.965,
+ "timed_out": false,
+ "error": null
+}
+[   261s] round 13 CALLS grep({"pattern": "def optimize", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/DTools2.py", "glob": null, "output_mode": "content", "max_count": 10})
+[   261s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/DTools2.py:
+  199:     def optimize(self,epsilon=1.,dlist=[],verbose=True,solver=None,cost='TV'):
+[   266s] round 14 CALLS run_command_in_container({"container": "tml-optimized_preprocessing-6cf755", "command": "for d in Adult compas; do (cd /workspace/$d/code && python - <<'PY'\nimport itertools\nimport numpy as np\nimport pandas as pd\nfrom DTools import DTools\nclass Distortion(object):\n    def getDistortion(self, old, new):\n        return float(old != new)\ndf = pd.DataFrame(list(itertools.product([0, 1], repeat=3)), columns=['D','X','Y'])\nt = DTools(df)\nt.setFeatures(D=['D'], X=['X'], Y=['Y'])\nt.setDistortion(Distortion(), clist=[1.0])\nt.optimize(epsilon=0.5, dlist=[0.5], verbose=False)\nt.computeMarginals()\nassert np.isfinite(t.optimum)\nassert np.allclose(t.dfP.values.sum(axis=1), 1, atol=1e-4)\nprint('optimum=%g mapping_shape=%s row_sums_ok=True' % (t.optimum, t.dfP.shape))\nPY\n) || exit 1; done", "cwd": "/workspace", "timeout": 120})
+[   266s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "for d in Adult compas; do (cd /workspace/$d/code && python - <<'PY'\nimport itertools\nimport numpy as np\nimport pandas as pd\nfrom DTools import DTools\nclass Distortion(object):\n    def getDistortion(self, old, new):\n        return float(old != new)\ndf = pd.DataFrame(list(itertools.product([0, 1], repeat=3)), columns=['D','X','Y'])\nt = DTools(df)\nt.setFeatures(D=['D'], X=['X'], Y=['Y'])\nt.setDistortion(Distortion(), clist=[1.0])\nt.optimize(epsilon=0.5, dlist=[0.5], verbose=False)\nt.computeMarginals()\nassert np.isfinite(t.optimum)\nassert np.allclose(t.dfP.values.sum(axis=1), 1, atol=1e-4)\nprint('optimum=%g mapping_shape=%s row_sums_ok=True' % (t.optimum, t.dfP.shape))\nPY\n) || exit 1; done",
+ "exit_code": 1,
+ "stdout": "",
+ "stderr": "DTools.py:179: FutureWarning: Method .as_matrix will be removed in a future version. Use .values instead.\n  Dmatrix = self.dfD.as_matrix()\nTraceback (most recent call last):\n  File \"<stdin>\", line 12, in <module>\n  File \"DTools.py\", line 274, in optimize\n    prob.solve(verbose=verbose)\n  File \"/usr/local/lib/python2.7/site-packages/cvxpy/problems/problem.py\", line 209, in solve\n    return self._solve(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/site-packages/cvxpy/problems/problem.py\", line 331, in _solve\n    kwargs)\n  File \"/usr/local/lib/python2.7/site-packages/cvxpy/problems/solvers/ecos_intf.py\", line 118, in solve\n    data = self.get_problem_data(objective, constraints, cached_data)\n  File \"/usr/local/lib/python2.7/site-packages/cvxpy/problems/solvers/solver.py\", line 248, in get_problem_data\n    cached_data)\n  File \"/usr/local/lib/python2.7/site-packages/cvxpy/problems/solvers/solver.py\", line 226, in get_matrix_data\n    self.nonlin_constr())\n  File \"/usr/local/lib/python2.7/site-packages/cvxpy/problems/problem_data/matrix_data.py\", line 79, in __init__\n    self._lin_matrix(self.obj_cache, caching=True)\n  File \"/usr/local/lib/python2.7/site-packages/cvxpy/problems/problem_data/matrix_data.py\", line 181, in _lin_matrix\n    constr_offsets\n  File \"/usr/local/lib/python2.7/site-packages/canonInterface.py\", line 67, in get_problem_matrix\n    tree = build_lin_op_tree(lin, tmp)\n  File \"/usr/local/lib/python2.7/site-packages/canonInterface.py\", line 237, in build_lin_op_tree\n    linC.size.push_back(int(linPy.shape[0]))\nAttributeError: 'LinOp' object has no attribute 'shape'\n",
+ "duration": 0.424,
+ "timed_out": false,
+ "error": null
+}
+[   269s] round 15 CALLS diagnose_container({"container": "tml-optimized_preprocessing-6cf755"})
+[   271s]   <- diagnose_container:
+{"ok": true, "diagnosis": {"status": {"container": "tml-optimized_preprocessing-6cf755", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "tml-optimized_preprocessing-6cf755", "id": "7d71f1313d8e", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T05:58:12.541124552Z", "usable": true}, "logs": {"lines": 0}, "processes": [{"uid": "root", "pid": "290936", "ppid": "290915", "c": "0", "stime": "00:58", "tty": "?", "time": "00:00:00", "cmd": "/sbin/docker-init -- sleep infinity"}, {"uid": "root", "pid": "291047", "ppid": "290936", "c": "0", "stime": "00:58", "tty": "?", "time": "00:00:00", "cmd": "sleep infinity"}], "resources": {"cpu_percent": 0.0, "memory_bytes": 14344192, "memory_limit_bytes": 24779010048, "memory_percent": 0.1, "processes": 2, "processes_limit": 8192}, "events": [{"time": "2026-12-13T05:58:12+00:00", "action": "create"}, {"time": "2026-12-13T05:58:12+00:00", "action": "start"}]}}
+[   275s] round 16 CALLS run_command_in_container({"container": "tml-optimized_preprocessing-6cf755", "command": "python -c 'import pkg_resources; d=pkg_resources.get_distribution(\"cvxpy\"); print(d.requires()); import canonInterface, inspect; print(canonInterface.__file__)' && sed -n '215,270p' /usr/local/lib/python2.7/site-packages/canonInterface.py && sed -n '1,110p' /usr/local/lib/python2.7/site-packages/cvxpy/lin_ops/lin_op.py && pip index versions CVXcanon", "cwd": "/workspace", "timeout": 90})
+[   275s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "python -c 'import pkg_resources; d=pkg_resources.get_distribution(\"cvxpy\"); print(d.requires()); import canonInterface, inspect; print(canonInterface.__file__)' && sed -n '215,270p' /usr/local/lib/python2.7/site-packages/canonInterface.py && sed -n '1,110p' /usr/local/lib/python2.7/site-packages/cvxpy/lin_ops/lin_op.py && pip index versions CVXcanon",
+ "exit_code": 1,
+ "stdout": "[Requirement.parse('CVXcanon>=0.0.22'), Requirement.parse('six'), Requirement.parse('ecos>=2'), Requirement.parse('fastcache'), Requirement.parse('scipy>=0.15'), Requirement.parse('toolz'), Requirement.parse('multiprocess'), Requirement.parse('numpy>=1.9'), Requirement.parse('scs>=1.1.3')]\n/usr/local/lib/python2.7/site-packages/canonInterface.pyc\n    Returns\n    --------\n    root_linC: a C++ LinOp tree created through our swig interface\n    '''\n    Q = deque()\n    root_linC = CVXcanon.LinOp()\n    Q.append((root_linPy, root_linC))\n\n    while len(Q) > 0:\n        linPy, linC = Q.popleft()\n\n        # Updating the arguments our LinOp\n        for argPy in linPy.args:\n            tree = CVXcanon.LinOp()\n            tmp.append(tree)\n            Q.append((argPy, tree))\n            linC.args.push_back(tree)\n\n        # Setting the type of our lin op\n        linC.type = get_type(linPy.type.upper())\n\n        # Setting size\n        linC.size.push_back(int(linPy.shape[0]))\n        linC.size.push_back(int(linPy.shape[1]))\n\n        # Loading the problem data into the appropriate array format\n        if linPy.data is None:\n            pass\n        elif isinstance(linPy.data, tuple) and isinstance(linPy.data[0], slice):\n            set_slice_data(linC, linPy)\n        elif isinstance(linPy.data, float) or isinstance(linPy.data, int):\n            linC.set_dense_data(format_matrix(linPy.data, 'scalar'))\n        #this is supposed to be a cvxpy LinOp \n        elif isinstance(linPy.data, tuple) and linPy.data.type == 'scalar_const':\n            linC.set_dense_data(format_matrix(linPy.data.data, 'scalar'))\n        else:\n            set_matrix_data(linC, linPy)\n\n    return root_linC\n\"\"\"\nCopyright 2017 Steven Diamond\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n\"\"\"\n\nfrom collections import namedtuple\n\n# A linear operator applied to a variable\n# or a constant or function of parameters.\nLinOp = namedtuple(\"LinOp\", [\"type\",\n                             \"size\",\n                             \"args\",\n                             \"data\"])\n\n# The types of linear operators.\n\n# A variable.\n# Data: var id.\nVARIABLE = \"variable\"\n# Promoting a scalar expression.\n# Data: None\nPROMOTE = \"promote\"\n# Multiplying an expression by a constant.\n# Data: LinOp evaluating to the left hand multiple.\nMUL = \"mul\"\n# Multiplying an expression by a constant on the right.\n# Data: LinOp evaluating to the right hand multiple.\nRMUL = \"rmul\"\n# Multiplying an expression elementwise by a constant.\n# Data: LinOp evaluating to the left hand multiple.\nMUL_ELEM = \"mul_elem\"\n# Dividing an expression by a scalar constant.\n# Data: LinOp evaluating to the divisor.\nDIV = \"div\"\n# Summing expressions.\nSUM = \"sum\"\n# Negating an expression.\nNEG = \"neg\"\n# An index/slice into an expression.\n# Data: (row slice, col slice).\nINDEX = \"index\"\n# The transpose of an expression.\n# Data: None.\nTRANSPOSE = \"transpose\"\n# The sum of the entries of an expression.\n# Data: None\nSUM_ENTRIES = \"sum_entries\"\n# The sum of the diagonal entries of an expression.\n# Data: None\nTRACE = \"trace\"\n# An expression cast into a different shape.\n# Data: None\nRESHAPE = \"reshape\"\n# Converts a vector to a diagonal matrix.\n# Data: None\nDIAG_VEC = \"diag_vec\"\n# Converts the diagonal of a matrix to a vector.\n# Data: None\nDIAG_MAT = \"diag_mat\"\n# Vectorized upper triangular portion of a matrix.\n# Data: None\nUPPER_TRI = \"upper_tri\"\n# The 1D discrete convolution of two vectors.\n# Data: LinOp evaluating to the left hand term.\nCONV = \"conv\"\n# The Kronecker product of two matrices.\n# Data: LinOp evaluating to the left hand term.\nKRON = \"kron\"\n# Horizontally concatenating operators.\n# Data: None\nHSTACK = \"hstack\"\n# Vertically concatenating operators.\n# Data: None\nVSTACK = \"vstack\"\n# A scalar constant.\n# Data: Python float.\nSCALAR_CONST = \"scalar_const\"\n# A dense matrix/vector constant.\n# Data: NumPy matrix.\nDENSE_CONST = \"dense_const\"\n# A sparse matrix constant.\n# Data: SciPy sparse matrix.\nSPARSE_CONST = \"sparse_const\"\n# Some function of parameters.\n# Data: CVXPY expression.\nPARAM = \"param\"\n# An expression with no variables.\n# Data: None\nNO_OP = \"no_op\"\n# ID in coefficients for constants.\nCONSTANT_ID = \"constant_id\"\n",
+ "stderr": "ERROR: unknown command \"index\"\n",
+ "duration": 0.292,
+ "timed_out": false,
+ "error": null
+}
+[   279s] round 17 CALLS run_command_in_container({"container": "tml-optimized_preprocessing-6cf755", "command": "pip install 'CVXcanon==doesnotexist' 2>&1 | tail -3", "cwd": "/workspace", "timeout": 60})
+[   280s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "pip install 'CVXcanon==doesnotexist' 2>&1 | tail -3",
+ "exit_code": 0,
+ "stdout": "DEPRECATION: Python 2.7 reached the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 is no longer maintained. pip 21.0 will drop support for Python 2.7 in January 2021. More details about Python 2 support in pip can be found at https://pip.pypa.io/en/latest/development/release-process/#python-2-support pip 21.0 will remove support for this functionality.\nERROR: Could not find a version that satisfies the requirement CVXcanon==doesnotexist (from versions: 0.0.1.dev4, 0.0.1.dev5, 0.0.1, 0.0.11a0, 0.0.11, 0.0.12, 0.0.13, 0.0.14, 0.0.15, 0.0.16, 0.0.17, 0.0.18, 0.0.19, 0.0.19.1, 0.0.19.2, 0.0.20, 0.0.20.1, 0.0.21, 0.0.22, 0.0.23, 0.0.23.2, 0.0.23.3, 0.0.23.4, 0.1.0, 0.1.1, 0.1.2)\nERROR: No matching distribution found for CVXcanon==doesnotexist\n",
+ "stderr": "",
+ "duration": 1.356,
+ "timed_out": false,
+ "error": null
+}
+[   283s] round 18 CALLS destroy_container({"container": "tml-optimized_preprocessing-6cf755", "force": false})
+[   284s]   <- destroy_container:
+{"ok": true, "result": {"container": "tml-optimized_preprocessing-6cf755", "stopped": true, "killed": false, "removed": true, "exit_code": 143, "status": {"container": "tml-optimized_preprocessing-6cf755", "state": "missing", "health": "missing", "reason": "removed", "usable": false}}}
+[   291s] round 19 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "dockerfile": "FROM python:2.7-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive MPLBACKEND=Agg\nRUN (apt-get update || (sed -i -e 's|http://deb.debian.org/debian|http://archive.debian.org/debian|' -e 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' -e '/-updates/d' /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update)) && apt-get install -y --no-install-recommends build-essential gfortran libblas-dev liblapack-dev swig && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install --upgrade 'pip==20.3.4' 'setuptools<45' 'wheel<0.38' && pip install 'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' 'scikit-learn==0.20.4' 'matplotlib==2.2.5' 'seaborn==0.9.1' 'tqdm==4.64.1' 'python-dateutil==2.8.2' 'Send2Trash==1.8.0' 'notebook==5.7.16' && pip install 'ecos==2.0.7.post1' 'scs==2.1.2' 'CVXcanon==0.0.23.4' 'cvxpy==0.4.11'\nCOPY . /workspace\nRUN ln -s DTools3.py Adult/code/DTools.py && ln -s DTools2.py compas/code/DTools.py\nCMD [\"bash\"]\n", "tag": ""})
+[   391s]   <- build_image:
+{
+ "success": true,
+ "image": "tml/optimized_preprocessing:latest",
+ "exit_code": 0,
+ "log_tail": " with status 'done'\n#8 63.50   Getting requirements to build wheel: started\n#8 63.61   Getting requirements to build wheel: finished with status 'done'\n#8 63.61   Installing backend dependencies: started\n#8 64.52   Installing backend dependencies: finished with status 'done'\n#8 64.52     Preparing wheel metadata: started\n#8 64.63     Preparing wheel metadata: finished with status 'done'\n#8 64.69 Collecting dill>=0.3.5.1\n#8 64.73   Downloading dill-0.3.5.1-py2.py3-none-any.whl (95 kB)\n#8 64.76 Building wheels for collected packages: scs, CVXcanon, fastcache, toolz, multiprocess\n#8 64.76   Building wheel for scs (setup.py): started\n#8 66.30   Building wheel for scs (setup.py): finished with status 'done'\n#8 66.30   Created wheel for scs: filename=scs-2.1.2-cp27-cp27mu-linux_x86_64.whl size=494075 sha256=cd7cf79e7e75a3534c21d37212e0cea2a95054bb0f405b9416e062d4edfab2d5\n#8 66.30   Stored in directory: /tmp/pip-ephem-wheel-cache-PtGFZ7/wheels/5b/3d/7c/923ce3499f6605387a89dcfc08a5e006594552856343c684a6\n#8 66.30   Building wheel for CVXcanon (setup.py): started\n#8 82.73   Building wheel for CVXcanon (setup.py): finished with status 'done'\n#8 82.73   Created wheel for CVXcanon: filename=CVXcanon-0.0.23.4-cp27-cp27mu-linux_x86_64.whl size=2189564 sha256=bca5552cc9e4ee390e9bb1f2d84221816ed4d55939049fa5f42143040dbe85e0\n#8 82.73   Stored in directory: /tmp/pip-ephem-wheel-cache-PtGFZ7/wheels/88/b1/59/f0fc4f50697ada2586dd0e74e17ee3b23a91f9c8327dada210\n#8 82.73   Building wheel for fastcache (setup.py): started\n#8 83.02   Building wheel for fastcache (setup.py): finished with status 'done'\n#8 83.03   Created wheel for fastcache: filename=fastcache-1.1.0-cp27-cp27mu-linux_x86_64.whl size=42446 sha256=4cb3cfabbef60d9cf0e96f73cf6168d37a059018aa34d65e12c2367f2f657751\n#8 83.03   Stored in directory: /tmp/pip-ephem-wheel-cache-PtGFZ7/wheels/21/39/28/83569a5b23f5d39b87b748e8b1c99665a13a0570d6c12ead13\n#8 83.03   Building wheel for toolz (setup.py): started\n#8 83.15   Building wheel for toolz (setup.py): finished with status 'done'\n#8 83.15   Created wheel for toolz: filename=toolz-0.10.0-py2-none-any.whl size=55574 sha256=1330453eafba568a87853b61d18179e0acb47a413f1c5a4dff0a8dd4090816af\n#8 83.15   Stored in directory: /tmp/pip-ephem-wheel-cache-PtGFZ7/wheels/be/61/47/7646faed0f0cb2f31a08e02c394ba9d6c0b15dcd0d63db2686\n#8 83.15   Building wheel for multiprocess (PEP 517): started\n#8 83.56   Building wheel for multiprocess (PEP 517): finished with status 'done'\n#8 83.56   Created wheel for multiprocess: filename=multiprocess-0.70.13-cp27-cp27mu-linux_x86_64.whl size=127796 sha256=c00bfa4c9fb74652bf5a9109bcf1151e878f91b35fa3d23535daf6233e868624\n#8 83.56   Stored in directory: /tmp/pip-ephem-wheel-cache-PtGFZ7/wheels/d3/ca/58/d20c4e58f71e3b46f8fed8b0273a4898e278792e599e3c7b9a\n#8 83.56 Successfully built scs CVXcanon fastcache toolz multiprocess\n#8 83.70 Installing collected packages: ecos, scs, CVXcanon, fastcache, toolz, dill, multiprocess, cvxpy\n#8 84.02 Successfully installed CVXcanon-0.0.23.4 cvxpy-0.4.11 dill-0.3.5.1 ecos-2.0.7.post1 fastcache-1.1.0 multiprocess-0.70.13 scs-2.1.2 toolz-0.10.0\n#8 DONE 84.5s\n\n#9 [5/6] COPY . /workspace\n#9 DONE 0.3s\n\n#10 [6/6] RUN ln -s DTools3.py Adult/code/DTools.py && ln -s DTools2.py compas/code/DTools.py\n#10 DONE 0.1s\n\n#11 exporting to image\n#11 exporting layers\n#11 exporting layers 11.3s done\n#11 exporting manifest sha256:2ef6b0f64e52a64a41783c56924de7d8a2db3e510a7c199125b11f6e5e472ebd 0.0s done\n#11 exporting config sha256:5acb7e99d0049d0edc1f22285edd7d33aea4e3f91f441f11e86fe33fcc32796f done\n#11 exporting attestation manifest sha256:3202a219be2bd478ce3169c19d154770bcc914bfa60150e7d728cab710136a6e done\n#11 exporting manifest list sha256:1ad35c7e07b1b739a9203ca41658744d7f64aeefccea812df4c3e7cb2f582cfa done\n#11 naming to docker.io/tml/optimized_preprocessing:latest done\n#11 unpacking to docker.io/tml/optimized_preprocessing:latest\n#11 unpacking to docker.io/tml/optimized_preprocessing:latest 3.4s done\n#11 DONE 14.8s\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/Dockerfile",
+ "timed_out": false
+}
+[   394s] round 20 CALLS provision_container({"image": "tml/optimized_preprocessing:latest", "gpu": "auto"})
+[   395s]   <- provision_container:
+{"ok": true, "action": "created", "image": {"id": "1ad35c7e07b1", "tag": "tml/optimized_preprocessing:latest", "built": false}, "status": {"container": "tml-optimized_preprocessing-333916", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "tml-optimized_preprocessing-333916", "id": "5a8f7069af54", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T06:00:38.268935885Z", "usable": true}}
+[   397s] round 21 CALLS container_status({"container": "tml-optimized_preprocessing-333916"})
+[   398s]   <- container_status:
+{"ok": true, "status": {"container": "tml-optimized_preprocessing-333916", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "tml-optimized_preprocessing-333916", "id": "5a8f7069af54", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T06:00:38.268935885Z", "usable": true}}
+[   405s] round 22 CALLS run_command_in_container({"container": "tml-optimized_preprocessing-333916", "command": "python -c 'import sys, cvxpy, numpy, pandas, sklearn; print(\"Python\", sys.version); print(\"CVXPY\", cvxpy.__version__, \"NumPy\", numpy.__version__, \"pandas\", pandas.__version__, \"scikit-learn\", sklearn.__version__); print(\"CUDA: not used by this repository\")' && jupyter notebook --version && for d in Adult compas; do (cd /workspace/$d/code && python -c 'import DTools, numpy, pandas, scipy, matplotlib.pyplot, seaborn, tqdm, sklearn; print(\"imported\", DTools.__file__)') || exit 1; done", "cwd": "/workspace", "timeout": 120})
+[   405s] round 22 CALLS run_command_in_container({"container": "tml-optimized_preprocessing-333916", "command": "for d in Adult compas; do (cd /workspace/$d/code && python - <<'PY'\nimport itertools\nimport numpy as np\nimport pandas as pd\nfrom DTools import DTools\nclass Distortion(object):\n    def getDistortion(self, old, new):\n        return float(old != new)\ndf = pd.DataFrame(list(itertools.product([0, 1], repeat=3)), columns=['D','X','Y'])\nt = DTools(df)\nt.setFeatures(D=['D'], X=['X'], Y=['Y'])\nt.setDistortion(Distortion(), clist=[1.0])\nt.optimize(epsilon=0.5, dlist=[0.5], verbose=False)\nt.computeMarginals()\nassert np.isfinite(t.optimum)\nassert np.allclose(t.dfP.values.sum(axis=1), 1, atol=1e-4)\nprint('optimum=%g mapping_shape=%s row_sums_ok=True' % (t.optimum, t.dfP.shape))\nPY\n) || exit 1; done", "cwd": "/workspace", "timeout": 120})
+[   407s]   <- run_command_in_container:
+{
+ "ok": false,
+ "command": "for d in Adult compas; do (cd /workspace/$d/code && python - <<'PY'\nimport itertools\nimport numpy as np\nimport pandas as pd\nfrom DTools import DTools\nclass Distortion(object):\n    def getDistortion(self, old, new):\n        return float(old != new)\ndf = pd.DataFrame(list(itertools.product([0, 1], repeat=3)), columns=['D','X','Y'])\nt = DTools(df)\nt.setFeatures(D=['D'], X=['X'], Y=['Y'])\nt.setDistortion(Distortion(), clist=[1.0])\nt.optimize(epsilon=0.5, dlist=[0.5], verbose=False)\nt.computeMarginals()\nassert np.isfinite(t.optimum)\nassert np.allclose(t.dfP.values.sum(axis=1), 1, atol=1e-4)\nprint('optimum=%g mapping_shape=%s row_sums_ok=True' % (t.optimum, t.dfP.shape))\nPY\n) || exit 1; done",
+ "exit_code": 1,
+ "stdout": "optimum=-1.53942e-12 mapping_shape=(8, 4) row_sums_ok=True\n",
+ "stderr": "DTools.py:179: FutureWarning: Method .as_matrix will be removed in a future version. Use .values instead.\n  Dmatrix = self.dfD.as_matrix()\nDTools.py:179: FutureWarning: Method .as_matrix will be removed in a future version. Use .values instead.\n  Dmatrix = self.dfD.as_matrix()\nTraceback (most recent call last):\n  File \"<stdin>\", line 12, in <module>\n  File \"DTools.py\", line 248, in optimize\n    for (cat,mean_distortion) in dlist:\nTypeError: 'float' object is not iterable\n",
+ "duration": 1.116,
+ "timed_out": false,
+ "error": null
+}
+[   407s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "python -c 'import sys, cvxpy, numpy, pandas, sklearn; print(\"Python\", sys.version); print(\"CVXPY\", cvxpy.__version__, \"NumPy\", numpy.__version__, \"pandas\", pandas.__version__, \"scikit-learn\", sklearn.__version__); print(\"CUDA: not used by this repository\")' && jupyter notebook --version && for d in Adult compas; do (cd /workspace/$d/code && python -c 'import DTools, numpy, pandas, scipy, matplotlib.pyplot, seaborn, tqdm, sklearn; print(\"imported\", DTools.__file__)') || exit 1; done",
+ "exit_code": 0,
+ "stdout": "('Python', '2.7.18 (default, Apr 20 2020, 19:34:11) \\n[GCC 8.3.0]')\n('CVXPY', '0.4.11', 'NumPy', '1.16.6', 'pandas', u'0.24.2', 'scikit-learn', '0.20.4')\nCUDA: not used by this repository\n5.7.16\n('imported', 'DTools.pyc')\n('imported', 'DTools.pyc')\n",
+ "stderr": "",
+ "duration": 2.398,
+ "timed_out": false,
+ "error": null
+}
+[   410s] round 23 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/DTools2.py", "offset": 195, "limit": 115})
+[   410s]   <- read_file:
+@@ lines 196-310 of 332 | next offset 310 @@
+        #                 self.CMlist[x][i,j] =1.0
+
+
+    def optimize(self,epsilon=1.,dlist=[],verbose=True,solver=None,cost='TV'):
+
+    	# dlist will be collection of variables D and distortion metric in the form (category, distortion). Note that if D is more than one feature, *all* features must be specified.
+
+    	# for now we assume the same function across all categories
+    	# and the same distortion constraint per discriminatory category
+
+        self.epsilon = epsilon
+        self.dlist = dlist
+        #self.mean_distortion = mean_distortion
+
+        Pmap = Variable(self.dfP.shape[0],self.dfP.shape[1])  # main conditional map
+        #PmapXY = Variable(dfP.shape[1],dfP.shape[1])  # main conditional map
+        PXhYh = Variable(self.dfMask_Pxyd_to_Pxy.shape[1]) # marginal distribution of (Xh Yh)
+        PYhgD = Variable(self.dfD_to_Y_address.shape[1],self.dfD_to_Y_address.shape[0]) # rows represent p_(y|D)
+        PYhD = Variable(self.dfD_to_Y_address.shape[1],self.dfD_to_Y_address.shape[0])
+
+        # marginal distribution
+        dfMarginal = self.dfJoint.groupby(self.DXY_features)['Frequency'].sum()
+        PxydMarginal = pd.concat([self.dfP,dfMarginal],axis=1).fillna(0)['Frequency'].values
+        self.PxydMarginal = PxydMarginal
+        PyMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Py).T
+        PdMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Pd).T
+        PxyMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Pxy).T
+        # add constraints
+
+        # valid distribution
+        constraints = [sum_entries(Pmap, axis=1)==1]
+        constraints.append(Pmap>=0)
+
+        # definition of marginal PxhYh
+        constraints.append(PXhYh == sum_entries(np.diag(PxydMarginal)*Pmap,axis=0).T)
+
+        # Define the joint distribution P_{YH,D}
+        # constraints.append(PYhD == (self.dfMask_Pxyd_to_Pd.values.T).dot(np.diag(PxydMarginal))*Pmap*self.dfMask_Pxy_to_Py.values)
+
+        # add the conditional mapping
+        # constraints.append(PYhgD == np.diag(PdMarginal**(-1))*PYhD)
+        constraints.append(PYhgD == np.diag(np.ravel(PdMarginal)**(-1)).dot(self.dfMask_Pxyd_to_Pd.values.T).dot(np.diag(PxydMarginal))*Pmap*self.dfMask_Pxy_to_Py.values)
+
+
+        # add excess distortion 
+        #Pxy_xhyh = np.nan_to_num(np.diag(PxyMarginal**(-1))).dot(self.dfMask_Pxyd_to_Pxy.values.T).dot(np.diag(PxydMarginal))*Pmap
+
+        # for i in range(len(self.CMlist)):
+        #     #Cost = mul_elemwise(self.CMlist[i],Pxy_xhyh)
+        #     constraints.append(sum_entries(mul_elemwise(self.CMlist[i],Pxy_xhyh),axis=1)<=self.dlist[i])
+
+        t = self.DXY_index.tolist()
+        for (cat,mean_distortion) in dlist:
+        	# get index of category in dfP
+        	relev_index = [i for i in range(len(t)) if set(cat) < set(t[i])]
+
+        	# add constraint and sum across axis
+        	constraints.append(sum_entries(mul_elemwise(self.Dmatrix,Pmap[relev_index,:]),axis=1)<=mean_distortion)
+
+
+        # epsilon definition for discrimination control
+        #epsilon = .1
+        #disc_upper = Variable()
+        #disc_lower = Variable()
+        
+        # Discrimination control
+        for d in range(self.dfMask_Pxyd_to_Pd.shape[1]):
+            #constraints.append(sum(kl_div(PYhgD[d,:].T,PyMarginal))<=self.epsilon)
+            #constraints.append(norm(PYhgD[d,:].T-PyMarginal,1)<=disc)
+            # constraints.append(PYhgD[d,:].T-PyMarginal<=PyMarginal*(self.epsilon))
+            # constraints.append(PYhgD[d,:].T-PyMarginal>=-PyMarginal*(self.epsilon))
+            for d2 in range(self.dfMask_Pxyd_to_Pd.shape[1]):
+            	if d>d2:
+            		continue
+            	constraints.append(PYhgD[d,:].T<=PYhgD[d2,:].T*(1+self.epsilon))
+            	constraints.append(PYhgD[d2,:].T<=PYhgD[d,:].T*(1+self.epsilon))
+            
+            
+        # Mean distortion
+        #Pxy_xhyhJoint = (self.dfMask_Pxyd_to_Pxy.values.T).dot(np.diag(PxydMarginal))*Pmap
+        #constraints.append(sum_entries(mul_elemwise(self.dfD.as_matrix(),Pxy_xhyhJoint),axis=1)<=self.mean_distortion)
+
+        # Expected distortion
+        
+            
+        #constraints.append(disc<=self.epsilon)
+            
+        # add objective
+        #constraints.append(norm(PXhYh-PxyMarginal, 1)<=self.epsilon)
+
+        if cost=='TV':
+        	obj = Minimize(norm(PXhYh-PxyMarginal, 1)/2.0)
+        elif cost == 'L2':
+        	obj = Minimize(norm(PXhYh-PxyMarginal, 2))
+        else:
+        	non_zero_ix = list(np.where(PxyMarginal>1e-5)[0])
+	        obj = Minimize(sum(kl_div(PxyMarginal[non_zero_ix],PXhYh[non_zero_ix])))
+
+        prob = Problem(obj,constraints)
+        if solver == 'SCS':
+        	prob.solve(verbose=verbose,solver=solver,max_iters = 75000)
+        else:
+        	prob.solve(verbose=verbose,solver=solver)
+
+        self.dfP.loc[:,:] = Pmap.value
+        self.optimum = prob.value
+        self.const = []
+        for (cat,mean_distortion) in dlist:
+        	# get index of category in dfP
+        	relev_index = [i for i in range(len(t)) if set(cat) < set(t[i])]
+
+        	# add constraint and sum across axis
+        	self.const.append((cat,sum_entries(mul_elemwise(self.Dmatrix,Pmap[relev_index,:]),axis=1).value))
+
+    def computeMarginals(self):
+[   414s] round 24 CALLS diagnose_container({"container": "tml-optimized_preprocessing-333916"})
+[   416s]   <- diagnose_container:
+{"ok": true, "diagnosis": {"status": {"container": "tml-optimized_preprocessing-333916", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "tml-optimized_preprocessing-333916", "id": "5a8f7069af54", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T06:00:38.268935885Z", "usable": true}, "logs": {"lines": 0}, "processes": [{"uid": "root", "pid": "294043", "ppid": "294021", "c": "0", "stime": "01:00", "tty": "?", "time": "00:00:00", "cmd": "/sbin/docker-init -- sleep infinity"}, {"uid": "root", "pid": "294146", "ppid": "294043", "c": "0", "stime": "01:00", "tty": "?", "time": "00:00:00", "cmd": "sleep infinity"}], "resources": {"cpu_percent": 0.0, "memory_bytes": 14475264, "memory_limit_bytes": 24779010048, "memory_percent": 0.1, "processes": 2, "processes_limit": 8192}, "events": [{"time": "2026-12-13T06:00:38+00:00", "action": "create"}, {"time": "2026-12-13T06:00:38+00:00", "action": "start"}]}}
+[   421s] round 25 CALLS run_command_in_container({"container": "tml-optimized_preprocessing-333916", "command": "for d in Adult compas; do (cd /workspace/$d/code && DATASET=$d python - <<'PY'\nimport itertools, os\nimport numpy as np\nimport pandas as pd\nfrom DTools import DTools\nclass Distortion(object):\n    def getDistortion(self, old, new):\n        return float(old != new)\ndf = pd.DataFrame(list(itertools.product(['a','b'], [0,1], [0,1])), columns=['D','X','Y'])\nt = DTools(df)\nt.setFeatures(D=['D'], X=['X'], Y=['Y'])\nt.setDistortion(Distortion(), clist=[1.0])\ndlist = [0.5] if os.environ['DATASET'] == 'Adult' else [(['a'], 0.5), (['b'], 0.5)]\nt.optimize(epsilon=0.5, dlist=dlist, verbose=False)\nt.computeMarginals()\nassert np.isfinite(t.optimum)\nassert np.allclose(t.dfP.values.sum(axis=1), 1, atol=1e-4)\nprint('%s: optimum=%g mapping_shape=%s row_sums_ok=True' % (os.environ['DATASET'], t.optimum, t.dfP.shape))\nPY\n) || exit 1; done", "cwd": "/workspace", "timeout": 120})
+[   422s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "for d in Adult compas; do (cd /workspace/$d/code && DATASET=$d python - <<'PY'\nimport itertools, os\nimport numpy as np\nimport pandas as pd\nfrom DTools import DTools\nclass Distortion(object):\n    def getDistortion(self, old, new):\n        return float(old != new)\ndf = pd.DataFrame(list(itertools.product(['a','b'], [0,1], [0,1])), columns=['D','X','Y'])\nt = DTools(df)\nt.setFeatures(D=['D'], X=['X'], Y=['Y'])\nt.setDistortion(Distortion(), clist=[1.0])\ndlist = [0.5] if os.environ['DATASET'] == 'Adult' else [(['a'], 0.5), (['b'], 0.5)]\nt.optimize(epsilon=0.5, dlist=dlist, verbose=False)\nt.computeMarginals()\nassert np.isfinite(t.optimum)\nassert np.allclose(t.dfP.values.sum(axis=1), 1, atol=1e-4)\nprint('%s: optimum=%g mapping_shape=%s row_sums_ok=True' % (os.environ['DATASET'], t.optimum, t.dfP.shape))\nPY\n) || exit 1; done",
+ "exit_code": 0,
+ "stdout": "Adult: optimum=-1.53942e-12 mapping_shape=(8, 4) row_sums_ok=True\ncompas: optimum=-1.66618e-12 mapping_shape=(8, 4) row_sums_ok=True\n",
+ "stderr": "DTools.py:179: FutureWarning: Method .as_matrix will be removed in a future version. Use .values instead.\n  Dmatrix = self.dfD.as_matrix()\nDTools.py:179: FutureWarning: Method .as_matrix will be removed in a future version. Use .values instead.\n  Dmatrix = self.dfD.as_matrix()\n",
+ "duration": 0.768,
+ "timed_out": false,
+ "error": null
+}
+[   425s] round 26 CALLS run_command_in_container({"container": "tml-optimized_preprocessing-333916", "command": "python -c 'import ipykernel; print(\"ipykernel\", ipykernel.__version__)' && jupyter kernelspec list && python -m pip check", "cwd": "/workspace", "timeout": 60})
+[   425s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "python -c 'import ipykernel; print(\"ipykernel\", ipykernel.__version__)' && jupyter kernelspec list && python -m pip check",
+ "exit_code": 0,
+ "stdout": "('ipykernel', '4.10.1')\nAvailable kernels:\n  python2    /usr/local/share/jupyter/kernels/python2\nNo broken requirements found.\n",
+ "stderr": "DEPRECATION: Python 2.7 reached the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 is no longer maintained. pip 21.0 will drop support for Python 2.7 in January 2021. More details about Python 2 support in pip can be found at https://pip.pypa.io/en/latest/development/release-process/#python-2-support pip 21.0 will remove support for this functionality.\n",
+ "duration": 0.463,
+ "timed_out": false,
+ "error": null
+}
+[   428s] round 27 CALLS stop_container({"container": "tml-optimized_preprocessing-333916", "timeout": 10})
+[   428s]   <- stop_container:
+{"ok": true, "result": {"container": "tml-optimized_preprocessing-333916", "stopped": true, "killed": false, "removed": false, "exit_code": 143, "status": {"container": "tml-optimized_preprocessing-333916", "state": "exited", "health": "stopped", "reason": "exited with code 143 (SIGTERM): stopped or killed from outside", "handle": {"name": "tml-optimized_preprocessing-333916", "id": "5a8f7069af54", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "exit_code": 143, "started_at": "2026-12-13T06:00:38.268935885Z", "finished_at": "2026-12-13T06:01:12.416694305Z", "usable": false}}}
+[   431s] round 28 CALLS container_status({"container": ""})
+[   431s]   <- container_status:
+{"ok": true, "containers": [{"container": "tml-spectral_signatures-f38285", "state": "exited", "health": "stopped", "reason": "exited with code 143 (SIGTERM): stopped or killed from outside", "handle": {"name": "tml-spectral_signatures-f38285", "id": "6abbf166c79d", "image": "tml/spectral_signatures:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "exit_code": 143, "started_at": "2026-12-13T05:54:26.251989941Z", "finished_at": "2026-12-13T05:55:08.620751156Z", "usable": false}, {"container": "tml-ep_bnp-340ee7", "state": "exited", "health": "stopped", "reason": "exited with code 143 (SIGTERM): stopped or killed from outside", "handle": {"name": "tml-ep_bnp-340ee7", "id": "e16976e9be3e", "image": "tml/ep_bnp:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "exit_code": 143, "started_at": "2026-12-13T05:54:39.581209582Z", "finished_at": "2026-12-13T05:55:04.0563104Z", "usable": false}, {"container": "tml-uap-validated", "state": "exited", "health": "stopped", "reason": "exited with code 143 (SIGTERM): stopped or killed from outside", "handle": {"name": "tml-uap-validated", "id": "5ef0dda1a8fd", "image": "tml/uap:latest", "mode": "idle", "gpu": true, "workdir": "/workspace/uap"}, "exit_code": 143, "started_at": "2026-12-13T05:55:03.442886252Z", "finished_at": "2026-12-13T05:55:16.941951634Z", "usable": false}, {"container": "tml-ffb-601e36", "state": "exited", "health": "stopped", "reason": "exited with code 143 (SIGTERM): stopped or killed from outside", "handle": {"name": "tml-ffb-601e36", "id": "a10abf9ef626", "image": "tml/ffb:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "exit_code": 143, "started_at": "2026-12-13T05:55:40.269385415Z", "finished_at": "2026-12-13T05:56:50.467597874Z", "usable": false}, {"container": "tml-deeplift-e520a4", "state": "exited", "health": "stopped", "reason": "exited with code 143 (SIGTERM): stopped or killed from outside", "handle": {"name": "tml-deeplift-e520a4", "id": "5325e9d51407", "image": "tml/deeplift:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/deeplift"}, "exit_code": 143, "started_at": "2026-12-13T05:56:50.669838083Z", "finished_at": "2026-12-13T05:57:08.309725436Z", "usable": false}, {"container": "tml-ipmix-f574e3", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "tml-ipmix-f574e3", "id": "88dc8313c1a8", "image": "tml/ipmix:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T05:57:09.170820467Z", "usable": true}, {"container": "tml-protopnet-5ccce4", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "tml-protopnet-5ccce4", "id": "0cdcd94f9deb", "image": "tml/protopnet:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "started_at": "2026-12-13T05:57:30.110240172Z", "usable": true}, {"container": "tml-optimized_preprocessing-333916", "state": "exited", "health": "stopped", "reason": "exited with code 143 (SIGTERM): stopped or killed from outside", "handle": {"name": "tml-optimized_preprocessing-333916", "id": "5a8f7069af54", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": true, "workdir": "/workspace"}, "exit_code": 143, "started_at": "2026-12-13T06:00:38.268935885Z", "finished_at": "2026-12-13T06:01:12.416694305Z", "usable": false}]}
+[   441s] round 29 AGENT SAYS:
+Built and smoke-tested **`tml/optimized_preprocessing:latest`**. The test container, `tml-optimized_preprocessing-333916`, is stopped and retained for inspection. No GPU is required by the repository.
+
+Both Adult and COMPAS modules imported successfully. A small synthetic optimization and marginal computation completed for each:
+
+```text
+Adult:  optimum=-1.53942e-12 mapping_shape=(8, 4) row_sums_ok=True
+compas: optimum=-1.66618e-12 mapping_shape=(8, 4) row_sums_ok=True
+```
+
+The tests used Python 2.7.18, CVXPY 0.4.11, NumPy 1.16.6, pandas 0.24.2 and scikit-learn 0.20.4. Jupyter Notebook 5.7.16 and its Python 2 kernel were present. Full notebooks were not executed. Python 2 and these legacy dependencies are unsupported; use the image in an isolated environment.
+
+The optimization smoke test was run from each dataset’s `code` directory using `DTools`, a synthetic eight-row dataframe, `setFeatures`, `setDistortion`, `optimize` and `computeMarginals`. The COMPAS and Adult implementations require different `dlist` formats.
+
+Two unrelated containers remained running at the final status check: `tml-ipmix-f574e3` and `tml-protopnet-5ccce4`.
+
+### Final Dockerfile
+
+```dockerfile
+FROM python:2.7-slim
+
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive MPLBACKEND=Agg
+
+RUN (apt-get update || (sed -i \
+    -e 's|http://deb.debian.org/debian|http://archive.debian.org/debian|' \
+    -e 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' \
+    -e '/-updates/d' /etc/apt/sources.list && \
+    apt-get -o Acquire::Check-Valid-Until=false update)) && \
+    apt-get install -y --no-install-recommends \
+    build-essential gfortran libblas-dev liblapack-dev swig && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+RUN pip install --upgrade 'pip==20.3.4' 'setuptools<45' 'wheel<0.38' && \
+    pip install \
+    'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' \
+    'scikit-learn==0.20.4' 'matplotlib==2.2.5' \
+    'seaborn==0.9.1' 'tqdm==4.64.1' \
+    'python-dateutil==2.8.2' 'Send2Trash==1.8.0' \
+    'notebook==5.7.16' && \
+    pip install \
+    'ecos==2.0.7.post1' 'scs==2.1.2' \
+    'CVXcanon==0.0.23.4' 'cvxpy==0.4.11'
+
+COPY . /workspace
+
+RUN ln -s DTools3.py Adult/code/DTools.py && \
+    ln -s DTools2.py compas/code/DTools.py
+
+CMD ["bash"]
+```
+
+==== SUMMARY ====
+time: 441s, agent rounds: 29
+tool calls: build_image x4, container_status x3, destroy_container x1, diagnose_container x2, generate_dockerfile x1, grep x3, inspect_repo x1, provision_container x2, read_file x6, run_command_in_container x8, stop_container x1
+images built: tml/optimized_preprocessing:latest, tml/optimized_preprocessing:latest
+
+LAST THING THE AGENT SAID:
+Built and smoke-tested **`tml/optimized_preprocessing:latest`**. The test container, `tml-optimized_preprocessing-333916`, is stopped and retained for inspection. No GPU is required by the repository.
+
+Both Adult and COMPAS modules imported successfully. A small synthetic optimization and marginal computation completed for each:
+
+```text
+Adult:  optimum=-1.53942e-12 mapping_shape=(8, 4) row_sums_ok=True
+compas: optimum=-1.66618e-12 mapping_shape=(8, 4) row_sums_ok=True
+```
+
+The tests used Python 2.7.18, CVXPY 0.4.11, NumPy 1.16.6, pandas 0.24.2 and scikit-learn 0.20.4. Jupyter Notebook 5.7.16 and its Python 2 kernel were present. Full notebooks were not executed. Python 2 and these legacy dependencies are unsupported; use the image in an isolated environment.
+
+The optimization smoke test was run from each dataset’s `code` directory using `DTools`, a synthetic eight-row dataframe, `setFeatures`, `setDistortion`, `optimize` and `computeMarginals`. The COMPAS and Adult implementations require different `dlist` formats.
+
+Two unrelated containers remained running at the final status check: `tml-ipmix-f574e3` and `tml-protopnet-5ccce4`.
+
+### Final Dockerfile
+
+```dockerfile
+FROM python:2.7-slim
+
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive MPLBACKEND=Agg
+
+RUN (apt-get update || (sed -i \
+    -e 's|http://deb.debian.org/debian|http://archive.debian.org/debian|' \
+    -e 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' \
+    -e '/-updates/d' /etc/apt/sources.list && \
+    apt-get -o Acquire::Check-Valid-Until=false update)) && \
+    apt-get install -y --no-install-recommends \
+    build-essential gfortran libblas-dev liblapack-dev swig && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+RUN pip install --upgrade 'pip==20.3.4' 'setuptools<45' 'wheel<0.38' && \
+    pip install \
+    'numpy==1.16.6' 'scipy==1.2.3' 'pandas==0.24.2' \
+    'scikit-learn==0.20.4' 'matplotlib==2.2.5' \
+    'seaborn==0.9.1' 'tqdm==4.64.1' \
+    'python-dateutil==2.8.2' 'Send2Trash==1.8.0' \
+    'notebook==5.7.16' && \
+    pip install \
+    'ecos==2.0.7.post1' 'scs==2.1.2' \
+    'CVXcanon==0.0.23.4' 'cvxpy==0.4.11'
+
+COPY . /workspace
+
+RUN ln -s DTools3.py Adult/code/DTools.py && \
+    ln -s DTools2.py compas/code/DTools.py
+
+CMD ["bash"]
+```

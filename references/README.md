@@ -177,7 +177,7 @@ It checks:
 2. Python major.minor and the torch / torchvision versions match the reference image (`+cpu` / `+cuNNN` suffixes ignored).
 3. The same `smoke.py` passes in the pipeline's image, without network.
 
-Results: `runs/eval/results.md` and `runs/eval/results.json`.
+Results: `runs/eval/results.md` and `runs/eval/results.json`. `uv run python -m scripts.save_results` keeps them here, one file per model: `results-<date>-<model>.md` (the template rows and that model's rows) and `results-<date>-<model>-packages.csv`, with the run logs in `results-<date>/`.
 
 The smoke scripts assume the repository is at `/workspace` (`/workspace/uap` for UAP, which imports itself as the package `uap`) and, for FFB, that the scripts are in `/workspace/src`. The DeepLIFT smoke test finds the repository at `/workspace` or `/workspace/deeplift`, and uses an installed `deeplift` package if there is one, else that code.
 The Optimized Pre-Processing, ProtoPNet and Spectral Signatures smoke tests look for the repository's files in the current directory, `/app` (the reference image), `/workspace` and similar places, then search the file system, so any layout works. The Optimized Pre-Processing test runs under Python 2 and 3, so a Python 3 image fails with a clear message. The Spectral Signatures test fails with a clear message on TensorFlow 2.
