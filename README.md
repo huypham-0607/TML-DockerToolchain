@@ -153,7 +153,7 @@ All four toolchains are implemented and connected to the agent in `src/agent.py`
 | Toolchain | Package | State |
 | --- | --- | --- |
 | Repository inspection | `src/repo/` | Sections A to D, combined by `inspect.py` |
-| Dockerization | `src/docker/` | One `python:<ver>-slim` template (`generate.py`): PyTorch from the PyTorch index (CPU or CUDA build), `+cuNNN` pins, matched torchvision / torchaudio, packages imported but not declared, duplicate pins removed, OS packages for `tkinter`, `WANDB_MODE=disabled` for wandb, a package layout for repositories that import themselves. A `docker build` wrapper (`build.py`). |
+| Dockerization | `src/docker/` | One `python:<ver>-slim` template (`generate.py`): PyTorch from the PyTorch index (CPU or CUDA build), `+cuNNN` pins, matched torchvision / torchaudio, packages imported but not declared, duplicate pins removed, OS packages for `tkinter`, `WANDB_MODE=disabled` for wandb, a package layout for repositories that import themselves, TensorFlow 1.15 (Python 3.7) for code that uses `tf.contrib`, `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` for `torch.load` calls with torch 2.6 or later, and the Debian archive for Python 2.7 / 3.5 / 3.6 images. A `docker build` wrapper (`build.py`). |
 | Container lifecycle | `src/lifecycle/` | Provision, status, logs, diagnosis with hints, stop, destroy |
 | Container execution | `src/execution/` | `docker exec` with structured results and a timeout |
 
@@ -267,6 +267,7 @@ Repositories that pin no version get the newest PyTorch, and work. To use the CP
    uv run python -m scripts.evaluate                 # template step only: no LLM, no API key
    uv run python -m scripts.evaluate --agent ffb     # the full agent on one repository (about 2 minutes)
    uv run python -m scripts.evaluate --agent --model qwen3.6:27b ffb   # the same tools, another LLM
+   uv run python -m scripts.evaluate --jobs 3 ffb uap deeplift         # 3 repositories at the same time
    ```
 
 For each repository, `scripts/evaluate.py` clones it at the pinned commit (`references/repos.txt`), lets the pipeline build an image, and reports:
@@ -279,6 +280,8 @@ For each repository, `scripts/evaluate.py` clones it at the pinned commit (`refe
 | Smoke test | The reference `smoke.py` passes in the pipeline's image. |
 
 The table is saved to `runs/eval/results.md` and `runs/eval/results.json`, and the package comparison, one line per package, to `runs/eval/packages.csv` (for a spreadsheet). Each run adds or replaces one row per repository, mode and model, and keeps the other rows, so repositories and models can be run one at a time (`--fresh` starts over). `--skip-build` scores the image that an earlier run built, without running the pipeline again. The agent's transcript is saved to `runs/eval/<name>-agent-<model>.log`.
+
+**Several at a time.** `--jobs N` evaluates N repositories at the same time, in one process. Each one's output goes to `runs/eval/logs/<name>-template.out` (or `-agent-<model>.out`), and the terminal shows one line per finished repository. In agent mode, the runs share one model and its rate limiter, so the provider's limit holds in total (RCAC: 20 requests a minute). Each smoke test gets an equal share of the CPU threads, so parallel tests do not slow each other down. Two runs for two models can go in two terminals: a lock keeps both runs' rows in `results.json`. Do not run two models on the same repository at the same time: both tag their image `tml/<name>:latest`.
 
 **Other agents.** `--model` drives the same tools with another LLM (it sets `LLM_MODEL`), and `--provider openai` or `--provider anthropic` with OpenAI or Claude instead of RCAC (it sets `LLM_PROVIDER`; needs `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`). Each model gets its own rows, labelled for example `agent (qwen3.6:27b)`, so the table compares models. RCAC lists the models your key can use at `https://genai.rcac.purdue.edu/api/models`.
 

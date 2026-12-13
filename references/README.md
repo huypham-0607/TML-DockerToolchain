@@ -168,6 +168,7 @@ Compare outcomes, not Dockerfile text: two different Dockerfiles can both be cor
 references/run.sh all                              # the reference images, once
 uv run python -m scripts.evaluate                  # the pipeline's template step (no LLM)
 uv run python -m scripts.evaluate --agent ffb      # the full agent on one repository
+uv run python -m scripts.evaluate --jobs 3         # 3 repositories at the same time, a log for each
 ```
 
 It checks:
