@@ -387,3 +387,107 @@ class TestResolvedFrameworkVersions(GenerateCase):
         self.assertEqual(pins, ["protobuf<3.20"])           # h5py 3 works from TF 2.4; no keras table entry
         pins, _ = generate.tensorflow_companions("1.14.0", {}, ["keras"], ["2.0", "2.2.4", "2.3.1"])
         self.assertEqual(pins[-1], "keras==2.3.1")           # the newest documented version in range
+
+
+class TestTensorFlowContrib(GenerateCase):
+    """Spectral Signatures: `import tensorflow.contrib.slim`, no version anywhere. Unpinned, pip installed
+    TensorFlow 2.22 on Python 3.10, which has no tf.contrib."""
+
+    SPECTRAL = {
+        "train.py": "import numpy as np\nimport tensorflow as tf\nimport tensorflow.contrib.slim as slim\nimport tqdm\n",
+        "resnet.py": "import tensorflow as tf\n",
+    }
+
+    def install_line(self, text):
+        return next(x for x in text.splitlines() if '"tensorflow' in x)
+
+    def test_tf_contrib_means_the_last_tensorflow_1(self):
+        text, _, notes = self.gen("spectral", self.SPECTRAL)
+        self.assertIn("FROM python:3.7-slim", text)            # TensorFlow 1.15 supports Python 3.5-3.7
+        self.assertEqual(self.install_line(text), 'RUN pip install "tensorflow==1.15.5" "protobuf<3.20" "h5py<3"')
+        guess = next(x for x in text.splitlines() if x.startswith("RUN for p in"))
+        self.assertNotIn(" tensorflow ", f" {guess.split(';')[0]} ")
+        self.assertTrue(any(n.startswith("tensorflow==1.15.5:") and "train.py" in n for n in notes))
+
+    def test_every_form_of_contrib_counts(self):
+        for name, code in (("attr", "import tensorflow as tf\nnet = tf.contrib.layers.flatten(x)\n"),
+                           ("fromimport", "from tensorflow import contrib\n"),
+                           ("frommodule", "from tensorflow.contrib import slim\n")):
+            text, _, _ = self.gen(name, {"a.py": code})
+            self.assertIn('"tensorflow==1.15.5"', text, name)
+
+    def test_documented_version_wins(self):
+        text, _, _ = self.gen("doc", {**self.SPECTRAL, "README.md": "Tested with tensorflow 1.14.0\n"})
+        self.assertIn('"tensorflow==1.14.0"', text)
+
+    def test_tensorflow_2_code_is_left_alone(self):
+        text, _, _ = self.gen("tf2code", {"a.py": "import tensorflow as tf\ns = tf.compat.v1.Session()\n"})
+        self.assertNotIn("tensorflow==", text)
+        self.assertIn("FROM python:3.10-slim", text)
+
+
+class TestTorchLoadWeightsOnly(GenerateCase):
+    """ProtoPNet: torch.save(model), then torch.load(path). Unpinned, pip installed torch 2.14, whose
+    torch.load loads only weights by default (since 2.6), so run_pruning.py failed."""
+
+    LOAD = "import torch\nmodel = torch.load('model.pth')\n"
+    ENV = "ENV TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1"
+
+    def test_unpinned_torch_gets_the_old_default(self):
+        text, _, notes = self.gen("protopnet", {"run_pruning.py": self.LOAD})
+        lines = text.splitlines()
+        self.assertIn(self.ENV, lines)
+        # after the installs (their cached layers stay valid), before the repository
+        torch_line = next(i for i, x in enumerate(lines) if '"torch"' in x)
+        self.assertLess(torch_line, lines.index(self.ENV))
+        self.assertLess(lines.index(self.ENV), lines.index("COPY . /workspace"))
+        self.assertTrue(any(n.startswith("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1") and "run_pruning.py:2" in n for n in notes))
+
+    def test_torch_from_2_6_gets_it(self):
+        text, _, _ = self.gen("new", {"requirements.txt": "torch==2.6.0\n", "a.py": self.LOAD})
+        self.assertIn(self.ENV, text)
+
+    def test_old_torch_does_not(self):
+        text, _, _ = self.gen("old", {"requirements.txt": "torch==1.13.1\n", "a.py": self.LOAD})
+        self.assertNotIn(self.ENV, text)
+
+    def test_explicit_weights_only_does_not(self):
+        text, _, _ = self.gen("explicit", {"a.py": "import torch\nm = torch.load('m.pth', weights_only=False)\n"})
+        self.assertNotIn(self.ENV, text)
+
+    def test_no_torch_load_does_not(self):
+        text, _, _ = self.gen("noload", {"a.py": "import torch\ntorch.save(model, 'm.pth')\n"})
+        self.assertNotIn(self.ENV, text)
+
+
+class TestArchivedDebian(GenerateCase):
+    """Optimized Pre-Processing: Python 2 code, so python:2.7-slim, which is Debian 10 (buster). Its
+    package sources moved to archive.debian.org, and `apt-get update` failed with 404."""
+
+    def test_python_2_falls_back_to_the_archive(self):
+        text, _, notes = self.gen("py2", {"DTools.py": "print 'hello'\n"})
+        self.assertIn("FROM python:2.7-slim", text)
+        apt = next(x for x in text.splitlines() if "apt-get update" in x)
+        self.assertTrue(apt.startswith("RUN (apt-get update || (sed -i "), apt)
+        self.assertIn("http://archive.debian.org/debian", apt)
+        self.assertIn("apt-get -o Acquire::Check-Valid-Until=false update)) && apt-get install", apt)
+        self.assertTrue(any("archive.debian.org" in n for n in notes))
+
+    def test_current_python_keeps_plain_apt(self):
+        text, _, notes = self.gen("py3", {"a.py": "import numpy\n"})
+        self.assertIn("RUN apt-get update && apt-get install", text)
+        self.assertNotIn("archive.debian.org", text)
+        self.assertFalse(any("archive.debian.org" in n for n in notes))
+
+    def test_the_sed_rewrites_every_debian_source(self):
+        import subprocess
+        sources = ("deb http://deb.debian.org/debian buster main\n"
+                   "deb http://security.debian.org/debian-security buster/updates main\n"
+                   "deb http://deb.debian.org/debian buster-updates main\n"
+                   "deb http://deb.debian.org/debian-security bullseye-security main\n")
+        path = self.tmp / "sources.list"
+        path.write_text(sources)
+        subprocess.run(["sh", "-c", generate.ARCHIVE_SOURCES_SED.replace("/etc/apt/sources.list", str(path))], check=True)
+        self.assertEqual(path.read_text(), "deb http://archive.debian.org/debian buster main\n"
+                                           "deb http://archive.debian.org/debian-security buster/updates main\n"
+                                           "deb http://archive.debian.org/debian-security bullseye-security main\n")

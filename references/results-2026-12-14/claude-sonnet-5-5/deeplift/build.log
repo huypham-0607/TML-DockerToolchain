@@ -1,0 +1,842 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 780B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.7-slim
+#2 DONE 0.2s
+
+#3 [1/8] FROM docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+#3 resolve docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b 0.0s done
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [2/8] RUN apt-get update && apt-get install -y --no-install-recommends build-essential git     && rm -rf /var/lib/apt/lists/*
+#5 1.176 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#5 1.310 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#5 1.311 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#5 2.421 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#5 3.480 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#5 4.370 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [392 kB]
+#5 5.028 Fetched 9430 kB in 4s (2316 kB/s)
+#5 5.028 Reading package lists...
+#5 5.982 Reading package lists...#5 ...
+
+#6 [internal] load build context
+#6 transferring context: 11.96MB 0.5s done
+#6 DONE 0.5s
+
+#5 [2/8] RUN apt-get update && apt-get install -y --no-install-recommends build-essential git     && rm -rf /var/lib/apt/lists/*
+#5 5.982 Reading package lists...
+#5 6.746 Building dependency tree...
+#5 6.902 Reading state information...
+#5 7.087 The following additional packages will be installed:
+#5 7.087   binutils binutils-common binutils-x86-64-linux-gnu bzip2 cpp cpp-12 dpkg
+#5 7.088   dpkg-dev g++ g++-12 gcc gcc-12 gcc-12-base git-man libasan8 libatomic1
+#5 7.088   libbinutils libbrotli1 libc-bin libc-dev-bin libc6 libc6-dev libcc1-0
+#5 7.088   libcrypt-dev libctf-nobfd0 libctf0 libcurl3-gnutls libdpkg-perl
+#5 7.088   liberror-perl libgcc-12-dev libgcc-s1 libgdbm-compat4 libgomp1 libgprofng0
+#5 7.088   libisl23 libitm1 libjansson4 libldap-2.5-0 liblsan0 liblzma5 libmpc3
+#5 7.088   libmpfr6 libnghttp2-14 libnsl-dev libperl5.36 libpsl5 libquadmath0 librtmp1
+#5 7.088   libsasl2-2 libsasl2-modules-db libssh2-1 libstdc++-12-dev libstdc++6
+#5 7.088   libtirpc-dev libtsan2 libubsan1 linux-libc-dev make patch perl perl-base
+#5 7.088   perl-modules-5.36 rpcsvc-proto xz-utils
+#5 7.089 Suggested packages:
+#5 7.089   binutils-doc bzip2-doc cpp-doc gcc-12-locales cpp-12-doc debsig-verify
+#5 7.089   debian-keyring g++-multilib g++-12-multilib gcc-12-doc gcc-multilib
+#5 7.089   manpages-dev autoconf automake libtool flex bison gdb gcc-doc
+#5 7.089   gcc-12-multilib gettext-base git-daemon-run | git-daemon-sysvinit git-doc
+#5 7.089   git-email git-gui gitk gitweb git-cvs git-mediawiki git-svn glibc-doc
+#5 7.089   libc-l10n locales libnss-nis libnss-nisplus gnupg | sq | sqop
+#5 7.089   | pgpainless-cli sensible-utils bzr libstdc++-12-doc make-doc ed
+#5 7.089   diffutils-doc perl-doc libterm-readline-gnu-perl
+#5 7.089   | libterm-readline-perl-perl libtap-harness-archive-perl
+#5 7.089 Recommended packages:
+#5 7.089   fakeroot gnupg | sq | sqop | pgpainless-cli libalgorithm-merge-perl less
+#5 7.089   ssh-client manpages manpages-dev libc-devtools libfile-fcntllock-perl
+#5 7.089   liblocale-gettext-perl libldap-common publicsuffix libsasl2-modules
+#5 7.365 The following NEW packages will be installed:
+#5 7.365   binutils binutils-common binutils-x86-64-linux-gnu build-essential bzip2 cpp
+#5 7.365   cpp-12 dpkg-dev g++ g++-12 gcc gcc-12 git git-man libasan8 libatomic1
+#5 7.365   libbinutils libbrotli1 libc-dev-bin libc6-dev libcc1-0 libcrypt-dev
+#5 7.365   libctf-nobfd0 libctf0 libcurl3-gnutls libdpkg-perl liberror-perl
+#5 7.365   libgcc-12-dev libgdbm-compat4 libgomp1 libgprofng0 libisl23 libitm1
+#5 7.365   libjansson4 libldap-2.5-0 liblsan0 libmpc3 libmpfr6 libnghttp2-14 libnsl-dev
+#5 7.365   libperl5.36 libpsl5 libquadmath0 librtmp1 libsasl2-2 libsasl2-modules-db
+#5 7.365   libssh2-1 libstdc++-12-dev libtirpc-dev libtsan2 libubsan1 linux-libc-dev
+#5 7.365   make patch perl perl-modules-5.36 rpcsvc-proto xz-utils
+#5 7.365 The following packages will be upgraded:
+#5 7.366   dpkg gcc-12-base libc-bin libc6 libgcc-s1 liblzma5 libstdc++6 perl-base
+#5 7.616 8 upgraded, 58 newly installed, 0 to remove and 50 not upgraded.
+#5 7.616 Need to get 92.1 MB of archives.
+#5 7.616 After this operation, 366 MB of additional disk space will be used.
+#5 7.616 Get:1 http://deb.debian.org/debian bookworm/main amd64 dpkg amd64 1.21.23 [1568 kB]
+#5 8.003 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-base amd64 5.36.0-7+deb12u4 [1610 kB]
+#5 8.143 Get:3 http://deb.debian.org/debian bookworm/main amd64 gcc-12-base amd64 12.2.0-14+deb12u1 [37.6 kB]
+#5 8.154 Get:4 http://deb.debian.org/debian bookworm/main amd64 libgcc-s1 amd64 12.2.0-14+deb12u1 [49.9 kB]
+#5 8.158 Get:5 http://deb.debian.org/debian bookworm/main amd64 libstdc++6 amd64 12.2.0-14+deb12u1 [613 kB]
+#5 8.224 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 libc6 amd64 2.36-9+deb12u15 [2757 kB]
+#5 8.454 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 libc-bin amd64 2.36-9+deb12u15 [610 kB]
+#5 8.488 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+#5 8.700 Get:9 http://deb.debian.org/debian bookworm/main amd64 libgdbm-compat4 amd64 1.23-3 [48.2 kB]
+#5 8.703 Get:10 http://deb.debian.org/debian-security bookworm-security/main amd64 libperl5.36 amd64 5.36.0-7+deb12u4 [4208 kB]
+#5 9.191 Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 perl amd64 5.36.0-7+deb12u4 [239 kB]
+#5 9.193 Get:12 http://deb.debian.org/debian-security bookworm-security/main amd64 liblzma5 amd64 5.4.1-1+deb12u2 [206 kB]
+#5 9.194 Get:13 http://deb.debian.org/debian bookworm/main amd64 bzip2 amd64 1.0.8-5+b1 [49.8 kB]
+#5 9.194 Get:14 http://deb.debian.org/debian-security bookworm-security/main amd64 xz-utils amd64 5.4.1-1+deb12u2 [471 kB]
+#5 9.202 Get:15 http://deb.debian.org/debian bookworm/main amd64 binutils-common amd64 2.40-2 [2487 kB]
+#5 9.294 Get:16 http://deb.debian.org/debian bookworm/main amd64 libbinutils amd64 2.40-2 [572 kB]
+#5 9.340 Get:17 http://deb.debian.org/debian bookworm/main amd64 libctf-nobfd0 amd64 2.40-2 [153 kB]
+#5 9.350 Get:18 http://deb.debian.org/debian bookworm/main amd64 libctf0 amd64 2.40-2 [89.8 kB]
+#5 9.352 Get:19 http://deb.debian.org/debian bookworm/main amd64 libgprofng0 amd64 2.40-2 [812 kB]
+#5 9.427 Get:20 http://deb.debian.org/debian bookworm/main amd64 libjansson4 amd64 2.14-2 [40.8 kB]
+#5 9.427 Get:21 http://deb.debian.org/debian bookworm/main amd64 binutils-x86-64-linux-gnu amd64 2.40-2 [2246 kB]
+#5 9.589 Get:22 http://deb.debian.org/debian bookworm/main amd64 binutils amd64 2.40-2 [65.0 kB]
+#5 9.593 Get:23 http://deb.debian.org/debian-security bookworm-security/main amd64 libc-dev-bin amd64 2.36-9+deb12u15 [48.4 kB]
+#5 9.597 Get:24 http://deb.debian.org/debian-security bookworm-security/main amd64 linux-libc-dev amd64 6.1.194-1 [2551 kB]
+#5 9.797 Get:25 http://deb.debian.org/debian bookworm/main amd64 libcrypt-dev amd64 1:4.4.33-2 [118 kB]
+#5 9.800 Get:26 http://deb.debian.org/debian bookworm/main amd64 libtirpc-dev amd64 1.3.3+ds-1 [191 kB]
+#5 9.813 Get:27 http://deb.debian.org/debian bookworm/main amd64 libnsl-dev amd64 1.3.0-2 [66.4 kB]
+#5 9.846 Get:28 http://deb.debian.org/debian bookworm/main amd64 rpcsvc-proto amd64 1.4.3-1 [63.3 kB]
+#5 9.871 Get:29 http://deb.debian.org/debian-security bookworm-security/main amd64 libc6-dev amd64 2.36-9+deb12u15 [1904 kB]
+#5 9.945 Get:30 http://deb.debian.org/debian bookworm/main amd64 libisl23 amd64 0.25-1.1 [683 kB]
+#5 9.996 Get:31 http://deb.debian.org/debian bookworm/main amd64 libmpfr6 amd64 4.2.0-1 [701 kB]
+#5 10.05 Get:32 http://deb.debian.org/debian bookworm/main amd64 libmpc3 amd64 1.3.1-1 [51.5 kB]
+#5 10.05 Get:33 http://deb.debian.org/debian bookworm/main amd64 cpp-12 amd64 12.2.0-14+deb12u1 [9768 kB]
+#5 10.76 Get:34 http://deb.debian.org/debian bookworm/main amd64 cpp amd64 4:12.2.0-3 [6836 B]
+#5 10.76 Get:35 http://deb.debian.org/debian bookworm/main amd64 libcc1-0 amd64 12.2.0-14+deb12u1 [41.7 kB]
+#5 10.76 Get:36 http://deb.debian.org/debian bookworm/main amd64 libgomp1 amd64 12.2.0-14+deb12u1 [116 kB]
+#5 10.76 Get:37 http://deb.debian.org/debian bookworm/main amd64 libitm1 amd64 12.2.0-14+deb12u1 [26.1 kB]
+#5 10.77 Get:38 http://deb.debian.org/debian bookworm/main amd64 libatomic1 amd64 12.2.0-14+deb12u1 [9376 B]
+#5 10.77 Get:39 http://deb.debian.org/debian bookworm/main amd64 libasan8 amd64 12.2.0-14+deb12u1 [2193 kB]
+#5 10.95 Get:40 http://deb.debian.org/debian bookworm/main amd64 liblsan0 amd64 12.2.0-14+deb12u1 [969 kB]
+#5 11.02 Get:41 http://deb.debian.org/debian bookworm/main amd64 libtsan2 amd64 12.2.0-14+deb12u1 [2197 kB]
+#5 11.21 Get:42 http://deb.debian.org/debian bookworm/main amd64 libubsan1 amd64 12.2.0-14+deb12u1 [883 kB]
+#5 11.27 Get:43 http://deb.debian.org/debian bookworm/main amd64 libquadmath0 amd64 12.2.0-14+deb12u1 [145 kB]
+#5 11.28 Get:44 http://deb.debian.org/debian bookworm/main amd64 libgcc-12-dev amd64 12.2.0-14+deb12u1 [2437 kB]
+#5 11.50 Get:45 http://deb.debian.org/debian bookworm/main amd64 gcc-12 amd64 12.2.0-14+deb12u1 [19.3 MB]
+#5 13.77 Get:46 http://deb.debian.org/debian bookworm/main amd64 gcc amd64 4:12.2.0-3 [5216 B]
+#5 13.78 Get:47 http://deb.debian.org/debian bookworm/main amd64 libstdc++-12-dev amd64 12.2.0-14+deb12u1 [2047 kB]
+#5 13.99 Get:48 http://deb.debian.org/debian bookworm/main amd64 g++-12 amd64 12.2.0-14+deb12u1 [10.7 MB]
+#5 15.45 Get:49 http://deb.debian.org/debian bookworm/main amd64 g++ amd64 4:12.2.0-3 [1356 B]
+#5 15.45 Get:50 http://deb.debian.org/debian bookworm/main amd64 make amd64 4.3-4.1 [396 kB]
+#5 15.50 Get:51 http://deb.debian.org/debian bookworm/main amd64 libdpkg-perl all 1.21.23 [604 kB]
+#5 15.50 Get:52 http://deb.debian.org/debian-security bookworm-security/main amd64 patch amd64 2.7.6-7+deb12u1 [123 kB]
+#5 15.50 Get:53 http://deb.debian.org/debian bookworm/main amd64 dpkg-dev all 1.21.23 [1354 kB]
+#5 15.59 Get:54 http://deb.debian.org/debian bookworm/main amd64 build-essential amd64 12.9 [7704 B]
+#5 15.59 Get:55 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#5 15.59 Get:56 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#5 15.59 Get:57 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#5 15.63 Get:58 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#5 15.64 Get:59 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#5 15.66 Get:60 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#5 15.71 Get:61 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#5 15.72 Get:62 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#5 15.80 Get:63 http://deb.debian.org/debian bookworm/main amd64 libcurl3-gnutls amd64 7.88.1-10+deb12u15 [386 kB]
+#5 15.84 Get:64 http://deb.debian.org/debian bookworm/main amd64 liberror-perl all 0.17029-2 [29.0 kB]
+#5 15.85 Get:65 http://deb.debian.org/debian bookworm/main amd64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+#5 15.97 Get:66 http://deb.debian.org/debian bookworm/main amd64 git amd64 1:2.39.5-0+deb12u3 [7264 kB]
+#5 17.10 debconf: delaying package configuration, since apt-utils is not installed
+#5 17.22 Fetched 92.1 MB in 9s (10.0 MB/s)
+#5 17.48 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6705 files and directories currently installed.)
+#5 17.49 Preparing to unpack .../dpkg_1.21.23_amd64.deb ...
+#5 17.54 Unpacking dpkg (1.21.23) over (1.21.22) ...
+#5 17.88 Setting up dpkg (1.21.23) ...
+#5 18.99 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6705 files and directories currently installed.)
+#5 19.00 Preparing to unpack .../perl-base_5.36.0-7+deb12u4_amd64.deb ...
+#5 19.28 Unpacking perl-base (5.36.0-7+deb12u4) over (5.36.0-7) ...
+#5 22.98 Setting up perl-base (5.36.0-7+deb12u4) ...
+#5 23.44 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6706 files and directories currently installed.)
+#5 23.45 Preparing to unpack .../gcc-12-base_12.2.0-14+deb12u1_amd64.deb ...
+#5 23.46 Unpacking gcc-12-base:amd64 (12.2.0-14+deb12u1) over (12.2.0-14) ...
+#5 23.72 Setting up gcc-12-base:amd64 (12.2.0-14+deb12u1) ...
+#5 23.98 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6706 files and directories currently installed.)
+#5 23.99 Preparing to unpack .../libgcc-s1_12.2.0-14+deb12u1_amd64.deb ...
+#5 24.01 Unpacking libgcc-s1:amd64 (12.2.0-14+deb12u1) over (12.2.0-14) ...
+#5 24.35 Setting up libgcc-s1:amd64 (12.2.0-14+deb12u1) ...
+#5 24.69 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6706 files and directories currently installed.)
+#5 24.70 Preparing to unpack .../libstdc++6_12.2.0-14+deb12u1_amd64.deb ...
+#5 25.12 Unpacking libstdc++6:amd64 (12.2.0-14+deb12u1) over (12.2.0-14) ...
+#5 25.58 Setting up libstdc++6:amd64 (12.2.0-14+deb12u1) ...
+#5 26.10 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6706 files and directories currently installed.)
+#5 26.11 Preparing to unpack .../libc6_2.36-9+deb12u15_amd64.deb ...
+#5 27.23 Unpacking libc6:amd64 (2.36-9+deb12u15) over (2.36-9+deb12u1) ...
+#5 30.03 Setting up libc6:amd64 (2.36-9+deb12u15) ...
+#5 32.46 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6706 files and directories currently installed.)
+#5 32.46 Preparing to unpack .../libc-bin_2.36-9+deb12u15_amd64.deb ...
+#5 32.48 Unpacking libc-bin (2.36-9+deb12u15) over (2.36-9+deb12u1) ...
+#5 32.98 Setting up libc-bin (2.36-9+deb12u15) ...
+#5 33.51 Selecting previously unselected package perl-modules-5.36.
+#5 33.51 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6706 files and directories currently installed.)
+#5 33.52 Preparing to unpack .../perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+#5 33.52 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#5 34.27 Selecting previously unselected package libgdbm-compat4:amd64.
+#5 34.27 Preparing to unpack .../libgdbm-compat4_1.23-3_amd64.deb ...
+#5 34.30 Unpacking libgdbm-compat4:amd64 (1.23-3) ...
+#5 34.58 Selecting previously unselected package libperl5.36:amd64.
+#5 34.58 Preparing to unpack .../libperl5.36_5.36.0-7+deb12u4_amd64.deb ...
+#5 34.59 Unpacking libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#5 35.43 Selecting previously unselected package perl.
+#5 35.43 Preparing to unpack .../perl_5.36.0-7+deb12u4_amd64.deb ...
+#5 35.55 Unpacking perl (5.36.0-7+deb12u4) ...
+#5 35.88 Preparing to unpack .../liblzma5_5.4.1-1+deb12u2_amd64.deb ...
+#5 35.91 Unpacking liblzma5:amd64 (5.4.1-1+deb12u2) over (5.4.1-0.2) ...
+#5 36.16 Setting up liblzma5:amd64 (5.4.1-1+deb12u2) ...
+#5 36.42 Selecting previously unselected package bzip2.
+#5 36.42 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8704 files and directories currently installed.)
+#5 36.43 Preparing to unpack .../00-bzip2_1.0.8-5+b1_amd64.deb ...
+#5 36.44 Unpacking bzip2 (1.0.8-5+b1) ...
+#5 36.74 Selecting previously unselected package xz-utils.
+#5 36.74 Preparing to unpack .../01-xz-utils_5.4.1-1+deb12u2_amd64.deb ...
+#5 36.75 Unpacking xz-utils (5.4.1-1+deb12u2) ...
+#5 37.24 Selecting previously unselected package binutils-common:amd64.
+#5 37.24 Preparing to unpack .../02-binutils-common_2.40-2_amd64.deb ...
+#5 37.27 Unpacking binutils-common:amd64 (2.40-2) ...
+#5 37.71 Selecting previously unselected package libbinutils:amd64.
+#5 37.71 Preparing to unpack .../03-libbinutils_2.40-2_amd64.deb ...
+#5 37.72 Unpacking libbinutils:amd64 (2.40-2) ...
+#5 38.16 Selecting previously unselected package libctf-nobfd0:amd64.
+#5 38.16 Preparing to unpack .../04-libctf-nobfd0_2.40-2_amd64.deb ...
+#5 38.17 Unpacking libctf-nobfd0:amd64 (2.40-2) ...
+#5 38.80 Selecting previously unselected package libctf0:amd64.
+#5 38.80 Preparing to unpack .../05-libctf0_2.40-2_amd64.deb ...
+#5 38.81 Unpacking libctf0:amd64 (2.40-2) ...
+#5 39.08 Selecting previously unselected package libgprofng0:amd64.
+#5 39.08 Preparing to unpack .../06-libgprofng0_2.40-2_amd64.deb ...
+#5 39.13 Unpacking libgprofng0:amd64 (2.40-2) ...
+#5 39.75 Selecting previously unselected package libjansson4:amd64.
+#5 39.75 Preparing to unpack .../07-libjansson4_2.14-2_amd64.deb ...
+#5 39.75 Unpacking libjansson4:amd64 (2.14-2) ...
+#5 40.13 Selecting previously unselected package binutils-x86-64-linux-gnu.
+#5 40.13 Preparing to unpack .../08-binutils-x86-64-linux-gnu_2.40-2_amd64.deb ...
+#5 40.15 Unpacking binutils-x86-64-linux-gnu (2.40-2) ...
+#5 40.80 Selecting previously unselected package binutils.
+#5 40.80 Preparing to unpack .../09-binutils_2.40-2_amd64.deb ...
+#5 40.80 Unpacking binutils (2.40-2) ...
+#5 41.52 Selecting previously unselected package libc-dev-bin.
+#5 41.52 Preparing to unpack .../10-libc-dev-bin_2.36-9+deb12u15_amd64.deb ...
+#5 41.67 Unpacking libc-dev-bin (2.36-9+deb12u15) ...
+#5 42.04 Selecting previously unselected package linux-libc-dev:amd64.
+#5 42.04 Preparing to unpack .../11-linux-libc-dev_6.1.194-1_amd64.deb ...
+#5 42.05 Unpacking linux-libc-dev:amd64 (6.1.194-1) ...
+#5 42.61 Selecting previously unselected package libcrypt-dev:amd64.
+#5 42.61 Preparing to unpack .../12-libcrypt-dev_1%3a4.4.33-2_amd64.deb ...
+#5 42.75 Unpacking libcrypt-dev:amd64 (1:4.4.33-2) ...
+#5 43.14 Selecting previously unselected package libtirpc-dev:amd64.
+#5 43.14 Preparing to unpack .../13-libtirpc-dev_1.3.3+ds-1_amd64.deb ...
+#5 43.16 Unpacking libtirpc-dev:amd64 (1.3.3+ds-1) ...
+#5 43.63 Selecting previously unselected package libnsl-dev:amd64.
+#5 43.63 Preparing to unpack .../14-libnsl-dev_1.3.0-2_amd64.deb ...
+#5 43.64 Unpacking libnsl-dev:amd64 (1.3.0-2) ...
+#5 43.86 Selecting previously unselected package rpcsvc-proto.
+#5 43.87 Preparing to unpack .../15-rpcsvc-proto_1.4.3-1_amd64.deb ...
+#5 43.87 Unpacking rpcsvc-proto (1.4.3-1) ...
+#5 44.31 Selecting previously unselected package libc6-dev:amd64.
+#5 44.31 Preparing to unpack .../16-libc6-dev_2.36-9+deb12u15_amd64.deb ...
+#5 44.31 Unpacking libc6-dev:amd64 (2.36-9+deb12u15) ...
+#5 44.96 Selecting previously unselected package libisl23:amd64.
+#5 44.96 Preparing to unpack .../17-libisl23_0.25-1.1_amd64.deb ...
+#5 44.97 Unpacking libisl23:amd64 (0.25-1.1) ...
+#5 45.52 Selecting previously unselected package libmpfr6:amd64.
+#5 45.52 Preparing to unpack .../18-libmpfr6_4.2.0-1_amd64.deb ...
+#5 45.52 Unpacking libmpfr6:amd64 (4.2.0-1) ...
+#5 45.97 Selecting previously unselected package libmpc3:amd64.
+#5 45.98 Preparing to unpack .../19-libmpc3_1.3.1-1_amd64.deb ...
+#5 45.99 Unpacking libmpc3:amd64 (1.3.1-1) ...
+#5 46.39 Selecting previously unselected package cpp-12.
+#5 46.39 Preparing to unpack .../20-cpp-12_12.2.0-14+deb12u1_amd64.deb ...
+#5 46.39 Unpacking cpp-12 (12.2.0-14+deb12u1) ...
+#5 47.91 Selecting previously unselected package cpp.
+#5 47.91 Preparing to unpack .../21-cpp_4%3a12.2.0-3_amd64.deb ...
+#5 47.91 Unpacking cpp (4:12.2.0-3) ...
+#5 48.26 Selecting previously unselected package libcc1-0:amd64.
+#5 48.26 Preparing to unpack .../22-libcc1-0_12.2.0-14+deb12u1_amd64.deb ...
+#5 48.27 Unpacking libcc1-0:amd64 (12.2.0-14+deb12u1) ...
+#5 48.85 Selecting previously unselected package libgomp1:amd64.
+#5 48.85 Preparing to unpack .../23-libgomp1_12.2.0-14+deb12u1_amd64.deb ...
+#5 48.86 Unpacking libgomp1:amd64 (12.2.0-14+deb12u1) ...
+#5 49.19 Selecting previously unselected package libitm1:amd64.
+#5 49.20 Preparing to unpack .../24-libitm1_12.2.0-14+deb12u1_amd64.deb ...
+#5 49.21 Unpacking libitm1:amd64 (12.2.0-14+deb12u1) ...
+#5 49.48 Selecting previously unselected package libatomic1:amd64.
+#5 49.48 Preparing to unpack .../25-libatomic1_12.2.0-14+deb12u1_amd64.deb ...
+#5 49.49 Unpacking libatomic1:amd64 (12.2.0-14+deb12u1) ...
+#5 49.89 Selecting previously unselected package libasan8:amd64.
+#5 49.89 Preparing to unpack .../26-libasan8_12.2.0-14+deb12u1_amd64.deb ...
+#5 49.90 Unpacking libasan8:amd64 (12.2.0-14+deb12u1) ...
+#5 50.54 Selecting previously unselected package liblsan0:amd64.
+#5 50.54 Preparing to unpack .../27-liblsan0_12.2.0-14+deb12u1_amd64.deb ...
+#5 50.55 Unpacking liblsan0:amd64 (12.2.0-14+deb12u1) ...
+#5 51.06 Selecting previously unselected package libtsan2:amd64.
+#5 51.06 Preparing to unpack .../28-libtsan2_12.2.0-14+deb12u1_amd64.deb ...
+#5 51.07 Unpacking libtsan2:amd64 (12.2.0-14+deb12u1) ...
+#5 51.60 Selecting previously unselected package libubsan1:amd64.
+#5 51.60 Preparing to unpack .../29-libubsan1_12.2.0-14+deb12u1_amd64.deb ...
+#5 51.61 Unpacking libubsan1:amd64 (12.2.0-14+deb12u1) ...
+#5 52.25 Selecting previously unselected package libquadmath0:amd64.
+#5 52.25 Preparing to unpack .../30-libquadmath0_12.2.0-14+deb12u1_amd64.deb ...
+#5 52.26 Unpacking libquadmath0:amd64 (12.2.0-14+deb12u1) ...
+#5 52.66 Selecting previously unselected package libgcc-12-dev:amd64.
+#5 52.66 Preparing to unpack .../31-libgcc-12-dev_12.2.0-14+deb12u1_amd64.deb ...
+#5 52.69 Unpacking libgcc-12-dev:amd64 (12.2.0-14+deb12u1) ...
+#5 53.25 Selecting previously unselected package gcc-12.
+#5 53.25 Preparing to unpack .../32-gcc-12_12.2.0-14+deb12u1_amd64.deb ...
+#5 53.26 Unpacking gcc-12 (12.2.0-14+deb12u1) ...
+#5 55.13 Selecting previously unselected package gcc.
+#5 55.13 Preparing to unpack .../33-gcc_4%3a12.2.0-3_amd64.deb ...
+#5 55.15 Unpacking gcc (4:12.2.0-3) ...
+#5 55.70 Selecting previously unselected package libstdc++-12-dev:amd64.
+#5 55.70 Preparing to unpack .../34-libstdc++-12-dev_12.2.0-14+deb12u1_amd64.deb ...
+#5 55.71 Unpacking libstdc++-12-dev:amd64 (12.2.0-14+deb12u1) ...
+#5 57.07 Selecting previously unselected package g++-12.
+#5 57.08 Preparing to unpack .../35-g++-12_12.2.0-14+deb12u1_amd64.deb ...
+#5 57.10 Unpacking g++-12 (12.2.0-14+deb12u1) ...
+#5 58.15 Selecting previously unselected package g++.
+#5 58.15 Preparing to unpack .../36-g++_4%3a12.2.0-3_amd64.deb ...
+#5 58.15 Unpacking g++ (4:12.2.0-3) ...
+#5 58.59 Selecting previously unselected package make.
+#5 58.59 Preparing to unpack .../37-make_4.3-4.1_amd64.deb ...
+#5 58.64 Unpacking make (4.3-4.1) ...
+#5 59.09 Selecting previously unselected package libdpkg-perl.
+#5 59.09 Preparing to unpack .../38-libdpkg-perl_1.21.23_all.deb ...
+#5 59.09 Unpacking libdpkg-perl (1.21.23) ...
+#5 59.54 Selecting previously unselected package patch.
+#5 59.54 Preparing to unpack .../39-patch_2.7.6-7+deb12u1_amd64.deb ...
+#5 59.54 Unpacking patch (2.7.6-7+deb12u1) ...
+#5 59.90 Selecting previously unselected package dpkg-dev.
+#5 59.90 Preparing to unpack .../40-dpkg-dev_1.21.23_all.deb ...
+#5 59.91 Unpacking dpkg-dev (1.21.23) ...
+#5 60.52 Selecting previously unselected package build-essential.
+#5 60.52 Preparing to unpack .../41-build-essential_12.9_amd64.deb ...
+#5 60.54 Unpacking build-essential (12.9) ...
+#5 60.81 Selecting previously unselected package libbrotli1:amd64.
+#5 60.81 Preparing to unpack .../42-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#5 60.82 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#5 61.28 Selecting previously unselected package libsasl2-modules-db:amd64.
+#5 61.29 Preparing to unpack .../43-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#5 61.30 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#5 61.82 Selecting previously unselected package libsasl2-2:amd64.
+#5 61.82 Preparing to unpack .../44-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#5 61.89 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#5 62.24 Selecting previously unselected package libldap-2.5-0:amd64.
+#5 62.24 Preparing to unpack .../45-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#5 62.25 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#5 62.50 Selecting previously unselected package libnghttp2-14:amd64.
+#5 62.50 Preparing to unpack .../46-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#5 62.51 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#5 63.09 Selecting previously unselected package libpsl5:amd64.
+#5 63.09 Preparing to unpack .../47-libpsl5_0.21.2-1_amd64.deb ...
+#5 63.11 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#5 63.39 Selecting previously unselected package librtmp1:amd64.
+#5 63.39 Preparing to unpack .../48-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#5 63.40 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#5 63.94 Selecting previously unselected package libssh2-1:amd64.
+#5 63.94 Preparing to unpack .../49-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#5 63.97 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#5 64.31 Selecting previously unselected package libcurl3-gnutls:amd64.
+#5 64.31 Preparing to unpack .../50-libcurl3-gnutls_7.88.1-10+deb12u15_amd64.deb ...
+#5 64.31 Unpacking libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+#5 64.89 Selecting previously unselected package liberror-perl.
+#5 64.90 Preparing to unpack .../51-liberror-perl_0.17029-2_all.deb ...
+#5 64.94 Unpacking liberror-perl (0.17029-2) ...
+#5 65.51 Selecting previously unselected package git-man.
+#5 65.51 Preparing to unpack .../52-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+#5 65.53 Unpacking git-man (1:2.39.5-0+deb12u3) ...
+#5 66.13 Selecting previously unselected package git.
+#5 66.14 Preparing to unpack .../53-git_1%3a2.39.5-0+deb12u3_amd64.deb ...
+#5 66.34 Unpacking git (1:2.39.5-0+deb12u3) ...
+#5 67.34 Setting up libpsl5:amd64 (0.21.2-1) ...
+#5 67.36 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#5 67.37 Setting up binutils-common:amd64 (2.40-2) ...
+#5 67.48 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#5 67.51 Setting up linux-libc-dev:amd64 (6.1.194-1) ...
+#5 67.52 Setting up libctf-nobfd0:amd64 (2.40-2) ...
+#5 67.53 Setting up libgomp1:amd64 (12.2.0-14+deb12u1) ...
+#5 67.53 Setting up bzip2 (1.0.8-5+b1) ...
+#5 67.56 Setting up libjansson4:amd64 (2.14-2) ...
+#5 67.59 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#5 67.59 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#5 67.62 Setting up libtirpc-dev:amd64 (1.3.3+ds-1) ...
+#5 67.64 Setting up rpcsvc-proto (1.4.3-1) ...
+#5 67.69 Setting up make (4.3-4.1) ...
+#5 68.12 Setting up libmpfr6:amd64 (4.2.0-1) ...
+#5 68.18 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#5 68.18 Setting up xz-utils (5.4.1-1+deb12u2) ...
+#5 68.36 update-alternatives: using /usr/bin/xz to provide /usr/bin/lzma (lzma) in auto mode
+#5 68.37 update-alternatives: warning: skip creation of /usr/share/man/man1/lzma.1.gz because associated file /usr/share/man/man1/xz.1.gz (of link group lzma) doesn't exist
+#5 68.37 update-alternatives: warning: skip creation of /usr/share/man/man1/unlzma.1.gz because associated file /usr/share/man/man1/unxz.1.gz (of link group lzma) doesn't exist
+#5 68.37 update-alternatives: warning: skip creation of /usr/share/man/man1/lzcat.1.gz because associated file /usr/share/man/man1/xzcat.1.gz (of link group lzma) doesn't exist
+#5 68.37 update-alternatives: warning: skip creation of /usr/share/man/man1/lzmore.1.gz because associated file /usr/share/man/man1/xzmore.1.gz (of link group lzma) doesn't exist
+#5 68.37 update-alternatives: warning: skip creation of /usr/share/man/man1/lzless.1.gz because associated file /usr/share/man/man1/xzless.1.gz (of link group lzma) doesn't exist
+#5 68.37 update-alternatives: warning: skip creation of /usr/share/man/man1/lzdiff.1.gz because associated file /usr/share/man/man1/xzdiff.1.gz (of link group lzma) doesn't exist
+#5 68.37 update-alternatives: warning: skip creation of /usr/share/man/man1/lzcmp.1.gz because associated file /usr/share/man/man1/xzcmp.1.gz (of link group lzma) doesn't exist
+#5 68.37 update-alternatives: warning: skip creation of /usr/share/man/man1/lzgrep.1.gz because associated file /usr/share/man/man1/xzgrep.1.gz (of link group lzma) doesn't exist
+#5 68.37 update-alternatives: warning: skip creation of /usr/share/man/man1/lzegrep.1.gz because associated file /usr/share/man/man1/xzegrep.1.gz (of link group lzma) doesn't exist
+#5 68.37 update-alternatives: warning: skip creation of /usr/share/man/man1/lzfgrep.1.gz because associated file /usr/share/man/man1/xzfgrep.1.gz (of link group lzma) doesn't exist
+#5 68.41 Setting up libquadmath0:amd64 (12.2.0-14+deb12u1) ...
+#5 68.43 Setting up libmpc3:amd64 (1.3.1-1) ...
+#5 68.44 Setting up libatomic1:amd64 (12.2.0-14+deb12u1) ...
+#5 68.46 Setting up patch (2.7.6-7+deb12u1) ...
+#5 68.47 Setting up libgdbm-compat4:amd64 (1.23-3) ...
+#5 68.48 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#5 68.50 Setting up libubsan1:amd64 (12.2.0-14+deb12u1) ...
+#5 68.52 Setting up libnsl-dev:amd64 (1.3.0-2) ...
+#5 68.55 Setting up libcrypt-dev:amd64 (1:4.4.33-2) ...
+#5 68.68 Setting up libasan8:amd64 (12.2.0-14+deb12u1) ...
+#5 68.69 Setting up git-man (1:2.39.5-0+deb12u3) ...
+#5 68.70 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#5 68.72 Setting up libtsan2:amd64 (12.2.0-14+deb12u1) ...
+#5 68.75 Setting up libbinutils:amd64 (2.40-2) ...
+#5 68.77 Setting up libisl23:amd64 (0.25-1.1) ...
+#5 68.78 Setting up libc-dev-bin (2.36-9+deb12u15) ...
+#5 68.80 Setting up libcc1-0:amd64 (12.2.0-14+deb12u1) ...
+#5 68.84 Setting up libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#5 68.92 Setting up liblsan0:amd64 (12.2.0-14+deb12u1) ...
+#5 68.93 Setting up libitm1:amd64 (12.2.0-14+deb12u1) ...
+#5 68.94 Setting up libctf0:amd64 (2.40-2) ...
+#5 68.95 Setting up cpp-12 (12.2.0-14+deb12u1) ...
+#5 68.97 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#5 68.97 Setting up perl (5.36.0-7+deb12u4) ...
+#5 69.34 Setting up libgprofng0:amd64 (2.40-2) ...
+#5 69.37 Setting up libgcc-12-dev:amd64 (12.2.0-14+deb12u1) ...
+#5 69.39 Setting up libdpkg-perl (1.21.23) ...
+#5 69.42 Setting up cpp (4:12.2.0-3) ...
+#5 69.56 Setting up libc6-dev:amd64 (2.36-9+deb12u15) ...
+#5 69.58 Setting up binutils-x86-64-linux-gnu (2.40-2) ...
+#5 69.60 Setting up libstdc++-12-dev:amd64 (12.2.0-14+deb12u1) ...
+#5 69.61 Setting up libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+#5 69.64 Setting up binutils (2.40-2) ...
+#5 69.69 Setting up dpkg-dev (1.21.23) ...
+#5 69.80 Setting up liberror-perl (0.17029-2) ...
+#5 69.84 Setting up gcc-12 (12.2.0-14+deb12u1) ...
+#5 69.86 Setting up git (1:2.39.5-0+deb12u3) ...
+#5 70.15 Setting up g++-12 (12.2.0-14+deb12u1) ...
+#5 70.17 Setting up gcc (4:12.2.0-3) ...
+#5 70.35 Setting up g++ (4:12.2.0-3) ...
+#5 70.53 update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+#5 70.57 Setting up build-essential (12.9) ...
+#5 70.60 Processing triggers for libc-bin (2.36-9+deb12u15) ...
+#5 DONE 71.2s
+
+#7 [3/8] WORKDIR /workspace
+#7 DONE 0.1s
+
+#8 [4/8] RUN pip install "setuptools<70"
+#8 3.924 Requirement already satisfied: setuptools<70 in /usr/local/lib/python3.7/site-packages (57.5.0)
+#8 3.972 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 4.490 
+#8 4.490 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#8 4.490 [notice] To update, run: pip install --upgrade pip
+#8 DONE 4.8s
+
+#9 [ 5/10] RUN pip install "tensorflow==1.14.0" "protobuf<3.20" "h5py<3" "keras==2.2.4"
+#9 2.125 Collecting tensorflow==1.14.0
+#9 2.319   Downloading tensorflow-1.14.0-cp37-cp37m-manylinux1_x86_64.whl (109.3 MB)
+#9 13.96      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 109.3/109.3 MB 17.9 MB/s eta 0:00:00
+#9 15.47 Collecting protobuf<3.20
+#9 15.57   Downloading protobuf-3.19.6-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.1 MB)
+#9 15.69      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 9.7 MB/s eta 0:00:00
+#9 15.93 Collecting h5py<3
+#9 15.96   Downloading h5py-2.10.0-cp37-cp37m-manylinux1_x86_64.whl (2.9 MB)
+#9 16.17      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 13.9 MB/s eta 0:00:00
+#9 16.32 Collecting keras==2.2.4
+#9 16.34   Downloading Keras-2.2.4-py2.py3-none-any.whl (312 kB)
+#9 16.36      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 312.5/312.5 kB 19.3 MB/s eta 0:00:00
+#9 16.50 Collecting tensorboard<1.15.0,>=1.14.0
+#9 16.52   Downloading tensorboard-1.14.0-py3-none-any.whl (3.1 MB)
+#9 16.72      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 16.3 MB/s eta 0:00:00
+#9 18.81 Collecting wrapt>=1.11.1
+#9 18.85   Downloading wrapt-1.16.0-cp37-cp37m-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (77 kB)
+#9 18.87      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.5/77.5 kB 169.0 MB/s eta 0:00:00
+#9 18.90 Collecting keras-preprocessing>=1.0.5
+#9 18.95   Downloading Keras_Preprocessing-1.1.2-py2.py3-none-any.whl (42 kB)
+#9 18.99      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.6/42.6 kB 89.4 MB/s eta 0:00:00
+#9 19.07 Collecting absl-py>=0.7.0
+#9 19.11   Downloading absl_py-2.1.0-py3-none-any.whl (133 kB)
+#9 19.14      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.7/133.7 kB 105.0 MB/s eta 0:00:00
+#9 19.25 Collecting google-pasta>=0.1.6
+#9 19.27   Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+#9 19.28      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.5/57.5 kB 150.8 MB/s eta 0:00:00
+#9 19.29 Requirement already satisfied: wheel>=0.26 in /usr/local/lib/python3.7/site-packages (from tensorflow==1.14.0) (0.41.2)
+#9 19.38 Collecting termcolor>=1.1.0
+#9 19.41   Downloading termcolor-2.3.0-py3-none-any.whl (6.9 kB)
+#9 19.50 Collecting gast>=0.2.0
+#9 19.52   Downloading gast-0.7.0-py3-none-any.whl (22 kB)
+#9 19.56 Collecting astor>=0.6.0
+#9 19.58   Downloading astor-0.8.1-py2.py3-none-any.whl (27 kB)
+#9 22.88 Collecting grpcio>=1.8.6
+#9 22.95   Downloading grpcio-1.62.3-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.6 MB)
+#9 23.69      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 7.5 MB/s eta 0:00:00
+#9 24.03 Collecting keras-applications>=1.0.6
+#9 24.28   Downloading Keras_Applications-1.0.8-py3-none-any.whl (50 kB)
+#9 24.29      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.7/50.7 kB 37.0 MB/s eta 0:00:00
+#9 26.00 Collecting numpy<2.0,>=1.14.5
+#9 26.06   Downloading numpy-1.21.6-cp37-cp37m-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (15.7 MB)
+#9 28.58      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 5.8 MB/s eta 0:00:00
+#9 28.79 Collecting tensorflow-estimator<1.15.0rc0,>=1.14.0rc0
+#9 28.85   Downloading tensorflow_estimator-1.14.0-py2.py3-none-any.whl (488 kB)
+#9 28.94      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 488.5/488.5 kB 5.4 MB/s eta 0:00:00
+#9 29.05 Collecting six>=1.10.0
+#9 29.13   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#9 29.45 Collecting pyyaml
+#9 29.54   Downloading PyYAML-6.0.1-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (670 kB)
+#9 29.60      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 670.1/670.1 kB 10.5 MB/s eta 0:00:00
+#9 30.45 Collecting scipy>=0.14
+#9 30.51   Downloading scipy-1.7.3-cp37-cp37m-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (38.1 MB)
+#9 33.85      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.1/38.1 MB 9.8 MB/s eta 0:00:00
+#9 34.64 Collecting markdown>=2.6.8
+#9 34.72   Downloading Markdown-3.4.4-py3-none-any.whl (94 kB)
+#9 34.72      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.2/94.2 kB 159.4 MB/s eta 0:00:00
+#9 34.73 Requirement already satisfied: setuptools>=41.0.0 in /usr/local/lib/python3.7/site-packages (from tensorboard<1.15.0,>=1.14.0->tensorflow==1.14.0) (57.5.0)
+#9 35.04 Collecting werkzeug>=0.11.15
+#9 35.15   Downloading Werkzeug-2.2.3-py3-none-any.whl (233 kB)
+#9 35.17      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 233.6/233.6 kB 56.9 MB/s eta 0:00:00
+#9 35.46 Collecting importlib-metadata>=4.4
+#9 35.56   Downloading importlib_metadata-6.7.0-py3-none-any.whl (22 kB)
+#9 35.94 Collecting MarkupSafe>=2.1.1
+#9 35.96   Downloading MarkupSafe-2.1.5-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (25 kB)
+#9 36.08 Collecting zipp>=0.5
+#9 36.10   Downloading zipp-3.15.0-py3-none-any.whl (6.8 kB)
+#9 36.22 Collecting typing-extensions>=3.6.4
+#9 36.25   Downloading typing_extensions-4.7.1-py3-none-any.whl (33 kB)
+#9 37.12 Installing collected packages: tensorflow-estimator, zipp, wrapt, typing-extensions, termcolor, six, pyyaml, protobuf, numpy, MarkupSafe, grpcio, gast, astor, absl-py, werkzeug, scipy, keras-preprocessing, importlib-metadata, h5py, google-pasta, markdown, keras-applications, tensorboard, keras, tensorflow
+#9 61.03 Successfully installed MarkupSafe-2.1.5 absl-py-2.1.0 astor-0.8.1 gast-0.7.0 google-pasta-0.2.0 grpcio-1.62.3 h5py-2.10.0 importlib-metadata-6.7.0 keras-2.2.4 keras-applications-1.0.8 keras-preprocessing-1.1.2 markdown-3.4.4 numpy-1.21.6 protobuf-3.19.6 pyyaml-6.0.1 scipy-1.7.3 six-1.17.0 tensorboard-1.14.0 tensorflow-1.14.0 tensorflow-estimator-1.14.0 termcolor-2.3.0 typing-extensions-4.7.1 werkzeug-2.2.3 wrapt-1.16.0 zipp-3.15.0
+#9 61.04 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 61.46 
+#9 61.46 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#9 61.46 [notice] To update, run: pip install --upgrade pip
+#9 DONE 62.9s
+
+#10 [ 6/10] RUN pip freeze | grep -iE '^(tensorflow|protobuf|h5py|keras)==' > /tmp/framework-constraints.txt
+#10 DONE 2.7s
+
+#11 [ 7/10] RUN for p in matplotlib nose simdna PyYAML pytest; do pip install "$p" -c /tmp/framework-constraints.txt || echo "could not install $p (guessed from imports)"; done
+#11 3.362 Collecting matplotlib
+#11 3.518   Downloading matplotlib-3.5.3-cp37-cp37m-manylinux_2_5_x86_64.manylinux1_x86_64.whl (11.2 MB)
+#11 4.084      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.2/11.2 MB 23.8 MB/s eta 0:00:00
+#11 5.077 Collecting pillow>=6.2.0
+#11 5.100   Downloading Pillow-9.5.0-cp37-cp37m-manylinux_2_28_x86_64.whl (3.4 MB)
+#11 5.241      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 25.5 MB/s eta 0:00:00
+#11 6.103 Collecting fonttools>=4.22.0
+#11 6.128   Downloading fonttools-4.38.0-py3-none-any.whl (965 kB)
+#11 6.197      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 965.4/965.4 kB 15.1 MB/s eta 0:00:00
+#11 6.315 Collecting cycler>=0.10
+#11 6.338   Downloading cycler-0.11.0-py3-none-any.whl (6.4 kB)
+#11 7.076 Collecting kiwisolver>=1.0.1
+#11 7.125   Downloading kiwisolver-1.4.5-cp37-cp37m-manylinux_2_5_x86_64.manylinux1_x86_64.whl (1.1 MB)
+#11 7.174      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 27.6 MB/s eta 0:00:00
+#11 7.275 Collecting pyparsing>=2.2.1
+#11 7.301   Downloading pyparsing-3.1.4-py3-none-any.whl (104 kB)
+#11 7.309      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 104.1/104.1 kB 195.5 MB/s eta 0:00:00
+#11 7.378 Collecting python-dateutil>=2.7
+#11 7.396   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#11 7.400      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 123.7 MB/s eta 0:00:00
+#11 7.408 Requirement already satisfied: numpy>=1.17 in /usr/local/lib/python3.7/site-packages (from matplotlib) (1.21.6)
+#11 7.500 Collecting packaging>=20.0
+#11 7.525   Downloading packaging-24.0-py3-none-any.whl (53 kB)
+#11 7.533      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.5/53.5 kB 139.9 MB/s eta 0:00:00
+#11 7.605 Requirement already satisfied: typing-extensions in /usr/local/lib/python3.7/site-packages (from kiwisolver>=1.0.1->matplotlib) (4.7.1)
+#11 7.664 Requirement already satisfied: six>=1.6 in /usr/local/lib/python3.7/site-packages (from python-dateutil>=2.7->matplotlib) (1.17.0)
+#11 7.718 Collecting tzdata
+#11 7.734   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#11 7.749      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 37.2 MB/s eta 0:00:00
+#11 8.194 Installing collected packages: tzdata, pyparsing, pillow, packaging, kiwisolver, fonttools, cycler, python-dateutil, matplotlib
+#11 12.27 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#11 12.27 Successfully installed cycler-0.11.0 fonttools-4.38.0 kiwisolver-1.4.5 matplotlib-3.5.3 packaging-24.0 pillow-9.5.0 pyparsing-3.1.4 python-dateutil-3.0.0 tzdata-2026.6
+#11 12.45 
+#11 12.45 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#11 12.45 [notice] To update, run: pip install --upgrade pip
+#11 13.72 Collecting nose
+#11 13.82   Downloading nose-1.3.7-py3-none-any.whl (154 kB)
+#11 13.85      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 154.7/154.7 kB 8.5 MB/s eta 0:00:00
+#11 14.20 Installing collected packages: nose
+#11 14.40 Successfully installed nose-1.3.7
+#11 14.40 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#11 14.64 
+#11 14.64 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#11 14.64 [notice] To update, run: pip install --upgrade pip
+#11 16.56 Collecting simdna
+#11 16.71   Downloading simdna-0.4.3.2.tar.gz (634 kB)
+#11 16.78      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 634.7/634.7 kB 10.7 MB/s eta 0:00:00
+#11 16.81   Preparing metadata (setup.py): started
+#11 18.15   Preparing metadata (setup.py): finished with status 'done'
+#11 18.16 Requirement already satisfied: numpy>=1.9 in /usr/local/lib/python3.7/site-packages (from simdna) (1.21.6)
+#11 18.16 Requirement already satisfied: matplotlib in /usr/local/lib/python3.7/site-packages (from simdna) (3.5.3)
+#11 18.16 Requirement already satisfied: scipy in /usr/local/lib/python3.7/site-packages (from simdna) (1.7.3)
+#11 18.17 Requirement already satisfied: cycler>=0.10 in /usr/local/lib/python3.7/site-packages (from matplotlib->simdna) (0.11.0)
+#11 18.17 Requirement already satisfied: pillow>=6.2.0 in /usr/local/lib/python3.7/site-packages (from matplotlib->simdna) (9.5.0)
+#11 18.17 Requirement already satisfied: python-dateutil>=2.7 in /usr/local/lib/python3.7/site-packages (from matplotlib->simdna) (3.0.0)
+#11 18.18 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.7/site-packages (from matplotlib->simdna) (24.0)
+#11 18.18 Requirement already satisfied: pyparsing>=2.2.1 in /usr/local/lib/python3.7/site-packages (from matplotlib->simdna) (3.1.4)
+#11 18.18 Requirement already satisfied: fonttools>=4.22.0 in /usr/local/lib/python3.7/site-packages (from matplotlib->simdna) (4.38.0)
+#11 18.18 Requirement already satisfied: kiwisolver>=1.0.1 in /usr/local/lib/python3.7/site-packages (from matplotlib->simdna) (1.4.5)
+#11 18.26 Requirement already satisfied: typing-extensions in /usr/local/lib/python3.7/site-packages (from kiwisolver>=1.0.1->matplotlib->simdna) (4.7.1)
+#11 18.28 Requirement already satisfied: six>=1.6 in /usr/local/lib/python3.7/site-packages (from python-dateutil>=2.7->matplotlib->simdna) (1.17.0)
+#11 18.28 Requirement already satisfied: tzdata in /usr/local/lib/python3.7/site-packages (from python-dateutil>=2.7->matplotlib->simdna) (2026.6)
+#11 18.29 Building wheels for collected packages: simdna
+#11 18.29   Building wheel for simdna (setup.py): started
+#11 18.90   Building wheel for simdna (setup.py): finished with status 'done'
+#11 18.90   Created wheel for simdna: filename=simdna-0.4.3.2-py3-none-any.whl size=639683 sha256=df897a205cc9d23fa1a1db4aa222be89580dbdde9b579e5613bb3a02c7248576
+#11 18.91   Stored in directory: /tmp/pip-ephem-wheel-cache-eb79bt9r/wheels/3c/da/38/03cb6289a25b98519de15bb9322b5bf33b1426c1bf6106ab62
+#11 18.91 Successfully built simdna
+#11 19.05 Installing collected packages: simdna
+#11 19.18 Successfully installed simdna-0.4.3.2
+#11 19.18 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#11 19.35 
+#11 19.35 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#11 19.35 [notice] To update, run: pip install --upgrade pip
+#11 19.99 Requirement already satisfied: PyYAML in /usr/local/lib/python3.7/site-packages (6.0.1)
+#11 20.20 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#11 20.46 
+#11 20.46 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#11 20.46 [notice] To update, run: pip install --upgrade pip
+#11 21.44 Collecting pytest
+#11 21.51   Downloading pytest-7.4.4-py3-none-any.whl (325 kB)
+#11 21.59      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.3/325.3 kB 4.5 MB/s eta 0:00:00
+#11 21.62 Requirement already satisfied: importlib-metadata>=0.12 in /usr/local/lib/python3.7/site-packages (from pytest) (6.7.0)
+#11 21.66 Collecting pluggy<2.0,>=0.12
+#11 21.67   Downloading pluggy-1.2.0-py3-none-any.whl (17 kB)
+#11 21.70 Collecting iniconfig
+#11 21.71   Downloading iniconfig-2.0.0-py3-none-any.whl (5.9 kB)
+#11 21.75 Collecting exceptiongroup>=1.0.0rc8
+#11 21.76   Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+#11 21.86 Collecting tomli>=1.0.0
+#11 21.87   Downloading tomli-2.0.1-py3-none-any.whl (12 kB)
+#11 21.87 Requirement already satisfied: packaging in /usr/local/lib/python3.7/site-packages (from pytest) (24.0)
+#11 21.88 Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.7/site-packages (from exceptiongroup>=1.0.0rc8->pytest) (4.7.1)
+#11 21.91 Requirement already satisfied: zipp>=0.5 in /usr/local/lib/python3.7/site-packages (from importlib-metadata>=0.12->pytest) (3.15.0)
+#11 22.13 Installing collected packages: tomli, iniconfig, exceptiongroup, pluggy, pytest
+#11 22.42 Successfully installed exceptiongroup-1.3.2 iniconfig-2.0.0 pluggy-1.2.0 pytest-7.4.4 tomli-2.0.1
+#11 22.42 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#11 22.62 
+#11 22.62 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#11 22.62 [notice] To update, run: pip install --upgrade pip
+#11 DONE 22.8s
+
+#12 [ 8/10] COPY . /workspace/deeplift
+#12 DONE 0.1s
+
+#13 [ 9/10] WORKDIR /workspace/deeplift
+#13 DONE 0.0s
+
+#14 [10/10] RUN pip install -e .
+#14 1.019 Obtaining file:///workspace/deeplift
+#14 1.024   Preparing metadata (setup.py): started
+#14 2.572   Preparing metadata (setup.py): finished with status 'done'
+#14 2.581 Requirement already satisfied: numpy>=1.9 in /usr/local/lib/python3.7/site-packages (from deeplift==0.6.13.0) (1.21.6)
+#14 2.941 Installing collected packages: deeplift
+#14 2.941   Attempting uninstall: deeplift
+#14 2.942     Found existing installation: deeplift 0.6.12.0
+#14 2.943     Can't uninstall 'deeplift'. No files were found to uninstall.
+#14 2.945   Running setup.py develop for deeplift
+#14 3.982 Successfully installed deeplift-0.6.13.0
+#14 3.982 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#14 4.436 
+#14 4.436 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#14 4.436 [notice] To update, run: pip install --upgrade pip
+#14 DONE 4.8s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 39.8s done
+#15 exporting manifest sha256:5e67a81f36514bcb1d30a03d6ceb59f4935ea40254d1140cc37ff0be94f53578
+#15 exporting manifest sha256:5e67a81f36514bcb1d30a03d6ceb59f4935ea40254d1140cc37ff0be94f53578 0.0s done
+#15 exporting config sha256:df0310c7fd523b7e4b71a6c04b94d74344e87625a2465cd4d921c8465fc889f3 0.0s done
+#15 exporting attestation manifest sha256:e76c0c2d3409dafcbe595df73abacc67a1b970d355ba8df135fcf57d535edbe9 0.0s done
+#15 exporting manifest list sha256:e620e0cb6c7bd0c2f05926c28a5b19633a3be7a4c6a2a76da9ad71ba2e32f434
+#15 exporting manifest list sha256:e620e0cb6c7bd0c2f05926c28a5b19633a3be7a4c6a2a76da9ad71ba2e32f434 0.0s done
+#15 naming to docker.io/tml/deeplift:latest done
+#15 DONE 40.1s

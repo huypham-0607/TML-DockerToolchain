@@ -14,7 +14,8 @@ For each repository in references/repos.txt:
      packages every installed package (pip list) against the reference image: same version,
               different version, missing from the pipeline's image, or extra in it;
   4. add the rows to runs/eval/results.json (one row per repository, mode and model: a new run
-     replaces that row and keeps the others) and write runs/eval/results.md from all rows.
+     replaces that row and keeps the others) and write runs/eval/results.md from all rows, each
+     repository's rows together (template first, then each model).
 
 Other agents: --model runs the same tools with another LLM (LLM_MODEL), and --provider with another
 provider (LLM_PROVIDER: rcac, openai or anthropic). Each model keeps its own rows, so the table compares them.
@@ -31,17 +32,30 @@ Usage:
     uv run python -m scripts.evaluate --skip-build ffb   # re-score the image built last time
     uv run python -m scripts.evaluate --clean            # remove the images it made at the end
     uv run python -m scripts.evaluate --fresh            # forget earlier results first
+    uv run python -m scripts.evaluate --jobs 3 ffb uap deeplift           # 3 at a time
+    uv run python -m scripts.evaluate --agent --jobs 3 ffb uap deeplift   # the same, full agent
+
+--jobs N runs N repositories at the same time, in one process: each one's output goes to
+runs/eval/logs/<name>-<template|agent-<model>>.out, the terminal shows one line per finished repository,
+and results.json is written once at the end. In agent mode the runs share one model and its rate limiter,
+so the provider's limit holds in total (RCAC: 20 requests a minute per user). Each smoke test gets
+<CPU threads> / N threads (OMP_NUM_THREADS), so parallel tests do not oversubscribe the CPU.
+Ctrl+C stops starting new repositories; the ones already running finish first.
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import os
 import re
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -50,6 +64,10 @@ REFERENCES = ROOT / "references"
 CLONES = REFERENCES / ".repos"
 OUT = ROOT / "runs" / "eval"
 SMOKE_TIMEOUT = 1800
+# CPU threads for each smoke test (OMP_NUM_THREADS and the BLAS equivalents); set by --jobs. None: the
+# image's default, all CPUs. Several tests that each use every CPU slow each other down more than N-fold.
+SMOKE_THREADS: int | None = None
+THREAD_VARS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")
 
 AGENT_PROMPT = ("Containerize the repository at {repo} so that its code can run. "
                 "At the end, show the final Dockerfile you used.")
@@ -185,9 +203,10 @@ def packages_cell(c: dict) -> str:
 
 def run_smoke(image: str, smoke: Path) -> tuple[bool, str]:
     """Pipes the reference smoke test into `image`, without network. (passed, last lines)."""
+    threads = [f"--env={v}={SMOKE_THREADS}" for v in THREAD_VARS] if SMOKE_THREADS else []
     try:
         with smoke.open() as script:
-            p = subprocess.run(["docker", "run", "--rm", "-i", "--network", "none", image, "python", "-"],
+            p = subprocess.run(["docker", "run", "--rm", "-i", "--network", "none", *threads, image, "python", "-"],
                                stdin=script, capture_output=True, text=True, timeout=SMOKE_TIMEOUT)
     except subprocess.TimeoutExpired:
         return False, f"timed out after {SMOKE_TIMEOUT}s"
@@ -295,6 +314,98 @@ def evaluate_one(name: str, url: str, commit: str, mode: str, skip_build: bool) 
     return result
 
 
+# ---------------------------------------------------------------- several at a time
+
+class _ThreadOutput(io.TextIOBase):
+    """Stands in for sys.stdout during --jobs: a worker thread that has a log file writes there, any other
+    thread to the real stdout."""
+
+    def __init__(self, real):
+        super().__init__()
+        self.real = real
+        self.local = threading.local()
+
+    def _target(self):
+        return getattr(self.local, "stream", None) or self.real
+
+    def writable(self) -> bool:
+        return True
+
+    def write(self, s: str) -> int:
+        return self._target().write(s)
+
+    def flush(self) -> None:
+        self._target().flush()
+
+
+def run_label(mode: str) -> str:
+    """The run's part of the log file names: template, or agent-<model> (as in the agent transcripts)."""
+    return "template" if mode == "template" else f"agent-{_slug(current_model())}"
+
+
+def evaluate_parallel(names: list[str], repos: dict, mode: str, skip_build: bool, jobs: int) -> list[Result]:
+    """evaluate_one for every name, `jobs` at a time, in threads: the work waits on docker and the LLM.
+    Returns the results in the order of `names`."""
+    global SMOKE_THREADS
+    logs = OUT / "logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    label = run_label(mode)
+    if mode == "agent":
+        # build the agent (and its one model and rate limiter) once, here, instead of in the first threads
+        with contextlib.suppress(Exception):   # a missing API key is reported per repository, as without --jobs
+            import src.agent  # noqa: F401
+    real, router = sys.stdout, _ThreadOutput(sys.stdout)
+    SMOKE_THREADS = max(1, (os.cpu_count() or 2) // jobs)
+
+    def one(name: str) -> Result:
+        with (logs / f"{name}-{label}.out").open("w") as log:
+            router.local.stream = log
+            try:
+                return evaluate_one(name, *repos[name], mode=mode, skip_build=skip_build)
+            except Exception as e:  # noqa: BLE001 - clone failures etc.: one repository must not stop the others
+                print(f"evaluation error: {type(e).__name__}: {e}")
+                return Result(name=name, mode=mode, model=current_model() if mode == "agent" else "",
+                              build_note=f"evaluation error: {type(e).__name__}: {e}"[:300])
+            finally:
+                router.local.stream = None
+
+    done: dict[str, Result] = {}
+    print(f"{len(names)} repositories, {jobs} at a time ({SMOKE_THREADS} CPU threads per smoke test); "
+          f"output in {logs}/<name>-{label}.out", flush=True)
+    sys.stdout = router
+    try:
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            futures = [pool.submit(one, n) for n in names]
+            try:
+                for future in as_completed(futures):
+                    r = future.result()
+                    done[r.name] = r
+                    smoke = "-" if r.smoke_passed is None else ("pass" if r.smoke_passed else "FAIL")
+                    print(f"finished {r.name}: {'built' if r.built else 'not built'}, smoke {smoke} "
+                          f"({r.seconds:.0f}s, {len(done)}/{len(names)})", file=real, flush=True)
+            except KeyboardInterrupt:
+                for f in futures:
+                    f.cancel()
+                print("stopping: no new repositories; waiting for the running ones", file=real, flush=True)
+                raise
+    finally:
+        sys.stdout = real
+        SMOKE_THREADS = None
+    return [done[n] for n in names]
+
+
+@contextlib.contextmanager
+def results_lock():
+    """Held while results.json is read, merged and written, so that two evaluate processes (two models in
+    two terminals) cannot drop each other's rows."""
+    import fcntl
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    with (OUT / ".results.lock").open("w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 # ---------------------------------------------------------------- report
 
 def report(results: list[Result]) -> str:
@@ -305,8 +416,7 @@ def report(results: list[Result]) -> str:
         note = r.build_note
         if r.smoke_passed is False and r.smoke_tail:
             note += "; smoke: " + r.smoke_tail.strip().splitlines()[-1][:120]
-        mode = f"{r.mode} ({r.model})" if r.model else r.mode
-        rows.append(f"| {r.name} | {mode} | {'✅' if r.built else '❌'} | "
+        rows.append(f"| {r.name} | {_run(r)} | {'✅' if r.built else '❌'} | "
                     f"{compare('python', r.versions, r.reference_versions)} | "
                     f"{compare('torch', r.versions, r.reference_versions)} | "
                     f"{compare('torchvision', r.versions, r.reference_versions)} | "
@@ -314,21 +424,39 @@ def report(results: list[Result]) -> str:
                     f"{note.replace('|', '/')} |")
     passed = sum(1 for r in results if r.smoke_passed)
     text = "\n".join(rows) + f"\n\n**{passed} of {len(results)}** pipeline images pass the reference smoke test.\n"
+    runs: dict[str, list[Result]] = {}
+    for r in results:
+        runs.setdefault(_run(r), []).append(r)
+    if len(runs) > 1:
+        text += "\nPer run: " + ", ".join(f"{run} {sum(1 for r in rs if r.smoke_passed)}/{len(rs)}"
+                                         for run, rs in runs.items()) + ".\n"
     text += ("\n✅ = same version as the hand-made reference. \"(ref X)\" = the pipeline installed another version "
              "than the reference; that is not a failure: the smoke test shows whether the code runs.\n")
-    details = [package_details(r) for r in results if r.packages.get("reference")]
+    details, shown = [], {}
+    for r in results:
+        if not r.packages.get("reference"):
+            continue
+        # an agent that kept the template's Dockerfile has the same packages: say so, and still list them
+        twin = next((label for label, (name, packages) in shown.items() if name == r.name and packages == r.packages), None)
+        details.append(package_details(r, f", the same packages as {twin}" if twin else ""))
+        if not twin:
+            shown[_label(r)] = (r.name, r.packages)
     if details:
         text += "\n## Package differences from the reference image\n\n" + "\n".join(details)
     return text
 
 
+def _run(r: Result) -> str:
+    return f"{r.mode} ({r.model})" if r.model else r.mode
+
+
 def _label(r: Result) -> str:
-    return f"{r.name} / {r.mode}" + (f" ({r.model})" if r.model else "")
+    return f"{r.name} / {_run(r)}"
 
 
-def package_details(r: Result) -> str:
+def package_details(r: Result, note: str = "") -> str:
     c = r.packages
-    lines = [f"**{_label(r)}**: {packages_cell(c)}"]
+    lines = [f"**{_label(r)}**: {packages_cell(c)}{note}"]
     if c["different"]:
         lines.append("- different version (pipeline vs reference): "
                      + ", ".join(f"{n} {g} vs {w}" for n, (g, w) in sorted(c["different"].items())))
@@ -376,7 +504,8 @@ def merge(new: list[Result], path: Path) -> list[Result]:
     replaced = {(r.name, r.mode, r.model) for r in new}
     kept = [r for r in old if (r.name, r.mode, r.model) not in replaced]
     order = {n: i for i, n in enumerate(read_repos())}
-    return sorted(kept + new, key=lambda r: (r.mode, r.model, order.get(r.name, 99)))
+    # one repository's rows together: the template first, then each model
+    return sorted(kept + new, key=lambda r: (order.get(r.name, 99), r.name, r.mode != "template", r.model))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -388,7 +517,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--fresh", action="store_true", help="forget the results of earlier runs")
     p.add_argument("--model", default="", help="agent mode: the LLM to use (sets LLM_MODEL), e.g. qwen3.6:27b")
     p.add_argument("--provider", default="", help="agent mode: rcac, openai or anthropic (sets LLM_PROVIDER)")
+    p.add_argument("--jobs", type=int, default=1,
+                   help="evaluate this many repositories at the same time (default 1); "
+                        "each one's output goes to runs/eval/logs/<name>-<mode>.out")
     args = p.parse_args(argv)
+    if args.jobs < 1:
+        p.error("--jobs must be 1 or more")
 
     repos = read_repos()
     names = args.names or list(repos)
@@ -408,15 +542,18 @@ def main(argv: list[str] | None = None) -> int:
               "and try again. Check with: docker version", file=sys.stderr)
         return 2
 
-    results = [evaluate_one(n, *repos[n], mode=mode, skip_build=args.skip_build) for n in names]
+    if args.jobs > 1 and len(names) > 1:
+        results = evaluate_parallel(names, repos, mode, args.skip_build, min(args.jobs, len(names)))
+    else:
+        results = [evaluate_one(n, *repos[n], mode=mode, skip_build=args.skip_build) for n in names]
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    rows = merge(results, Path("/nonexistent") if args.fresh else OUT / "results.json")
-    table = report(rows)
-    stamp = time.strftime("%Y-%m-%d %H:%M")
-    (OUT / "results.md").write_text(f"# Pipeline vs reference (updated {stamp})\n\n{table}")
-    (OUT / "results.json").write_text(json.dumps([asdict(r) for r in rows], indent=1))
-    (OUT / "packages.csv").write_text(packages_csv(rows))
+    with results_lock():
+        rows = merge(results, Path("/nonexistent") if args.fresh else OUT / "results.json")
+        table = report(rows)
+        stamp = time.strftime("%Y-%m-%d %H:%M")
+        (OUT / "results.md").write_text(f"# Pipeline vs reference (updated {stamp})\n\n{table}")
+        (OUT / "results.json").write_text(json.dumps([asdict(r) for r in rows], indent=1))
+        (OUT / "packages.csv").write_text(packages_csv(rows))
     print("\nthis run:\n" + report(results))
     if len(rows) > len(results):
         print("all results so far:\n" + table)

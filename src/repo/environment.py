@@ -96,6 +96,11 @@ CUDA_EXT_RE = re.compile(r"\bCUDAExtension\b|torch\.utils\.cpp_extension|\bnvcc\
 
 MAX_CODE_FILES = 3000
 
+# tf.contrib was removed in TensorFlow 2, so code that uses it needs TensorFlow 1. With no version
+# stated anywhere, the last 1.x release is the best guess (Spectral Signatures: `import
+# tensorflow.contrib.slim`). Documentation and config evidence weigh more and win when present.
+TF1_LAST = "1.15.5"
+
 
 @dataclass
 class Evidence:
@@ -142,6 +147,7 @@ class EnvironmentReport:
     imports: list[str] = field(default_factory=list)   # third-party top-level modules the code imports
     stdlib_imports: list[str] = field(default_factory=list)   # standard-library modules (some need OS packages: tkinter)
     self_package: str | None = None   # the code imports the repository itself under this name (UAP: `uap`)
+    torch_load_calls: list[str] = field(default_factory=list)   # file:line of torch.load(...) without weights_only=
 
     def summary(self) -> dict[str, str | None]:
         return {k: v.value for k, v in self.resolved.items()}
@@ -359,13 +365,33 @@ def _notebook_source(path: Path) -> str:
     return "\n".join(out)
 
 
-def _collect_code(root: Path) -> tuple[list[Evidence], set[str], GPUUsage]:
+def _uses_tf_contrib(node: ast.AST) -> bool:
+    """`import tensorflow.contrib.x`, `from tensorflow.contrib import x`, `from tensorflow import contrib`, `tf.contrib`."""
+    if isinstance(node, ast.Import):
+        return any(a.name.startswith("tensorflow.contrib") for a in node.names)
+    if isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+        return (node.module.startswith("tensorflow.contrib")
+                or (node.module == "tensorflow" and any(a.name == "contrib" for a in node.names)))
+    return (isinstance(node, ast.Attribute) and node.attr == "contrib"
+            and isinstance(node.value, ast.Name) and node.value.id in ("tf", "tensorflow"))
+
+
+def _is_torch_load_without_weights_only(node: ast.AST) -> bool:
+    """`torch.load(...)` that relies on the default for weights_only (True from torch 2.6)."""
+    return (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "load"
+            and isinstance(node.func.value, ast.Name) and node.func.value.id == "torch"
+            and not any(k.arg == "weights_only" for k in node.keywords))
+
+
+def _collect_code(root: Path) -> tuple[list[Evidence], set[str], GPUUsage, str | None, list[str]]:
     ev: list[Evidence] = []
     imported: set[str] = set()
     gpu = GPUUsage()
     min_py: tuple[str, str] | None = None  # (version, file)
     py2_files: list[str] = []
     unguarded: list[str] = []
+    tf_contrib: list[str] = []      # files that use tf.contrib
+    torch_loads: list[str] = []     # file:line of torch.load without weights_only=
     local: set[str] = {root.name, root.name.lower()}     # modules of the repository itself: file stems and directory names
 
     for path in _iter_code_files(root):
@@ -393,6 +419,10 @@ def _collect_code(root: Path) -> tuple[list[Evidence], set[str], GPUUsage]:
                     imported.update(a.name.split(".")[0] for a in node.names)
                 elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
                     imported.add(node.module.split(".")[0])
+                if _uses_tf_contrib(node) and rel not in tf_contrib:
+                    tf_contrib.append(rel)
+                elif _is_torch_load_without_weights_only(node):
+                    torch_loads.append(f"{rel}:{node.lineno}")
                 need = None
                 if type(node).__name__ == "Match":
                     need = "3.10"
@@ -423,9 +453,12 @@ def _collect_code(root: Path) -> tuple[list[Evidence], set[str], GPUUsage]:
     elif min_py:
         ev.append(Evidence("python", None, f">={min_py[0]}", min_py[1], "code",
                            f"syntax needs Python >= {min_py[0]}"))
+    if tf_contrib:
+        ev.append(Evidence("tensorflow", TF1_LAST, None, tf_contrib[0], "code",
+                           f"tf.contrib in {len(tf_contrib)} file(s): removed in TensorFlow 2, so the last 1.x release"))
     # `from uap.train.x import y` in a repository cloned as uap/ (or UAP/): it expects to be a package
     self_package = next((m for m in sorted(imported) if m.lower() == root.name.lower()), None)
-    return ev, imported - local, gpu, self_package
+    return ev, imported - local, gpu, self_package, torch_loads[:50]
 
 
 def _inferred(evidence: list[Evidence]) -> list[Evidence]:
@@ -521,7 +554,7 @@ def detect_environment(
             evidence += _from_base_image(image, df.path)
     evidence += _collect_config(root, deps)
     evidence += _collect_docs(root, docs)
-    code_ev, imported, gpu, self_package = _collect_code(root)
+    code_ev, imported, gpu, self_package, torch_loads = _collect_code(root)
     evidence += code_ev
     evidence += _inferred(evidence)
     for e in evidence:
@@ -559,7 +592,7 @@ def detect_environment(
 
     return EnvironmentReport(
         root=str(root), frameworks=frameworks, resolved=resolved, gpu=gpu, evidence=evidence, notes=notes,
-        imports=third_party, stdlib_imports=stdlib, self_package=self_package,
+        imports=third_party, stdlib_imports=stdlib, self_package=self_package, torch_load_calls=torch_loads,
     )
 
 

@@ -1,0 +1,54 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 740B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 0.1s
+
+#3 [ 1/10] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#3 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.25kB done
+#5 DONE 0.0s
+
+#6 [ 4/10] RUN pip install "setuptools<70"
+#6 CACHED
+
+#7 [ 2/10] RUN apt-get update && apt-get install -y --no-install-recommends build-essential git     && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [ 3/10] WORKDIR /workspace
+#8 CACHED
+
+#9 [7/8] RUN for p in Pillow cvxpy numpy; do pip install "$p" -c /tmp/torch-constraints.txt || echo "could not install $p (guessed from imports)"; done
+#9 CACHED
+
+#10 [5/8] RUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple "torch" "torchvision"
+#10 CACHED
+
+#11 [6/8] RUN pip freeze | grep -iE '^(torch|torchvision|torchaudio)==' > /tmp/torch-constraints.txt
+#11 CACHED
+
+#12 [8/8] COPY . /workspace
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:25d58abb93956a7a7c85d8e74393f05d430e40293c8732b404e2edc998007afd done
+#13 exporting config sha256:98e18c72acb4171d292567315f56668a1f7dcdfcfa5a996399f0de525a5904d6 done
+#13 exporting attestation manifest sha256:54f1cf3decb63e13d3068a025b8634315e48e55e9ac86c1e0572e93a4142772c done
+#13 exporting manifest list sha256:a11c38fa8afbca2e90cffc9bf5f5bfae921ca243adc549311154fff0339c3c78 done
+#13 naming to docker.io/tml/ipmix:latest done
+#13 unpacking to docker.io/tml/ipmix:latest done
+#13 DONE 0.0s

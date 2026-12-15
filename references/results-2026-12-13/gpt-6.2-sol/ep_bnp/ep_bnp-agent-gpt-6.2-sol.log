@@ -1,0 +1,945 @@
+PROMPT: Containerize the repository at /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp so that its code can run. At the end, show the final Dockerfile you used.
+step limit: 150
+
+[     5s] round 1 CALLS inspect_repo({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp", "search": false})
+[     5s]   <- inspect_repo:
+{
+ "root": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp",
+ "primary_language": "Python",
+ "languages": {
+  "Python": 7
+ },
+ "total_files": 8,
+ "tree": "ep_bnp/\n\u251c\u2500\u2500 models/\n\u2502   \u251c\u2500\u2500 __init__.py\n\u2502   \u2514\u2500\u2500 resnet.py\n\u251c\u2500\u2500 data.py\n\u251c\u2500\u2500 defense.py\n\u251c\u2500\u2500 README.md\n\u251c\u2500\u2500 test.py\n\u251c\u2500\u2500 train.py\n\u2514\u2500\u2500 utils.py",
+ "important_files": {
+  "documentation": [
+   "README.md"
+  ],
+  "entry_points": [
+   "test.py",
+   "train.py"
+  ]
+ },
+ "existing_docker": {
+  "present": false,
+  "dockerfiles": [],
+  "compose": [],
+  "apptainer": []
+ },
+ "large_files": [],
+ "dependency_files": [],
+ "python_requires": [],
+ "packages": {},
+ "conda_channels": [],
+ "index_urls": [],
+ "install_commands": [],
+ "setup_sections": [
+  "README.md > Training"
+ ],
+ "search_results": [],
+ "environment": {
+  "python": {
+   "value": "3.10",
+   "confidence": 0.4,
+   "constraints": [
+    ">=3.6"
+   ],
+   "conflict": false
+  },
+  "cuda": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  },
+  "cudnn": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  },
+  "torch": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  }
+ },
+ "frameworks": [
+  "torch"
+ ],
+ "third_party_imports": [
+  "torch",
+  "torchattacks",
+  "torchvision",
+  "tqdm"
+ ],
+ "imports_itself_as": null,
+ "gpu": {
+  "uses_cuda": true,
+  "gpu_required": true,
+  "needs_nvcc": false,
+  "hardcoded_cuda": [
+   "defense.py:102",
+   "defense.py:106",
+   "test.py:105",
+   "train.py:109"
+  ]
+ },
+ "warnings": [
+  "CUDA is used without an availability check in 4 place(s) (e.g. .cuda() / device='cuda'); the code will likely fail on a machine without a GPU"
+ ]
+}
+[    12s] round 2 CALLS generate_dockerfile({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp"})
+[    12s]   <- generate_dockerfile:
+{
+ "dockerfile": "FROM python:3.10-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install \"setuptools<70\"\nRUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \"torch\" \"torchvision\"\nRUN pip freeze | grep -iE '^(torch|torchvision|torchaudio)==' > /tmp/torch-constraints.txt\nRUN for p in torchattacks tqdm; do pip install \"$p\" -c /tmp/torch-constraints.txt || echo \"could not install $p (guessed from imports)\"; done\nENV TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1\nCOPY . /workspace\nCMD [\"bash\"]\n",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ep_bnp/Dockerfile",
+ "notes": [
+  "setuptools<70: older code and packages import pkg_resources, which newer setuptools removed",
+  "torch: CPU build (https://download.pytorch.org/whl/cpu). Docker on this machine cannot attach an NVIDIA GPU, or TML_TORCH_BUILD=cpu. On a GPU host, use the CUDA index instead (for example https://download.pytorch.org/whl/cu118)",
+  "installed from imports that no dependency file declares (unpinned, best effort): torchattacks tqdm. Pin them, or remove any that are not real dependencies",
+  "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1: the code calls torch.load without weights_only (data.py:62, utils.py:57), and torch unpinned (the newest) loads only weights by default since 2.6, so whole saved models fail to load. This restores the old default: load only files you trust",
+  "code calls CUDA without checking for a GPU (defense.py:102, defense.py:106, test.py:105 ...): that code needs an NVIDIA GPU (run the container with --gpus all on a GPU host); the rest may run on CPU"
+ ]
+}
+[    18s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp/README.md", "offset": 0, "limit": 160})
+[    18s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp/train.py", "offset": 0, "limit": 155})
+[    18s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp/test.py", "offset": 0, "limit": 155})
+[    18s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp/models/__init__.py", "offset": 0, "limit": 100})
+[    18s]   <- read_file:
+@@ lines 1-53 of 53 @@
+# NIPS2022_EP_BNP
+Official Implementation of NIPS 2022 paper Pre-activation Distributions Expose Backdoor Neurons.
+
+
+## Abstract
+Convolutional neural networks (CNN) can be manipulated to perform specific behaviors when encountering a particular trigger pattern without affecting the performance on normal samples, which is referred to as backdoor attack. The backdoor attack is usually achieved by injecting a small proportion of poisoned samples into the training set, through which the victim trains a model embedded with the designated backdoor. In this work, we demonstrate that backdoor neurons are exposed by their pre-activation distributions, where populations from benign data and poisoned data show significantly different moments. This property is shown to be attack-invariant and allows us to efficiently locate backdoor neurons. On this basis, we make several proper assumptions on the neuron activation distributions, and propose two backdoor neuron detection strategies based on (1) the differential entropy of the neurons, and (2) the Kullback-Leibler divergence between the benign sample distribution and a poisoned statistics based hypothetical distribution. Experimental results show that our proposed defense strategies are both efficient and effective against various backdoor attacks.
+
+## Training
+
+Run the following code to train a poisoned model:
+```
+python train.py --attack-type badnets --poisoning-rate 0.1 --trigger-size 3 --manual-seed 0
+```
+Feel free to change the hyperparameters to adapt to your desired settings.
+
+## Testing
+This repository also includes our proposed Channel Lipschitzness based Pruning (CLP).
+
+Recover the model with EP, BNP and CLP:
+```
+python test.py --attack-type badnets --poisoning-rate 0.1 --trigger-size 3 --manual-seed 0
+```
+Note that the hypereparameters should be consistent with the previous trained model.
+
+## Notification
+
+If you are testing CLP on other network architectures, e.g. Preact ResNet or VGG, please accordingly change the code of CLP to better fit the architecture.
+
+## Citation
+
+In this repository, we have collected the code for our neuron pruning-based defenses against backdoor attacks. Please cite with the below bibTex if you find them helpful to your research.
+
+```
+@inproceedings{
+zheng2022preactivation,
+title={Pre-activation Distributions Expose Backdoor Neurons},
+author={Runkai Zheng and Rongjun Tang and Jianze Li and Li Liu},
+booktitle={Advances in Neural Information Processing Systems},
+editor={Alice H. Oh and Alekh Agarwal and Danielle Belgrave and Kyunghyun Cho},
+year={2022},
+url={https://openreview.net/forum?id=wwW-1k1ljIg}
+}
+
+@inproceedings{zheng2022data,
+  title={Data-free backdoor removal based on channel lipschitzness},
+  author={Zheng, Runkai and Tang, Rongjun and Li, Jianze and Liu, Li},
+  booktitle={European Conference on Computer Vision},
+  pages={175--191},
+  year={2022},
+  organization={Springer}
+}
+
+```
+[    18s]   <- read_file:
+@@ lines 1-9 of 9 @@
+from .resnet import resnet18
+import torch.nn as nn
+
+
+def get_model(model, num_classes, norm_layer=nn.BatchNorm2d):
+    if model == 'resnet18':
+        return resnet18(num_classes, norm_layer=norm_layer)
+    else:
+        raise
+[    18s]   <- read_file:
+@@ lines 1-128 of 128 @@
+import torch
+import torch.nn.functional as F
+
+import os
+import argparse
+from tqdm import tqdm
+
+from data import get_dataloader
+from models import get_model
+from utils import save
+
+
+def train(net, data_loader, optimizer, scheduler):
+    net.train()
+    sum_loss = 0
+    num_samples = 0
+
+    pbar = tqdm(data_loader)
+    for images, targets in pbar:
+        images, targets = images.to(args.device), targets.to(args.device)
+        optimizer.zero_grad()
+
+        logits = net(images)
+        loss = F.cross_entropy(logits, targets)
+        loss.backward()
+        optimizer.step()
+
+        sum_loss += loss.item() * images.shape[0]
+        num_samples += images.shape[0]
+        pbar.set_description('Average Loss: %.2f' % (sum_loss/num_samples))
+    pbar.close()
+    scheduler.step()
+
+    return sum_loss
+
+
+def val(net, data_loader):
+    net.eval()
+    n_correct = 0
+    n_total = 0
+
+    for images, targets in data_loader:
+        images, targets = images.to(args.device), targets.to(args.device)
+
+        logits = net(images)
+        prediction = logits.argmax(-1)
+
+        n_correct += (prediction==targets).sum()
+        n_total += targets.shape[0]
+
+    acc = n_correct / n_total * 100
+
+    return acc
+
+
+def main(args):
+    print(args)
+    num_classes, train_loader, val_loader, holdout_loader, test_clean_loader, test_poisoned_loader, trigger = get_dataloader(args)
+
+    net = get_model(args.model, num_classes).to(args.device)
+ 
+    optimizer = torch.optim.SGD(net.parameters(), lr=args.lr, momentum=args.momentum, weight_decay=args.weight_decay)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs)
+
+    print('Start Trainig')
+    for epoch in range(args.epochs):
+        print('Epoch %d:' % epoch)
+        loss = train(net, train_loader, optimizer, scheduler)
+        if (epoch+1) % 10 == 0:
+            acc = val(net, val_loader)
+            print('Validation accuracy: %.2f' % acc)
+            acc, asr = val(net, test_clean_loader), val(net, test_poisoned_loader)
+            print('Test clean accuracy: %.2f' % acc)
+            print('Test attack success rate: %.2f' % asr)
+            save(net, trigger, args)
+
+    print('Training finished')
+
+
+if __name__ == '__main__':
+
+    parser = argparse.ArgumentParser(description='PyTorch Backdoor Training') 
+
+    parser.add_argument('--model', default='resnet18', type=str,
+                        help='network structure choice')
+    parser.add_argument('-j', '--workers', default=4, type=int, metavar='N',
+                        help='number of data loading workers (default: 4)')
+
+    # Optimization options
+    parser.add_argument('--epochs', default=150, type=int, metavar='N',
+                        help='number of total epochs to run')
+    parser.add_argument('--batch-size', default=512, type=int, metavar='N',
+                        help='batch size')
+    parser.add_argument('--lr', '--learning-rate', default=0.1, type=float,
+                        metavar='LR', help='initial learning rate')
+    parser.add_argument('--momentum', default=0.9, type=float, metavar='M',
+                        help='momentum')
+    parser.add_argument('--weight-decay', '--wd', default=5e-4, type=float,
+                        metavar='W', help='weight decay (default: 5e-4)')
+
+    # Checkpoints
+    parser.add_argument('-c', '--checkpoint', default='./ckpt', type=str, metavar='PATH',
+                        help='path to save checkpoint (default: checkpoint)')
+
+    # Miscs
+    parser.add_argument('--manual-seed', default=0, type=int, help='manual seed')
+
+    # Device options
+    parser.add_argument('--device', default='cuda:0', type=str,
+                        help='device used for training')
+
+    # data path
+    parser.add_argument('--dataset', type=str, default='cifar10')
+    parser.add_argument('--dataset-dir', type=str, default='../data/cifar10')
+
+    # backdoor setting
+    parser.add_argument('--attack-type', type=str, default='badnets')
+    parser.add_argument('--target_label', type=int, default=0, help='backdoor target label.')
+    parser.add_argument('--poisoning-rate', type=float, default=0.1, help='backdoor training sample ratio.')
+    parser.add_argument('--trigger-size', type=int, default=3, help='size of square backdoor trigger.')
+    args = parser.parse_args()
+    
+    torch.manual_seed(args.manual_seed)
+    torch.cuda.manual_seed(args.manual_seed)
+    torch.backends.cudnn.deterministic=True
+    
+    main(args)
+
+[    18s]   <- read_file:
+@@ lines 1-124 of 124 @@
+import torch
+import torch.nn.functional as F
+
+import os
+import argparse
+from tqdm import tqdm
+
+from data import get_dataloader
+from models import get_model
+from defense import CLP, EP, BNP
+from utils import save, load_checkpoint
+
+
+def val(net, data_loader):
+    with torch.no_grad():
+        net.eval()
+        n_correct = 0
+        n_total = 0
+
+        for images, targets in data_loader:
+            images, targets = images.to(args.device), targets.to(args.device)
+
+            logits = net(images)
+            prediction = logits.argmax(-1)
+
+            n_correct += (prediction == targets).sum()
+            n_total += targets.shape[0]
+            
+        acc = n_correct / n_total * 100
+
+    return acc
+
+
+def main(args):
+    print(args)
+
+    ckpt = load_checkpoint(args)
+    state_dict, trigger = ckpt['state_dict'], ckpt['trigger']
+    num_classes, train_loader, val_loader, holdout_loader, test_clean_loader, test_poisoned_loader, _ = get_dataloader(args, trigger)
+    net = get_model(args.model, num_classes).to(args.device)
+    net.load_state_dict(state_dict)
+
+    print('Before prunning')
+    acc = val(net, train_loader)
+    print('Training accuracy: %.2f' % acc)
+    acc = val(net, val_loader)
+    print('Validation accuracy: %.2f' % acc)
+    acc, asr = val(net, test_clean_loader), val(net, test_poisoned_loader)
+    print('Test clean accuracy: %.2f' % acc)
+    print('Test attack success rate: %.2f' % asr)
+
+    net_EP = EP(state_dict, args.u, train_loader, args, num_classes)
+    print('After EP prunning')
+    acc = val(net_EP, train_loader)
+    print('Training accuracy: %.2f' % acc)
+    acc = val(net_EP, val_loader)
+    print('Validation accuracy: %.2f' % acc)
+    acc, asr = val(net_EP, test_clean_loader), val(net_EP, test_poisoned_loader)
+    print('Test clean accuracy: %.2f' % acc)
+    print('Test attack success rate: %.2f' % asr)
+
+    net_BNP = BNP(state_dict, args.u, holdout_loader, args, num_classes)
+    print('After BNP prunning')
+    acc = val(net_BNP, train_loader)
+    print('Training accuracy: %.2f' % acc)
+    acc = val(net_BNP, val_loader)
+    print('Validation accuracy: %.2f' % acc)
+    acc, asr = val(net_BNP, test_clean_loader), val(net_BNP, test_poisoned_loader)
+    print('Test clean accuracy: %.2f' % acc)
+    print('Test attack success rate: %.2f' % asr)
+    
+    CLP(net, args.u)
+    print('After CLP prunning')
+    acc = val(net, train_loader)
+    print('Training accuracy: %.2f' % acc)
+    acc = val(net, val_loader)
+    print('Validation accuracy: %.2f' % acc)
+    acc, asr = val(net, test_clean_loader), val(net, test_poisoned_loader)
+    print('Test clean accuracy: %.2f' % acc)
+    print('Test attack success rate: %.2f' % asr)
+
+
+if __name__ == '__main__':
+
+    parser = argparse.ArgumentParser(description='PyTorch Backdoor Training') 
+
+    parser.add_argument('--model', default='resnet18', type=str,
+                        help='network structure choice')
+    parser.add_argument('-j', '--workers', default=4, type=int, metavar='N',
+                        help='number of data loading workers (default: 4)')
+
+    # Pruning options
+    parser.add_argument('--batch-size', default=500, type=int, metavar='N',
+                        help='batch size.')
+    parser.add_argument('-u', default=3., type=float,
+                        help='threshold hyperparameter')
+    # Checkpoints
+    parser.add_argument('-c', '--checkpoint', default='./ckpt', type=str, metavar='PATH',
+                        help='path to save checkpoint (default: checkpoint)')
+
+    # Miscs
+    parser.add_argument('--manual-seed', default=0, type=int, help='manual seed')
+
+    # Device options
+    parser.add_argument('--device', default='cuda:0', type=str,
+                        help='device used for training')
+
+    # data path
+    parser.add_argument('--dataset', type=str, default='cifar10')
+    parser.add_argument('--dataset-dir', type=str, default='../data/cifar10')
+
+    # backdoor setting
+    parser.add_argument('--attack-type', type=str, default='badnets')
+    parser.add_argument('--target_label', type=int, default=0, help='backdoor target label.')
+    parser.add_argument('--poisoning-rate', type=float, default=0.1, help='backdoor training sample ratio.')
+    parser.add_argument('--trigger-size', type=int, default=3, help='size of square backdoor trigger.')
+    args = parser.parse_args()
+
+    torch.manual_seed(args.manual_seed)
+    torch.cuda.manual_seed(args.manual_seed)
+    torch.backends.cudnn.deterministic=True
+
+    main(args)
+
+[    21s] round 4 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp/defense.py", "offset": 0, "limit": 240})
+[    21s] round 4 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp/data.py", "offset": 0, "limit": 210})
+[    21s] round 4 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp/utils.py", "offset": 0, "limit": 95})
+[    21s]   <- read_file:
+@@ lines 1-59 of 59 @@
+import torch
+import os
+
+
+class TensorsDataset(torch.utils.data.Dataset):
+    def __init__(self, data_tensor, target_tensor=None, transforms=None, target_transforms=None):
+        if target_tensor is not None:
+            assert data_tensor.size(0) == target_tensor.size(0)
+        self.data_tensor = data_tensor
+        self.target_tensor = target_tensor
+
+        if transforms is None:
+            transforms = []
+        if target_transforms is None:
+            target_transforms = []
+
+        if not isinstance(transforms, list):
+            transforms = [transforms]
+        if not isinstance(target_transforms, list):
+            target_transforms = [target_transforms]
+
+        self.transforms = transforms
+        self.target_transforms = target_transforms
+
+    def __getitem__(self, index):
+
+        data_tensor = self.data_tensor[index]
+        for transform in self.transforms:
+            data_tensor = transform(data_tensor)
+
+        if self.target_tensor is None:
+            return data_tensor
+
+        target_tensor = self.target_tensor[index]
+        for transform in self.target_transforms:
+            target_tensor = transform(target_tensor)
+
+        return data_tensor, target_tensor
+
+    def __len__(self):
+        return self.data_tensor.size(0)
+
+
+def save(model, trigger, args):
+    if not os.path.exists(args.checkpoint):
+        os.mkdir(args.checkpoint)
+    file_name = f'{args.model}_{args.attack_type}_{args.trigger_size}_{args.poisoning_rate}_{args.manual_seed}.pth'
+    path = os.path.join(args.checkpoint, file_name)
+    torch.save({'state_dict': model.state_dict(),
+                'trigger': trigger}, path)
+    print(f'Checkpoint saved at {path}')
+
+
+def load_checkpoint(args):
+    file_name = f'{args.model}_{args.attack_type}_{args.trigger_size}_{args.poisoning_rate}_{args.manual_seed}.pth'
+    path = os.path.join(args.checkpoint, file_name)
+    ckpt = torch.load(path)
+    print(f'Checkpoint loaded from {path}')
+    return ckpt
+[    21s]   <- read_file:
+@@ lines 1-178 of 178 @@
+import torch
+import torch.nn as nn
+import models
+from models import get_model
+"""
+EP/BNP
+    Input:
+        - sd_ori: original network state dict 
+        - k: coefficient that determines the pruning threshold
+        - mixed_loader/val_loader: dataset loader for EP/BNP pruning
+        - args
+        - num_classes: number of classes, used for defining network structure
+    Output:
+        Pruned model
+CLP
+    Input:
+        - net: model to be pruned
+        - u: coefficient that determines the pruning threshold
+    Output:
+        None (in-place modification on the model)
+"""
+
+
+class BatchNorm2d_gau(nn.BatchNorm2d):
+    def __init__(self, num_features):
+        super().__init__(num_features)
+        self.batch_var = 0
+        self.batch_mean = 0
+
+    def forward(self, x):
+        self.batch_var = x.var((0, 2, 3))
+        self.batch_mean = x.mean((0, 2, 3))
+        output = super().forward(x)
+        return output
+
+
+class BatchNorm2d_ent(nn.BatchNorm2d):
+    def __init__(self, num_features):
+        super().__init__(num_features)
+        self.batch_feats = []
+
+    def forward(self, x):
+        self.batch_feats = x.reshape(x.shape[0], x.shape[1], -1).max(-1)[0].permute(1, 0).reshape(x.shape[1], -1)
+        output = super().forward(x)
+        return output
+
+
+def batch_entropy_2(x, step_size=0.01):
+    n_bars = int((x.max()-x.min())/step_size)
+    # print(n_bars)
+    entropy = 0
+    for n in range(n_bars):
+        num = ((x > x.min() + n*step_size) * (x < x.min() + (n+1)*step_size)).sum(-1)
+        p = torch.true_divide(num, x.shape[-1])
+        logp = -p * p.log()
+        logp = torch.where(torch.isnan(logp), torch.full_like(logp, 0), logp)
+        # p = p.cpu().numpy()
+        # print(p)
+        # print(logp)
+        entropy += logp
+    # print(entropy)
+    return entropy
+
+
+def CLP(net, u):
+    params = net.state_dict()
+    for name, m in net.named_modules():
+        if isinstance(m, nn.BatchNorm2d):
+            std = m.running_var.sqrt()
+            weight = m.weight
+
+            channel_lips = []
+            for idx in range(weight.shape[0]):
+                # Combining weights of convolutions and BN
+                w = conv.weight[idx].reshape(conv.weight.shape[1], -1) * (weight[idx]/std[idx]).abs()
+                channel_lips.append(torch.svd(w.cpu())[1].max())
+            channel_lips = torch.Tensor(channel_lips)
+
+            index = torch.where(channel_lips>channel_lips.mean() + u*channel_lips.std())[0]
+
+            params[name+'.weight'][index] = 0
+            params[name+'.bias'][index] = 0
+            print(name, index)
+        
+       # Convolutional layer should be followed by a BN layer by default
+        elif isinstance(m, nn.Conv2d):
+            conv = m
+
+    net.load_state_dict(params)
+
+
+# This version of EP uses only uses args.batch-size samples in the mixed training dataset for pruning.
+# If you want to use the full training dataset for better performance, please comment the break in line 111.
+def EP(sd_ori, k, mixed_loader, args, num_classes):
+    net = get_model(args.model, num_classes, BatchNorm2d_ent).to(args.device)
+    net.load_state_dict(sd_ori)
+    net.eval()
+    entrp = {}
+    batch_feats_total = {}
+    for name, m in net.named_modules():
+        if isinstance(m, nn.BatchNorm2d):
+            batch_feats_total[name] = torch.tensor([]).cuda()
+    with torch.no_grad():
+        for i, data in enumerate(mixed_loader):
+            inputs, labels = data
+            inputs, labels = inputs.cuda(), labels.cuda()
+            outputs = net(inputs)
+            for name, m in net.named_modules():
+                if isinstance(m, nn.BatchNorm2d):
+                    batch_feats_total[name] = torch.cat([batch_feats_total[name], m.batch_feats], 1)
+            break
+    for name, m in net.named_modules():
+        if isinstance(m, nn.BatchNorm2d):
+            feats = batch_feats_total[name]
+            feats = (feats - feats.mean(-1).reshape(-1, 1)) / feats.std(-1).reshape(-1, 1)
+            entrp[name] = batch_entropy_2(feats)
+    index = {}
+    # print(entrp['bn1'].size())
+    for name, m in net.named_modules():
+        if isinstance(m, nn.BatchNorm2d):
+            entrs = entrp[name]
+            idx = torch.where(entrs < (entrs.mean() - k * entrs.std()))
+            index[name] = idx
+
+    net_2 = get_model(args.model, num_classes).to(args.device)
+    net_2.load_state_dict(sd_ori)
+
+    sd = net_2.state_dict()
+    pruned = 0
+    for name, m in net_2.named_modules():
+        if name in index.keys():
+            for idx in index[name]:
+                # print(name, idx)
+                sd[name + '.weight'][idx] = 0
+                pruned += len(idx)
+    print(index)
+    print('DDE pruned:', pruned)
+    net_2.load_state_dict(sd)
+    return net_2
+
+# Just set args.batch_size to be the size of val_loader (500 for CIFAR-10)
+def BNP(sd_ori, k, validate_loader, args, num_classes):
+    net = get_model(args.model, num_classes, BatchNorm2d_gau).to(args.device)
+    net.load_state_dict(sd_ori)
+    index = {}
+    net.eval()
+    with torch.no_grad():
+        for data in validate_loader:
+            inputs, labels = data
+            inputs, labels = inputs.to(args.device), labels.to(args.device)
+            outputs = net(inputs)
+            break
+            
+    for name, m in net.named_modules():
+        if isinstance(m, nn.BatchNorm2d):
+            var_2 = m.running_var
+            var_1 = m.batch_var
+            mean_2 = m.running_mean
+            mean_1 = m.batch_mean
+            measure = (var_2.sqrt() / var_1.sqrt()).log() + (var_1 + (mean_1 - mean_2).pow(2)) / (2 * var_2) - 1 / 2
+            idx = torch.where(measure > measure.mean() + k * measure.std())
+            index[name] = idx
+
+    net_2 = get_model(args.model, num_classes).to(args.device)
+    net_2.load_state_dict(sd_ori)
+
+    sd = net_2.state_dict()
+    pruned = 0
+
+    for name, m in net_2.named_modules():
+        if name in index.keys():
+            for idx in index[name]:
+                sd[name + '.weight'][idx] = 0
+                pruned += len(idx)
+    print(index)
+    print('MBNS pruned:', pruned)
+    net_2.load_state_dict(sd)
+    return net_2
+[    21s]   <- read_file:
+@@ lines 1-146 of 146 @@
+import torch
+import torchvision
+from torchvision import transforms
+
+from utils import TensorsDataset, load_checkpoint
+
+
+def get_data_tensor(dataset):
+    # Shuffle the dataset with manual seed
+    dataset = torch.utils.data.random_split(dataset, [len(dataset), 0], generator=torch.Generator().manual_seed(0))[0]
+
+    loader = torch.utils.data.DataLoader(dataset, batch_size=100, shuffle=False)
+    img_list = []
+    tgt_list = []
+    for img, tgt in loader:
+        img_list.append(img)
+        tgt_list.append(tgt)
+    return torch.cat(img_list), torch.cat(tgt_list).long()
+
+
+def get_random_indices(num_indices, length):
+    random_number = torch.randn(length)
+    return random_number.topk(num_indices)[1], (-random_number).topk(length-num_indices)[1]
+
+
+def get_poisoned_indices(labels, num_poisoned, args):
+    if args.attack_type in ['badnets', 'blended']:
+        all_indices = torch.arange(labels.shape[0])
+        poisoned_indices, clean_indices = get_random_indices(num_poisoned, labels.shape[0])
+        return poisoned_indices, clean_indices
+    elif args.attack_type in ['cla']:
+        class_indices = torch.where(labels == args.target_label)[0]
+        random_indices, other_indices = get_random_indices(num_poisoned, class_indices.shape[0])
+        clean_indices = torch.cat([torch.where(labels != args.target_label)[0], class_indices[other_indices]])
+        poisoned_indices = class_indices[random_indices]
+        return poisoned_indices, clean_indices
+
+
+def add_trigger(images, labels, num_classes, trigger, train, args):
+    if args.attack_type == 'badnets':
+        trigger_size = trigger.shape[-1]
+        trigger = trigger.reshape(1, 3, trigger_size, trigger_size)
+        trigger_images = images.clone()
+        trigger_images[:, :, -trigger_size:, -trigger_size:] = trigger
+        return trigger_images
+
+    elif args.attack_type == 'blended':
+        trigger_size = trigger.shape[-1]
+        trigger = trigger.reshape(1, 3, trigger_size, trigger_size)
+        trigger_images = images.clone()
+        trigger_images[:, :, -trigger_size:, -trigger_size:] = \
+            trigger_images[:, :, -trigger_size:, -trigger_size:] * 0.8 + trigger * 0.2
+        return trigger_images
+
+    elif args.attack_type == 'cla':
+        if train:
+            import torchattacks
+            from models import get_model 
+            
+            model = get_model(args.model, num_classes).to(args.device)
+            try:
+                ckpt = torch.load(f'./ckpt/{args.model}.pth')
+            except:
+                print('Please first train a clean model (set poisoning rate to 0), rename it with \{model_name\}.pth and put it under ./ckpt/')
+            model.load_state_dict(ckpt['state_dict'])
+
+            atk = torchattacks.PGD(model, eps=12/255, alpha=2/255, steps=7)
+            images = atk(images, labels)
+
+        trigger_size = trigger.shape[-1]
+        trigger = trigger.reshape(1, 3, trigger_size, trigger_size)
+        trigger_images = images.clone()
+        trigger_images[:, :, :trigger_size, :trigger_size] = trigger
+        trigger_images[:, :, :trigger_size, -trigger_size:] = trigger
+        trigger_images[:, :, -trigger_size:, :trigger_size] = trigger
+        trigger_images[:, :, -trigger_size:, -trigger_size:] = trigger
+        
+        return trigger_images.cpu()
+
+    else:
+        raise
+
+
+def get_dataloader(args, trigger=None):
+    if args.dataset == 'cifar10':
+        train_set = torchvision.datasets.CIFAR10(root=args.dataset_dir, train=True, download=True, transform=transforms.ToTensor())
+        test_set = torchvision.datasets.CIFAR10(root=args.dataset_dir, train=False, download=True, transform=transforms.ToTensor())
+    elif args.dataset == 'stl10':
+        train_set = torchvision.datasets.STL10(root=args.dataset_dir, split='train', download=True, transform=transforms.ToTensor())
+        test_set = torchvision.datasets.STL10(root=args.dataset_dir, split='test', download=True, transform=transforms.ToTensor())
+    else:
+        raise
+
+    train_img, train_tgt = get_data_tensor(train_set)
+    test_img, test_tgt = get_data_tensor(test_set)
+
+    transform_train = transforms.Compose([
+        transforms.ToPILImage(),
+        transforms.RandomCrop((train_img.shape[2], train_img.shape[3]), padding=train_img.shape[3]//8),
+        transforms.RandomHorizontalFlip(), 
+        transforms.ToTensor(),
+        # transforms.Normalize(train_img.mean([0, 2, 3]), train_img.std([0, 2, 3])),
+    ])
+
+    # transform_test = transforms.Normalize(train_img.mean([0, 2, 3]), train_img.std([0, 2, 3]))
+    transform_test = None
+
+    if trigger is None:
+        trigger = torch.randn(3, args.trigger_size, args.trigger_size).sigmoid()
+        
+    num_poisoned = int(args.poisoning_rate * 0.95 * len(train_set))
+    num_train = int(0.95 * len(train_set))
+    num_validation = int(0.04 * len(train_set))
+    num_holdout = int(0.01 * len(train_set))
+
+    #                       |----------------------------mixed-----------------------------|
+    # Cut training set into |----poisoned----|--------------------clean--------------------|----val----|--holdout--|
+    poisoned_indices, clean_indices = get_poisoned_indices(train_tgt[:num_train], num_poisoned, args)
+    poisoned_images = add_trigger(train_img[poisoned_indices], train_tgt[poisoned_indices], train_tgt.max()+1, trigger, True, args)
+    poisoned_targets = torch.ones_like(train_tgt[poisoned_indices]) * args.target_label
+    mixed_images = torch.cat((poisoned_images, train_img[clean_indices]))
+    mixed_targets = torch.cat((poisoned_targets, train_tgt[clean_indices]))
+    mixed_dataset = TensorsDataset(mixed_images, mixed_targets, transforms=transform_train)
+    mixed_loader = torch.utils.data.DataLoader(mixed_dataset, batch_size=args.batch_size, shuffle=True, num_workers=args.workers)
+
+    val_images = train_img[num_train:len(train_set)-num_holdout]
+    val_targets = train_tgt[num_train:len(train_set)-num_holdout]
+    val_dataset = TensorsDataset(val_images, val_targets, transforms=transform_test)
+    val_loader = torch.utils.data.DataLoader(val_dataset, batch_size=args.batch_size, shuffle=True, num_workers=args.workers)
+
+    holdout_images = train_img[len(train_set)-num_holdout:]
+    holdout_targets = train_tgt[len(train_set)-num_holdout:]
+    holdout_dataset = TensorsDataset(holdout_images, holdout_targets, transforms=transform_train)
+    holdout_loader = torch.utils.data.DataLoader(holdout_dataset, batch_size=args.batch_size, shuffle=True, num_workers=args.workers)
+
+    test_poisoned_images = add_trigger(test_img, None, train_tgt.max()+1, trigger, False, args)
+    test_poisoned_images = test_poisoned_images[test_tgt!=args.target_label]
+    test_poisoned_targets = test_tgt[test_tgt!=args.target_label]
+    test_poisoned_targets = torch.ones_like(test_poisoned_targets) * args.target_label
+    test_poisoned_dataset = TensorsDataset(test_poisoned_images, test_poisoned_targets, transforms=transform_test)
+    test_poisoned_loader = torch.utils.data.DataLoader(test_poisoned_dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.workers)
+
+    test_clean_dataset = TensorsDataset(test_img, test_tgt, transforms=transform_test)
+    test_clean_loader = torch.utils.data.DataLoader(test_clean_dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.workers)
+
+    return train_tgt.max()+1, mixed_loader, val_loader, holdout_loader, test_clean_loader, test_poisoned_loader, trigger
+[    27s] round 5 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp", "dockerfile": "FROM python:3.10-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1\nWORKDIR /workspace\n\n# Use --build-arg PYTORCH_VARIANT=cu126 for a compatible NVIDIA host.\nARG PYTORCH_VARIANT=cpu\nRUN python -m pip install --index-url \"https://download.pytorch.org/whl/${PYTORCH_VARIANT}\" \\\n    \"torch==2.7.1\" \"torchvision==0.22.1\"\nRUN python -m pip install \"torchattacks==3.5.1\" \"tqdm==4.67.1\" && python -m pip check\n\nCOPY . /workspace\nCMD [\"bash\"]\n", "tag": "tml/ep_bnp:latest"})
+[    34s]   <- build_image:
+{
+ "success": false,
+ "image": null,
+ "exit_code": 1,
+ "log_tail": "org/whl/cpu/torchvision-0.22.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (6.1 kB)\n#7 4.033 Collecting fsspec\n#7 4.033   Obtaining dependency information for fsspec from https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl.metadata\n#7 4.461   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)\n#7 4.637 Collecting typing-extensions>=4.10.0\n#7 4.638   Obtaining dependency information for typing-extensions>=4.10.0 from https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl.metadata\n#7 4.781   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\n#7 4.785 Discarding https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl#sha256=481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 (from https://download.pytorch.org/whl/cpu/typing-extensions/) (requires-python:>=3.9): Requested typing-extensions>=4.10.0 from https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl#sha256=481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 (from torch==2.7.1) has inconsistent Name: expected 'typing-extensions', but metadata has 'typing_extensions'\n#7 4.922   Downloading typing_extensions-4.16.0.tar.gz (113 kB)\n#7 5.137      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 113.6/113.6 kB 525.3 kB/s eta 0:00:00\n#7 5.144   Installing build dependencies: started\n#7 6.426   Installing build dependencies: finished with status 'error'\n#7 6.430   error: subprocess-exited-with-error\n#7 6.430   \n#7 6.430   \u00d7 pip subprocess to install build dependencies did not run successfully.\n#7 6.430   \u2502 exit code: 1\n#7 6.430   \u2570\u2500> [3 lines of output]\n#7 6.430       Looking in indexes: https://download.pytorch.org/whl/cpu\n#7 6.430       ERROR: Could not find a version that satisfies the requirement flit_core<4,>=3.11 (from versions: none)\n#7 6.430       ERROR: No matching distribution found for flit_core<4,>=3.11\n#7 6.430       [end of output]\n#7 6.430   \n#7 6.430   note: This error originates from a subprocess, and is likely not a problem with pip.\n#7 6.431 error: subprocess-exited-with-error\n#7 6.431 \n#7 6.431 \u00d7 pip subprocess to install build dependencies did not run successfully.\n#7 6.431 \u2502 exit code: 1\n#7 6.431 \u2570\u2500> See above for output.\n#7 6.431 \n#7 6.431 note: This error originates from a subprocess, and is likely not a problem with pip.\n#7 ERROR: process \"/bin/sh -c python -m pip install --index-url \\\"https://download.pytorch.org/whl/${PYTORCH_VARIANT}\\\"     \\\"torch==2.7.1\\\" \\\"torchvision==0.22.1\\\"\" did not complete successfully: exit code: 1\n------\n > [3/5] RUN python -m pip install --index-url \"https://download.pytorch.org/whl/cpu\"     \"torch==2.7.1\" \"torchvision==0.22.1\":\n6.430       [end of output]\n6.430   \n6.430   note: This error originates from a subprocess, and is likely not a problem with pip.\n6.431 error: subprocess-exited-with-error\n6.431 \n6.431 \u00d7 pip subprocess to install build dependencies did not run successfully.\n6.431 \u2502 exit code: 1\n6.431 \u2570\u2500> See above for output.\n6.431 \n6.431 note: This error originates from a subprocess, and is likely not a problem with pip.\n------\nDockerfile:7\n--------------------\n   6 |     ARG PYTORCH_VARIANT=cpu\n   7 | >>> RUN python -m pip install --index-url \"https://download.pytorch.org/whl/${PYTORCH_VARIANT}\" \\\n   8 | >>>     \"torch==2.7.1\" \"torchvision==0.22.1\"\n   9 |     RUN python -m pip install \"torchattacks==3.5.1\" \"tqdm==4.67.1\" && python -m pip check\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c python -m pip install --index-url \\\"https://download.pytorch.org/whl/${PYTORCH_VARIANT}\\\"     \\\"torch==2.7.1\\\" \\\"torchvision==0.22.1\\\"\" did not complete successfully: exit code: 1\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ep_bnp/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ep_bnp/Dockerfile",
+ "timed_out": false
+}
+[    41s] round 6 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ep_bnp", "dockerfile": "FROM python:3.10-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1\nWORKDIR /workspace\n\n# Use --build-arg PYTORCH_VARIANT=cu126 for a compatible NVIDIA host.\nARG PYTORCH_VARIANT=cpu\nRUN python -m pip install --upgrade \"pip==25.3\" && \\\n    python -m pip install --index-url \"https://download.pytorch.org/whl/${PYTORCH_VARIANT}\" \\\n    --extra-index-url https://pypi.org/simple \\\n    \"torch==2.7.1+${PYTORCH_VARIANT}\" \"torchvision==0.22.1+${PYTORCH_VARIANT}\"\nRUN python -m pip install \"torchattacks==3.5.1\" \"tqdm==4.67.1\" && python -m pip check\n\nCOPY . /workspace\nCMD [\"bash\"]\n", "tag": "tml/ep_bnp:latest"})
+[   247s]   <- build_image:
+{
+ "success": true,
+ "image": "tml/ep_bnp:latest",
+ "exit_code": 0,
+ "log_tail": "(3.5 kB)\n#8 2.663 Collecting idna<3,>=2.5 (from requests~=2.25.1->torchattacks==3.5.1)\n#8 2.678   Downloading idna-2.10-py2.py3-none-any.whl.metadata (9.1 kB)\n#8 2.720 Collecting urllib3<1.27,>=1.21.1 (from requests~=2.25.1->torchattacks==3.5.1)\n#8 2.759   Downloading urllib3-1.26.20-py2.py3-none-any.whl.metadata (50 kB)\n#8 2.802 Collecting certifi>=2017.4.17 (from requests~=2.25.1->torchattacks==3.5.1)\n#8 2.817   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)\n#8 2.825 Requirement already satisfied: filelock in /usr/local/lib/python3.10/site-packages (from torch>=1.7.1->torchattacks==3.5.1) (4.1.0)\n#8 2.825 Requirement already satisfied: typing-extensions>=4.10.0 in /usr/local/lib/python3.10/site-packages (from torch>=1.7.1->torchattacks==3.5.1) (4.16.0)\n#8 2.825 Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.10/site-packages (from torch>=1.7.1->torchattacks==3.5.1) (1.14.0)\n#8 2.826 Requirement already satisfied: networkx in /usr/local/lib/python3.10/site-packages (from torch>=1.7.1->torchattacks==3.5.1) (3.4.2)\n#8 2.826 Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/site-packages (from torch>=1.7.1->torchattacks==3.5.1) (3.1.6)\n#8 2.826 Requirement already satisfied: fsspec in /usr/local/lib/python3.10/site-packages (from torch>=1.7.1->torchattacks==3.5.1) (2026.9.0)\n#8 2.828 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=1.7.1->torchattacks==3.5.1) (1.3.0)\n#8 2.830 Requirement already satisfied: pillow!=8.3.*,>=5.3.0 in /usr/local/lib/python3.10/site-packages (from torchvision>=0.8.2->torchattacks==3.5.1) (12.3.0)\n#8 2.859 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2->torch>=1.7.1->torchattacks==3.5.1) (3.0.4)\n#8 2.880 Downloading torchattacks-3.5.1-py3-none-any.whl (142 kB)\n#8 2.928 Downloading tqdm-4.67.1-py3-none-any.whl (78 kB)\n#8 2.951 Downloading requests-2.25.1-py2.py3-none-any.whl (61 kB)\n#8 2.976 Downloading chardet-4.0.0-py2.py3-none-any.whl (178 kB)\n#8 3.018 Downloading idna-2.10-py2.py3-none-any.whl (58 kB)\n#8 3.045 Downloading urllib3-1.26.20-py2.py3-none-any.whl (144 kB)\n#8 3.081 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)\n#8 3.120 Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)\n#8 7.082    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 37.7/37.7 MB 9.6 MB/s  0:00:03\n#8 7.216 Installing collected packages: urllib3, tqdm, scipy, idna, chardet, certifi, requests, torchattacks\n#8 12.49 \n#8 12.50 Successfully installed certifi-2026.11.20 chardet-4.0.0 idna-2.10 requests-2.25.1 scipy-1.15.3 torchattacks-3.5.1 tqdm-4.67.1 urllib3-1.26.20\n#8 12.50 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n#8 12.74 \n#8 12.74 [notice] A new release of pip is available: 25.3 -> 26.3.1\n#8 12.74 [notice] To update, run: pip install --upgrade pip\n#8 13.31 No broken requirements found.\n#8 DONE 13.6s\n\n#9 [5/5] COPY . /workspace\n#9 DONE 0.1s\n\n#10 exporting to image\n#10 exporting layers\n#10 exporting layers 43.7s done\n#10 exporting manifest sha256:5afd0ef47878b558da9f64fea298fc21a838d2708a66cd2597a1348d632928e5 done\n#10 exporting config sha256:8f8b01ff4497f280eb7681d60ed6862f44c28ecdf36a253cc4c433af91dfd5ce done\n#10 exporting attestation manifest sha256:2291e565642bdacdf0561bd5b9fce80c2e4d18a908c5136a7548ae77a4e563a0 done\n#10 exporting manifest list sha256:6400e06de63691ac049ef3e24c955396fd810958004e042958be2c37a1a00c60 done\n#10 naming to docker.io/tml/ep_bnp:latest done\n#10 unpacking to docker.io/tml/ep_bnp:latest\n#10 unpacking to docker.io/tml/ep_bnp:latest 7.5s done\n#10 DONE 51.4s\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ep_bnp/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ep_bnp/Dockerfile",
+ "timed_out": false
+}
+[   250s] round 7 CALLS provision_container({"image": "tml/ep_bnp:latest", "name": "ep-bnp", "gpu": "none"})
+[   254s]   <- provision_container:
+{"ok": true, "action": "created", "image": {"id": "6400e06de636", "tag": "tml/ep_bnp:latest", "built": false}, "status": {"container": "ep-bnp", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ep-bnp", "id": "c10d274c3fe7", "image": "tml/ep_bnp:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:47:07.44980638Z", "usable": true}}
+[   259s] round 8 CALLS run_command_in_container({"container": "ep-bnp", "command": "set -e\npython train.py --help | sed -n '1,4p'\npython test.py --help | sed -n '1,4p'\npython - <<'PY'\nimport sys\nfrom contextlib import redirect_stdout\nfrom io import StringIO\nfrom types import SimpleNamespace\nimport torch, torchvision, torchattacks\nfrom models import get_model\nfrom defense import BNP\nfrom utils import TensorsDataset\nprint(f'Python {sys.version.split()[0]}, PyTorch {torch.__version__}, torchvision {torchvision.__version__}, CUDA available: {torch.cuda.is_available()}')\ntorch.set_num_threads(1)\ntorch.manual_seed(0)\nimages = torch.randn(4, 3, 32, 32)\nloader = torch.utils.data.DataLoader(TensorsDataset(images, torch.arange(4)), batch_size=4)\nmodel = get_model('resnet18', 10).eval()\nwith torch.inference_mode():\n    logits = model(images)\n    assert logits.shape == (4, 10) and torch.isfinite(logits).all()\n    print(f'ResNet-18 forward: {tuple(logits.shape)}, all finite')\n    with redirect_stdout(StringIO()):\n        pruned = BNP(model.state_dict(), 3., loader, SimpleNamespace(model='resnet18', device='cpu'), 10)\n    logits = pruned.eval()(images)\n    assert logits.shape == (4, 10) and torch.isfinite(logits).all()\n    print(f'BNP pruning + forward: {tuple(logits.shape)}, all finite')\nPY", "cwd": "/workspace", "timeout": 60})
+[   268s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "set -e\npython train.py --help | sed -n '1,4p'\npython test.py --help | sed -n '1,4p'\npython - <<'PY'\nimport sys\nfrom contextlib import redirect_stdout\nfrom io import StringIO\nfrom types import SimpleNamespace\nimport torch, torchvision, torchattacks\nfrom models import get_model\nfrom defense import BNP\nfrom utils import TensorsDataset\nprint(f'Python {sys.version.split()[0]}, PyTorch {torch.__version__}, torchvision {torchvision.__version__}, CUDA available: {torch.cuda.is_available()}')\ntorch.set_num_threads(1)\ntorch.manual_seed(0)\nimages = torch.randn(4, 3, 32, 32)\nloader = torch.utils.data.DataLoader(TensorsDataset(images, torch.arange(4)), batch_size=4)\nmodel = get_model('resnet18', 10).eval()\nwith torch.inference_mode():\n    logits = model(images)\n    assert logits.shape == (4, 10) and torch.isfinite(logits).all()\n    print(f'ResNet-18 forward: {tuple(logits.shape)}, all finite')\n    with redirect_stdout(StringIO()):\n        pruned = BNP(model.state_dict(), 3., loader, SimpleNamespace(model='resnet18', device='cpu'), 10)\n    logits = pruned.eval()(images)\n    assert logits.shape == (4, 10) and torch.isfinite(logits).all()\n    print(f'BNP pruning + forward: {tuple(logits.shape)}, all finite')\nPY",
+ "exit_code": 0,
+ "stdout": "usage: train.py [-h] [--model MODEL] [-j N] [--epochs N] [--batch-size N]\n                [--lr LR] [--momentum M] [--weight-decay W] [-c PATH]\n                [--manual-seed MANUAL_SEED] [--device DEVICE]\n                [--dataset DATASET] [--dataset-dir DATASET_DIR]\nusage: test.py [-h] [--model MODEL] [-j N] [--batch-size N] [-u U] [-c PATH]\n               [--manual-seed MANUAL_SEED] [--device DEVICE]\n               [--dataset DATASET] [--dataset-dir DATASET_DIR]\n               [--attack-type ATTACK_TYPE] [--target_label TARGET_LABEL]\nPython 3.10.22, PyTorch 2.7.1+cpu, torchvision 0.22.1+cpu, CUDA available: False\nResNet-18 forward: (4, 10), all finite\nBNP pruning + forward: (4, 10), all finite\n",
+ "stderr": "",
+ "duration": 8.595,
+ "timed_out": false,
+ "error": null
+}
+[   273s] round 9 CALLS run_command_in_container({"container": "ep-bnp", "command": "set -euo pipefail\npython train.py --help | sed -n '1p'\npython test.py --help | sed -n '1p'\npython - <<'PY'\nfrom types import SimpleNamespace\nimport torch\nimport train\nfrom models import get_model\nfrom utils import TensorsDataset\n\ntorch.set_num_threads(1)\ntorch.manual_seed(0)\ntrain.args = SimpleNamespace(device='cpu')\nmodel = get_model('resnet18', 10)\nloader = torch.utils.data.DataLoader(TensorsDataset(torch.randn(4, 3, 32, 32), torch.arange(4)), batch_size=4)\noptimizer = torch.optim.SGD(model.parameters(), lr=0.01)\nscheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=1)\nparameter = next(model.parameters())\nbefore = parameter.detach().clone()\nloss = train.train(model, loader, optimizer, scheduler)\nassert torch.isfinite(torch.tensor(loss)) and not torch.equal(before, parameter.detach())\nprint(f'One synthetic CPU training batch: finite loss ({loss / 4:.3f}), parameters updated')\nPY", "cwd": "/workspace", "timeout": 60})
+[   280s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "set -euo pipefail\npython train.py --help | sed -n '1p'\npython test.py --help | sed -n '1p'\npython - <<'PY'\nfrom types import SimpleNamespace\nimport torch\nimport train\nfrom models import get_model\nfrom utils import TensorsDataset\n\ntorch.set_num_threads(1)\ntorch.manual_seed(0)\ntrain.args = SimpleNamespace(device='cpu')\nmodel = get_model('resnet18', 10)\nloader = torch.utils.data.DataLoader(TensorsDataset(torch.randn(4, 3, 32, 32), torch.arange(4)), batch_size=4)\noptimizer = torch.optim.SGD(model.parameters(), lr=0.01)\nscheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=1)\nparameter = next(model.parameters())\nbefore = parameter.detach().clone()\nloss = train.train(model, loader, optimizer, scheduler)\nassert torch.isfinite(torch.tensor(loss)) and not torch.equal(before, parameter.detach())\nprint(f'One synthetic CPU training batch: finite loss ({loss / 4:.3f}), parameters updated')\nPY",
+ "exit_code": 0,
+ "stdout": "usage: train.py [-h] [--model MODEL] [-j N] [--epochs N] [--batch-size N]\nusage: test.py [-h] [--model MODEL] [-j N] [--batch-size N] [-u U] [-c PATH]\nOne synthetic CPU training batch: finite loss (2.446), parameters updated\n",
+ "stderr": "\n  0%|          | 0/1 [00:00<?, ?it/s]\nAverage Loss: 2.45:   0%|          | 0/1 [00:00<?, ?it/s]\nAverage Loss: 2.45: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:00<00:00,  4.29it/s]\nAverage Loss: 2.45: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:00<00:00,  4.29it/s]\n",
+ "duration": 6.919,
+ "timed_out": false,
+ "error": null
+}
+[   282s] round 10 CALLS container_status({"container": ""})
+[   283s]   <- container_status:
+{"ok": true, "containers": [{"container": "uap", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "uap", "id": "6b5fbdc0b812", "image": "tml/uap:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/uap"}, "started_at": "2026-12-13T05:45:16.022170455Z", "usable": true}, {"container": "spectral-signatures", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "spectral-signatures", "id": "e2f525fe7a89", "image": "tml/spectral_signatures:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:45:16.232350484Z", "usable": true}, {"container": "deeplift", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "deeplift", "id": "0a16f7991520", "image": "tml/deeplift:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/deeplift"}, "started_at": "2026-12-13T05:45:29.496740754Z", "usable": true}, {"container": "optimized-preprocessing", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "optimized-preprocessing", "id": "781e37e65efb", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:45:58.341733434Z", "usable": true}, {"container": "ipmix", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ipmix", "id": "f1c263372b27", "image": "tml/ipmix:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:46:32.012352502Z", "usable": true}, {"container": "protopnet", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "protopnet", "id": "0a9e0847a7b9", "image": "tml/protopnet:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:47:03.481484837Z", "usable": true}, {"container": "ep-bnp", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ep-bnp", "id": "c10d274c3fe7", "image": "tml/ep_bnp:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:47:07.44980638Z", "usable": true}, {"container": "cert-watermark", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "cert-watermark", "id": "326eb047f996", "image": "tml/cert_watermark:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:47:12.225443681Z", "usable": true}, {"container": "ffb", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ffb", "id": "80b51d0ec1c4", "image": "tml/ffb:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/src"}, "started_at": "2026-12-13T05:47:22.37893778Z", "usable": true}]}
+[   289s] round 11 AGENT SAYS:
+Built `tml/ep_bnp:latest` and left the `ep-bnp` container **running and healthy** in `/workspace`. The repository source was not modified.
+
+### Offline smoke tests
+
+| Check | Result |
+|---|---|
+| `python train.py --help` and `python test.py --help` | Both printed usage and exited successfully. |
+| Framework imports and CUDA check | Python 3.10.22, PyTorch 2.7.1+cpu, torchvision 0.22.1+cpu; CUDA unavailable. |
+| Repository ResNet-18 forward pass and `defense.BNP` pruning on synthetic inputs | Both produced finite outputs of shape `(4, 10)`. |
+| One synthetic batch through `train.train` | Finite mean loss (`2.446`); model parameters updated. |
+
+No datasets or checkpoints were downloaded. `train.py` defaults to CUDA but accepts `--device cpu`. The full `test.py` workflow calls EP, which hardcodes `.cuda()` and cannot run on this CPU image. For that workflow, rebuild with `--build-arg PYTORCH_VARIANT=cu126` and run with `--gpus all` on a compatible NVIDIA host. The CUDA build and end-to-end workflows were not tested.
+
+### Final Dockerfile
+
+```dockerfile
+FROM python:3.10-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /workspace
+
+# Use --build-arg PYTORCH_VARIANT=cu126 for a compatible NVIDIA host.
+ARG PYTORCH_VARIANT=cpu
+RUN python -m pip install --upgrade "pip==25.3" && \
+    python -m pip install --index-url "https://download.pytorch.org/whl/${PYTORCH_VARIANT}" \
+    --extra-index-url https://pypi.org/simple \
+    "torch==2.7.1+${PYTORCH_VARIANT}" "torchvision==0.22.1+${PYTORCH_VARIANT}"
+RUN python -m pip install "torchattacks==3.5.1" "tqdm==4.67.1" && python -m pip check
+
+COPY . /workspace
+CMD ["bash"]
+```
+
+==== SUMMARY ====
+time: 289s, agent rounds: 11
+tool calls: build_image x2, container_status x1, generate_dockerfile x1, inspect_repo x1, provision_container x1, read_file x7, run_command_in_container x2
+images built: tml/ep_bnp:latest
+
+LAST THING THE AGENT SAID:
+Built `tml/ep_bnp:latest` and left the `ep-bnp` container **running and healthy** in `/workspace`. The repository source was not modified.
+
+### Offline smoke tests
+
+| Check | Result |
+|---|---|
+| `python train.py --help` and `python test.py --help` | Both printed usage and exited successfully. |
+| Framework imports and CUDA check | Python 3.10.22, PyTorch 2.7.1+cpu, torchvision 0.22.1+cpu; CUDA unavailable. |
+| Repository ResNet-18 forward pass and `defense.BNP` pruning on synthetic inputs | Both produced finite outputs of shape `(4, 10)`. |
+| One synthetic batch through `train.train` | Finite mean loss (`2.446`); model parameters updated. |
+
+No datasets or checkpoints were downloaded. `train.py` defaults to CUDA but accepts `--device cpu`. The full `test.py` workflow calls EP, which hardcodes `.cuda()` and cannot run on this CPU image. For that workflow, rebuild with `--build-arg PYTORCH_VARIANT=cu126` and run with `--gpus all` on a compatible NVIDIA host. The CUDA build and end-to-end workflows were not tested.
+
+### Final Dockerfile
+
+```dockerfile
+FROM python:3.10-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /workspace
+
+# Use --build-arg PYTORCH_VARIANT=cu126 for a compatible NVIDIA host.
+ARG PYTORCH_VARIANT=cpu
+RUN python -m pip install --upgrade "pip==25.3" && \
+    python -m pip install --index-url "https://download.pytorch.org/whl/${PYTORCH_VARIANT}" \
+    --extra-index-url https://pypi.org/simple \
+    "torch==2.7.1+${PYTORCH_VARIANT}" "torchvision==0.22.1+${PYTORCH_VARIANT}"
+RUN python -m pip install "torchattacks==3.5.1" "tqdm==4.67.1" && python -m pip check
+
+COPY . /workspace
+CMD ["bash"]
+```

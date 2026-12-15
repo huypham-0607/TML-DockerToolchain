@@ -1,0 +1,23 @@
+
+=== deeplift: https://github.com/kundajelab/deeplift @ 0201a21 (template)
+--- deeplift: generated /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/deeplift/Dockerfile
+    note: tensorflow==1.14.0: the dependency files do not pin tensorflow; version from docs:README.md
+    note: protobuf<3.20: tensorflow 1.14.0 does not import with protobuf 4
+    note: h5py<3: Keras with tensorflow 1.14.0 cannot load saved models with h5py 3
+    note: keras==2.2.4: named in the documentation, works with tensorflow 1.14.0
+    note: setuptools<70: older code and packages import pkg_resources, which newer setuptools removed
+    note: installed from imports that no dependency file declares (unpinned, best effort): matplotlib nose simdna PyYAML. Pin them, or remove any that are not real dependencies
+    note: the code imports the repository itself as the package `deeplift`: copied to /workspace/deeplift, with /workspace and /workspace/deeplift on PYTHONPATH
+--- deeplift: smoke test in tml-eval/deeplift:template
+deeplift from /workspace/deeplift/deeplift
+Wrapping the inputs in a list...
+conversion ok: 11 DeepLIFT layers, forward pass equals Keras
+scores ok: DeepLIFT_GenomicsDefault, sum to delta
+scores ok: RevealCancel, sum to delta
+scores ok: Rescale, sum to delta
+scores ok: Gradient
+scores ok: GuidedBackprop
+integrated gradients ok, completeness error 3.6e-07
+dinucleotide-shuffled references ok
+repository tests ok: 53 tests in 17 files passed; skipped files: none
+SMOKE OK

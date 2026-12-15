@@ -1,0 +1,702 @@
+PROMPT: Containerize the repository at /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb so that its code can run. At the end, show the final Dockerfile you used.
+step limit: 150
+
+[     8s] round 1 CALLS inspect_repo({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb", "search": false})
+[     8s]   <- inspect_repo:
+{
+ "root": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb",
+ "primary_language": "Python",
+ "languages": {
+  "Python": 26,
+  "Jupyter Notebook": 1
+ },
+ "total_files": 37,
+ "tree": "ffb/\n\u251c\u2500\u2500 benchmark/\n\u2502   \u2514\u2500\u2500 benchmark_tabular.py\n\u251c\u2500\u2500 datasets/\n\u2502   \u2514\u2500\u2500 readme.md\n\u251c\u2500\u2500 img/\n\u2502   \u251c\u2500\u2500 ffb.png\n\u2502   \u251c\u2500\u2500 ffb_long.png\n\u2502   \u251c\u2500\u2500 table3.png\n\u2502   \u251c\u2500\u2500 table4.png\n\u2502   \u2514\u2500\u2500 tradeoffs.png\n\u251c\u2500\u2500 src/\n\u2502   \u251c\u2500\u2500 dataset.py\n\u2502   \u251c\u2500\u2500 ffb_image_diffdp.py\n\u2502   \u251c\u2500\u2500 ffb_image_diffeodd.py\n\u2502   \u251c\u2500\u2500 ffb_image_diffeopp.py\n\u2502   \u251c\u2500\u2500 ffb_image_erm.py\n\u2502   \u251c\u2500\u2500 ffb_image_hsic.py\n\u2502   \u251c\u2500\u2500 ffb_image_pr.py\n\u2502   \u251c\u2500\u2500 ffb_tabular_adv.py\n\u2502   \u251c\u2500\u2500 ffb_tabular_adv_gr.py\n\u2502   \u251c\u2500\u2500 ffb_tabular_cfair.py\n\u2502   \u251c\u2500\u2500 ffb_tabular_diffdp.py\n\u2502   \u251c\u2500\u2500 ffb_tabular_diffeodd.py\n\u2502   \u251c\u2500\u2500 ffb_tabular_diffeopp.py\n\u2502   \u251c\u2500\u2500 ffb_tabular_erm.py\n\u2502   \u251c\u2500\u2500 ffb_tabular_hsic.py\n\u2502   \u251c\u2500\u2500 ffb_tabular_laftr.py\n\u2502   \u251c\u2500\u2500 ffb_tabular_pr.py\n\u2502   \u251c\u2500\u2500 ffb_text_diffdp.py\n\u2502   \u251c\u2500\u2500 ffb_text_erm.py\n\u2502   \u251c\u2500\u2500 ffb_text_hsic.py\n\u2502   \u251c\u2500\u2500 ffb_text_pr.py\n\u2502   \u251c\u2500\u2500 loss.py\n\u2502   \u251c\u2500\u2500 metrics.py\n\u2502   \u251c\u2500\u2500 networks.py\n\u2502   \u2514\u2500\u2500 utils.py\n\u251c\u2500\u2500 tutorial/\n\u2502   \u2514\u2500\u2500 tutorial_on_adult_dataset.ipynb\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 LICENSE\n\u251c\u2500\u2500 readme.md\n\u2514\u2500\u2500 requirements.txt",
+ "important_files": {
+  "dependencies": [
+   "requirements.txt"
+  ],
+  "documentation": [
+   "readme.md",
+   "datasets/readme.md"
+  ],
+  "license": [
+   "LICENSE"
+  ]
+ },
+ "existing_docker": {
+  "present": false,
+  "dockerfiles": [],
+  "compose": [],
+  "apptainer": []
+ },
+ "large_files": [],
+ "dependency_files": [
+  "requirements.txt"
+ ],
+ "python_requires": [],
+ "packages": {
+  "appdirs": "1.4.4",
+  "certifi": "2022.12.7",
+  "charset-normalizer": "3.1.0",
+  "click": "8.1.3",
+  "docker-pycreds": "0.4.0",
+  "gitdb": "4.0.10",
+  "gitpython": "3.1.31",
+  "idna": "3.4",
+  "joblib": "1.2.0",
+  "markupsafe": "2.0.1",
+  "numpy": "1.24.2",
+  "packaging": "23.0",
+  "pandas": "1.5.3",
+  "pathtools": "0.1.2",
+  "patsy": "0.5.3",
+  "pillow": "9.4.0",
+  "pip": "23.0.1",
+  "protobuf": "4.22.1",
+  "psutil": "5.9.4",
+  "python-dateutil": "2.8.2",
+  "pytz": "2022.7.1",
+  "pyyaml": "6.0",
+  "pyzmq": "24.0.1",
+  "requests": "2.28.2",
+  "scikit-learn": "1.2.2",
+  "scipy": "1.10.1",
+  "sentry-sdk": "1.17.0",
+  "setproctitle": "1.3.2",
+  "setuptools": "65.6.3",
+  "six": "1.16.0",
+  "smmap": "5.0.0",
+  "statsmodels": "0.13.5",
+  "tabulate": "0.9.0",
+  "threadpoolctl": "3.1.0",
+  "torch": "1.13.1+cu116",
+  "torchaudio": "0.13.1+cu116",
+  "torchvision": "0.14.1+cu116",
+  "typing-extensions": "4.5.0",
+  "urllib3": "1.26.15",
+  "wandb": "0.14.0",
+  "wheel": "0.38.4",
+  "zmq": "0.0.0"
+ },
+ "conda_channels": [],
+ "index_urls": [],
+ "install_commands": [
+  "pip install -r requirements.txt",
+  "git clone https://github.com/ahxt/fair_fairness_benchmark.git",
+  "conda create --name ffb_env python=3.8",
+  "conda activate ffb_env",
+  "pip install wandb"
+ ],
+ "setup_sections": [
+  "readme.md > 4.1 Setup",
+  "readme.md > Step 3: Setting Up Conda Environment",
+  "readme.md > Step 5: Running the Code",
+  "readme.md > 6. Running Logs"
+ ],
+ "search_results": [],
+ "environment": {
+  "python": {
+   "value": "3.8",
+   "confidence": 0.6,
+   "constraints": [
+    ">=3.6",
+    ">=3.7,<=3.10"
+   ],
+   "conflict": false
+  },
+  "cuda": {
+   "value": "11.6",
+   "confidence": 0.9,
+   "constraints": [],
+   "conflict": true
+  },
+  "cudnn": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  },
+  "torch": {
+   "value": "1.13.1",
+   "confidence": 0.96,
+   "constraints": [],
+   "conflict": false
+  }
+ },
+ "frameworks": [
+  "torch"
+ ],
+ "third_party_imports": [
+  "folktables",
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "scipy",
+  "seaborn",
+  "sklearn",
+  "statsmodels",
+  "tabulate",
+  "torch",
+  "torchvision",
+  "wandb"
+ ],
+ "imports_itself_as": null,
+ "gpu": {
+  "uses_cuda": true,
+  "gpu_required": true,
+  "needs_nvcc": false,
+  "hardcoded_cuda": [
+   "src/loss.py:85",
+   "src/loss.py:86",
+   "src/loss.py:89",
+   "src/loss.py:109",
+   "src/loss.py:110",
+   "src/loss.py:246",
+   "src/loss.py:247"
+  ]
+ },
+ "warnings": [
+  "CUDA is used without an availability check in 7 place(s) (e.g. .cuda() / device='cuda'); the code will likely fail on a machine without a GPU",
+  "conflicting cuda versions: chose 11.6, also seen ['11.7']"
+ ]
+}
+[    14s] round 2 CALLS generate_dockerfile({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb"})
+[    14s] round 2 CALLS ls({"path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb"})
+[    14s]   <- ls:
+['/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/.git/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/.gitignore', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/LICENSE', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/benchmark/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/datasets/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/img/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/readme.md', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/requirements.txt', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/src/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/tutorial/']
+[    14s]   <- generate_dockerfile:
+{
+ "dockerfile": "FROM python:3.8-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive WANDB_MODE=disabled\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git libtk8.6 \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install \"setuptools<70\"\nRUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \"torch==1.13.1\" \"torchvision==0.14.1\" \"torchaudio==0.13.1\"\nRUN pip freeze | grep -iE '^(torch|torchvision|torchaudio)==' > /tmp/torch-constraints.txt\nCOPY requirements.txt /tmp/requirements-src-0.txt\nRUN grep -viE '^\\s*(torch|torchvision|torchaudio)\\s*($|[=<>!~;\\[])' /tmp/requirements-src-0.txt > /tmp/requirements-0.txt; pip install -r /tmp/requirements-0.txt -c /tmp/torch-constraints.txt\nRUN for p in folktables matplotlib seaborn; do pip install \"$p\" -c /tmp/torch-constraints.txt || echo \"could not install $p (guessed from imports)\"; done\nCOPY . /workspace\nCMD [\"bash\"]\n",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ffb/Dockerfile",
+ "notes": [
+  "the code imports tkinter, which needs libtk8.6 on a slim image: added to apt-get",
+  "the code uses wandb: WANDB_MODE=disabled so that scripts run without a wandb login (set WANDB_MODE=online at run time to log)",
+  "setuptools<70: older code and packages import pkg_resources, which newer setuptools removed",
+  "torch: CPU build (https://download.pytorch.org/whl/cpu). Docker on this machine cannot attach an NVIDIA GPU, or TML_TORCH_BUILD=cpu. On a GPU host, use the CUDA index instead (for example https://download.pytorch.org/whl/cu118)",
+  "requirements pin local versions (cu116) that exist only on the PyTorch index: installed without the suffix from the index above, and filtered out of requirements files",
+  "installed from imports that no dependency file declares (unpinned, best effort): folktables matplotlib seaborn. Pin them, or remove any that are not real dependencies",
+  "code calls CUDA without checking for a GPU (src/loss.py:85, src/loss.py:86, src/loss.py:89 ...): that code needs an NVIDIA GPU (run the container with --gpus all on a GPU host); the rest may run on CPU"
+ ]
+}
+[    19s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/readme.md", "offset": 75, "limit": 120})
+[    19s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/requirements.txt", "offset": 0, "limit": 100})
+[    19s] round 3 CALLS grep({"pattern": ".cuda()", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/src", "glob": "*.py", "output_mode": "content", "max_count": 30})
+[    19s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/src/networks.py", "offset": 0, "limit": 115})
+[    19s]   <- read_file:
+@@ lines 76-195 of 196 | next offset 195 @@
+<img width="600" src="./img/tradeoffs.png">
+
+
+
+
+## 4. How to Run
+### 4.1 Setup
+To install the Fair Fairness Benchmark, simply clone this repository and install the required dependencies by running the following command:
+
+```
+pip install -r requirements.txt
+```
+### 4.2 Run Example
+```
+python -u ./ffb_tabular_erm.py --dataset acs --model erm --sensitive_attr age --target_attr income --batch_size 32 --seed 89793 --log_freq 1 --num_training_steps 150
+python -u ./ffb_tabular_diffdp.py --dataset acs --model diffdp --sensitive_attr race --target_attr income --batch_size 4096 --lam 1.4 --seed 89793 --log_freq 1 --num_training_steps 150
+wait;
+```
+
+## 5. Step-by-Step Guideline for Running FFB
+
+### Step 1: System Preparation
+Ensure you have Anaconda or Miniconda installed on your system. If not, download and install from the official [Miniconda](https://docs.conda.io/en/latest/miniconda.html) site. The important python packages are:
+```bash
+pandas==1.5.3
+torch==1.13.1+cu116
+wandb==0.14.0
+scikit-learn==1.2.2
+tabulate==0.9.0
+statsmodels==0.13.5
+```
+
+### Step 2: Clone the Repository
+```bash
+# Navigate to your preferred directory
+cd path/to/your/directory
+
+# Clone the repository from GitHub
+git clone https://github.com/ahxt/fair_fairness_benchmark.git
+```
+
+### Step 3: Setting Up Conda Environment
+```bash
+# Navigate to the cloned directory
+cd fair_fairness_benchmark
+
+# Create a new conda environment
+conda create --name ffb_env python=3.8
+
+# Activate the environment
+conda activate ffb_env
+
+# Install required packages
+pip install -r requirements.txt
+```
+
+### Step 4: Setting up wandb
+Weights & Biases is a tool used for experiment tracking. Our code in the repository uses `wandb`. We highly recomend to use wandb for tracking, if not, you can just only delete the all lines of codes that inlcudes "wandb". Ples follow these steps to setup wandb.
+
+```bash
+# Install wandb
+pip install wandb
+
+# Login to your wandb account. If you don't have one, you'll be prompted to create it.
+wandb login
+```
+
+### Step 5: Running the Code
+Before running, ensure you've downloaded the necessary datasets as per the instructions in `datasets/readme.md`.
+
+```bash
+# Run the first example
+python -u ./ffb_tabular_erm.py --dataset acs --model erm --sensitive_attr age --target_attr income --batch_size 32 --seed 89793 --log_freq 1 --num_training_steps 150
+
+# Run the second example
+python -u ./ffb_tabular_diffdp.py --dataset acs --model diffdp --sensitive_attr race --target_attr income --batch_size 4096 --lam 1.4 --seed 89793 --log_freq 1 --num_training_steps 150
+```
+
+## 6. Running Logs
+
+
+|     Dataset (Method)       | name           | wandb logs | #Runs  | Wall_time/GPU_Hours |
+|    :-------------          | :------------- |:------------- | :---- | :-------------- |
+|    Tabular (ERM)           | exp1\.erm      |https://wandb.ai/fair_benchmark/exp1.erm      | 190   | 35              |
+|    Tabular (Adv)           | exp1\.adv\_gr  |https://wandb.ai/fair_benchmark/exp1.adv_gr   | 2660  | 863             |
+|    Image   (ERM)           | exp2\.erm      |https://wandb.ai/fair_benchmark/exp2.erm      | 720   | 166             |
+|    Image   (DiffDP)        | exp2\.diffdp   |https://wandb.ai/fair_benchmark/exp2.diffdp   | 5040  | 1213            |
+|    Image   (DiffEopp)      | exp2\.diffeopp |https://wandb.ai/fair_benchmark/exp2.diffeopp | 5040  | 1215            |
+|    Tabular (ERM)           | exp1\.pr       |https://wandb.ai/fair_benchmark/exp1.pr       | 2850  | 312             |
+|    Tabular (HSIC)          | exp1\.hsic     |https://wandb.ai/fair_benchmark/exp1.hsic     | 2850  | 749             |
+|    Image   (ERM)           | exp2\.diffeodd |https://wandb.ai/fair_benchmark/exp2.diffeodd | 5040  | 2638            |
+|    Tabular (ERM)           | exp1\.laftr    |https://wandb.ai/fair_benchmark/exp1.laftr    | 1902  | 199             |
+|    Tabular (DiffEopp)      | exp1\.diffeopp |https://wandb.ai/fair_benchmark/exp1.diffeopp | 2660  | 533             |
+|    Tabular (DiffEodd)      | exp1\.diffeodd |https://wandb.ai/fair_benchmark/exp1.diffeodd | 2664  | 529             |
+|    Image   (Pr)            | exp2\.pr       |https://wandb.ai/fair_benchmark/exp2.pr       | 5402  | 2860            |
+|    Tabular (DiffDP)        | exp1\.diffdp   |https://wandb.ai/fair_benchmark/exp1.diffdp   | 2660  | 523             |
+|    Image   (HSIC)          | exp2\.hsic     |https://wandb.ai/fair_benchmark/exp2.hsic     | 5401  | 2593            |
+|    Total                   | total          |https://wandb.ai/fair_benchmark/              | 45079 | 14428           |
+
+
+
+## 7. Contributing
+We welcome contributions from the research community to improve and extend the Fair Fairness Benchmark. If you have an idea for a new metric or algorithm, or would like to report a bug, please open an issue or submit a pull request.
+
+
+## 8. License
+The Fair Fairness Benchmark is released under the MIT License.
+
+---
+If you find our resources useful, please kindly cite our paper.
+
+```bibtex
+@misc{han2023ffb,
+      title={FFB: A Fair Fairness Benchmark for In-Processing Group Fairness Methods}, 
+      author={Xiaotian Han and Jianfeng Chi and Yu Chen and Qifan Wang and Han Zhao and Na Zou and Xia Hu},
+      year={2023},
+      eprint={2306.09468},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG}
+}
+[    19s]   <- read_file:
+@@ lines 1-42 of 42 @@
+appdirs==1.4.4
+certifi==2022.12.7
+charset-normalizer==3.1.0
+click==8.1.3
+docker-pycreds==0.4.0
+gitdb==4.0.10
+GitPython==3.1.31
+idna==3.4
+joblib==1.2.0
+MarkupSafe==2.0.1
+numpy==1.24.2
+packaging==23.0
+pandas==1.5.3
+pathtools==0.1.2
+patsy==0.5.3
+Pillow==9.4.0
+pip==23.0.1
+protobuf==4.22.1
+psutil==5.9.4
+python-dateutil==2.8.2
+pytz==2022.7.1
+PyYAML==6.0
+pyzmq==24.0.1
+requests==2.28.2
+scikit-learn==1.2.2
+scipy==1.10.1
+sentry-sdk==1.17.0
+setproctitle==1.3.2
+setuptools==65.6.3
+six==1.16.0
+smmap==5.0.0
+statsmodels==0.13.5
+tabulate==0.9.0
+threadpoolctl==3.1.0
+torch==1.13.1+cu116
+torchaudio==0.13.1+cu116
+torchvision==0.14.1+cu116
+typing_extensions==4.5.0
+urllib3==1.26.15
+wandb==0.14.0
+wheel==0.38.4
+zmq==0.0.0
+[    19s]   <- read_file:
+@@ lines 1-115 of 473 | next offset 115 @@
+import torchvision
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.autograd import Function
+
+
+
+class GradReverse(Function):
+    """
+    borrwed from https://github.com/hanzhaoml/ICLR2020-CFair/blob/master/models.py
+    Implement the gradient reversal layer for the convenience of domain adaptation neural network.
+    The forward part is the identity function while the backward part is the negative function.
+    """
+
+    @staticmethod
+    def forward(ctx, x):
+        return x.view_as(x)
+
+    @staticmethod
+    def backward(ctx, grad_output):
+        return grad_output.neg()
+
+
+def grad_reverse(x):
+    return GradReverse.apply(x)
+
+
+
+# class MLP_dep(nn.Module):
+
+#     def __init__(self, n_features, n_hidden=256, p_dropout=0.2, num_classes=1, num_layers=4):
+#         super(MLP_dep, self).__init__()
+#         self.num_layers = num_layers
+#         self.num_classes = num_classes
+#         self.n_features = n_features
+#         self.n_hidden = n_hidden
+#         self.p_dropout = p_dropout
+
+#         assert num_layers >= 2, "num_layers must be >= 2"
+
+#         self.network = nn.ModuleList()
+#         for layer in range(num_layers):
+#             if layer == 0:
+#                 self.network.append( nn.Linear(n_features, n_hidden) )
+#             else:
+#                 self.network.append( nn.Linear(n_hidden, n_hidden) )
+#         self.network.append( nn.Linear(n_hidden, num_classes) )
+
+#     def forward(self, x):
+#         for layer in range(self.num_layers+1):
+#             x = self.network[layer](x)
+#             if layer != self.num_layers:
+#                 if layer == self.num_layers - 1:
+#                     h = x
+#                 x = F.relu(x)
+#                 x = F.dropout(x, training=self.training)
+#         return h, torch.sigmoid(x)
+
+
+
+class MLP(nn.Module):
+
+    def __init__(self, n_features, mlp_layers= [512, 256, 64], p_dropout=0.2, num_classes=1):
+        super(MLP, self).__init__()
+        self.num_classes = num_classes
+        self.mlp_layers = [n_features] + mlp_layers
+        self.p_dropout = p_dropout
+
+        self.network = nn.ModuleList( [nn.Linear(i, o) for i, o in zip( self.mlp_layers[:-1], self.mlp_layers[1:])] )
+        self.head = nn.Linear(self.mlp_layers[-1], num_classes)
+
+    def forward(self, x):
+        for layer in self.network:
+            x = layer(x)
+            x = F.relu(x)
+            x = F.dropout(x, training=self.training)
+        h = x
+        x = self.head(x)
+        return h, torch.sigmoid(x)
+
+
+
+
+class AdvDebiasing(nn.Module):
+    """
+    modified from https://github.com/hanzhaoml/ICLR2020-CFair/blob/master/models.py
+    Multi-layer perceptron with adversarial training for fairness.
+    """
+
+    def __init__(self, n_features, num_classes=1, hidden_layers=[60], adversary_layers=[50]):
+        super(AdvDebiasing, self).__init__()
+        self.input_dim = n_features
+        self.num_classes = num_classes
+        self.num_hidden_layers = len(hidden_layers)
+        self.num_neurons = [self.input_dim] + hidden_layers
+
+        # Parameters of hidden, fully-connected layers, feature learning component.
+        self.hiddens = nn.ModuleList([nn.Linear(self.num_neurons[i], self.num_neurons[i + 1])for i in range(self.num_hidden_layers)])
+        
+        # Parameter of the final softmax classification layer.
+        self.softmax = nn.Linear(self.num_neurons[-1], self.num_classes)
+
+        # Parameter of the adversary classification layer.
+        self.num_adversaries = [self.num_neurons[-1]] + adversary_layers
+        self.num_adversaries_layers = len(adversary_layers)
+        self.adversaries = nn.ModuleList([nn.Linear(self.num_adversaries[i], self.num_adversaries[i + 1])for i in range(self.num_adversaries_layers)])
+        self.sensitive_cls = nn.Linear(self.num_adversaries[-1], 1)
+
+    def forward(self, inputs):
+        h_relu = inputs
+        for hidden in self.hiddens:
+            h_relu = F.relu(hidden(h_relu))
+
+        # Classification probability.
+[    19s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/src/loss.py:
+  85:         K = GaussianKernelMatrix(x, self.s_x).cuda()
+  86:         L = GaussianKernelMatrix(y, self.s_y).cuda()
+  88:         # H = H.double().cuda()
+  89:         H = H.cuda()
+  246:         x = x.cuda()
+  247:         y = y.cuda()
+[    25s] round 4 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb", "dockerfile": "FROM python:3.8-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 WANDB_MODE=disabled MPLBACKEND=Agg\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git libtk8.6 \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nARG TORCH_VARIANT=cpu\nRUN python -m pip install --index-url \"https://download.pytorch.org/whl/${TORCH_VARIANT}\" \\\n    \"torch==1.13.1+${TORCH_VARIANT}\" \"torchvision==0.14.1+${TORCH_VARIANT}\" \"torchaudio==0.13.1+${TORCH_VARIANT}\"\nCOPY requirements.txt /tmp/requirements-original.txt\nRUN grep -vE '^(torch|torchvision|torchaudio)==' /tmp/requirements-original.txt > /tmp/requirements.txt \\\n    && python -m pip install -r /tmp/requirements.txt folktables==0.0.12 matplotlib==3.7.5 seaborn==0.12.2 \\\n    && python -m pip check\nCOPY src/ /workspace/src/\nCOPY benchmark/ /workspace/benchmark/\nCOPY datasets/ /workspace/datasets/\nCOPY tutorial/ /workspace/tutorial/\nCOPY img/ /workspace/img/\nCOPY readme.md LICENSE requirements.txt /workspace/\nWORKDIR /workspace/src\nCMD [\"bash\"]\n", "tag": "tml/ffb:latest"})
+[   102s]   <- build_image:
+{
+ "success": false,
+ "image": null,
+ "exit_code": 1,
+ "log_tail": "6   Downloading https://download-r2.pytorch.org/whl/cpu/torchaudio-0.13.1%2Bcpu-cp38-cp38-linux_x86_64.whl (4.0 MB)\n#8 33.34      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 4.0/4.0 MB 2.0 MB/s eta 0:00:00\n#8 33.50 Collecting typing-extensions\n#8 33.50   Obtaining dependency information for typing-extensions from https://files.pythonhosted.org/packages/8b/54/b1ae86c0973cc6f0210b53d508ca3641fb6d0c56823f288d108bc7ab3cc8/typing_extensions-4.13.2-py3-none-any.whl.metadata\n#8 33.77   Downloading typing_extensions-4.13.2-py3-none-any.whl.metadata (3.0 kB)\n#8 33.77 Discarding https://files.pythonhosted.org/packages/8b/54/b1ae86c0973cc6f0210b53d508ca3641fb6d0c56823f288d108bc7ab3cc8/typing_extensions-4.13.2-py3-none-any.whl#sha256=a439e7c04b49fec3e5d3e2beaa21755cadbbdc391694e28ccdd36ca4a1408f8c (from https://download.pytorch.org/whl/cpu/typing-extensions/) (requires-python:>=3.8): Requested typing-extensions from https://files.pythonhosted.org/packages/8b/54/b1ae86c0973cc6f0210b53d508ca3641fb6d0c56823f288d108bc7ab3cc8/typing_extensions-4.13.2-py3-none-any.whl#sha256=a439e7c04b49fec3e5d3e2beaa21755cadbbdc391694e28ccdd36ca4a1408f8c (from torch==1.13.1+cpu) has inconsistent Name: expected 'typing-extensions', but metadata has 'typing_extensions'\n#8 33.83   Downloading typing_extensions-4.13.2.tar.gz (106 kB)\n#8 33.96      \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 107.0/107.0 kB 829.2 kB/s eta 0:00:00\n#8 33.97   Installing build dependencies: started\n#8 35.13   Installing build dependencies: finished with status 'error'\n#8 35.13   error: subprocess-exited-with-error\n#8 35.13   \n#8 35.13   \u00d7 pip subprocess to install build dependencies did not run successfully.\n#8 35.13   \u2502 exit code: 1\n#8 35.13   \u2570\u2500> [3 lines of output]\n#8 35.13       Looking in indexes: https://download.pytorch.org/whl/cpu\n#8 35.13       ERROR: Could not find a version that satisfies the requirement flit_core<4,>=3.11 (from versions: none)\n#8 35.13       ERROR: No matching distribution found for flit_core<4,>=3.11\n#8 35.13       [end of output]\n#8 35.13   \n#8 35.13   note: This error originates from a subprocess, and is likely not a problem with pip.\n#8 35.13 error: subprocess-exited-with-error\n#8 35.13 \n#8 35.13 \u00d7 pip subprocess to install build dependencies did not run successfully.\n#8 35.13 \u2502 exit code: 1\n#8 35.13 \u2570\u2500> See above for output.\n#8 35.13 \n#8 35.13 note: This error originates from a subprocess, and is likely not a problem with pip.\n#8 ERROR: process \"/bin/sh -c python -m pip install --index-url \\\"https://download.pytorch.org/whl/${TORCH_VARIANT}\\\"     \\\"torch==1.13.1+${TORCH_VARIANT}\\\" \\\"torchvision==0.14.1+${TORCH_VARIANT}\\\" \\\"torchaudio==0.13.1+${TORCH_VARIANT}\\\"\" did not complete successfully: exit code: 1\n------\n > [ 4/13] RUN python -m pip install --index-url \"https://download.pytorch.org/whl/cpu\"     \"torch==1.13.1+cpu\" \"torchvision==0.14.1+cpu\" \"torchaudio==0.13.1+cpu\":\n35.13       [end of output]\n35.13   \n35.13   note: This error originates from a subprocess, and is likely not a problem with pip.\n35.13 error: subprocess-exited-with-error\n35.13 \n35.13 \u00d7 pip subprocess to install build dependencies did not run successfully.\n35.13 \u2502 exit code: 1\n35.13 \u2570\u2500> See above for output.\n35.13 \n35.13 note: This error originates from a subprocess, and is likely not a problem with pip.\n------\nDockerfile:7\n--------------------\n   6 |     ARG TORCH_VARIANT=cpu\n   7 | >>> RUN python -m pip install --index-url \"https://download.pytorch.org/whl/${TORCH_VARIANT}\" \\\n   8 | >>>     \"torch==1.13.1+${TORCH_VARIANT}\" \"torchvision==0.14.1+${TORCH_VARIANT}\" \"torchaudio==0.13.1+${TORCH_VARIANT}\"\n   9 |     COPY requirements.txt /tmp/requirements-original.txt\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c python -m pip install --index-url \\\"https://download.pytorch.org/whl/${TORCH_VARIANT}\\\"     \\\"torch==1.13.1+${TORCH_VARIANT}\\\" \\\"torchvision==0.14.1+${TORCH_VARIANT}\\\" \\\"torchaudio==0.13.1+${TORCH_VARIANT}\\\"\" did not complete successfully: exit code: 1\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ffb/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ffb/Dockerfile",
+ "timed_out": false
+}
+[   108s] round 5 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb", "dockerfile": "FROM python:3.8-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 WANDB_MODE=disabled MPLBACKEND=Agg\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git libtk8.6 \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nARG TORCH_VARIANT=cpu\nRUN python -m pip install --no-deps --index-url \"https://download.pytorch.org/whl/${TORCH_VARIANT}\" \\\n    \"torch==1.13.1+${TORCH_VARIANT}\" \"torchvision==0.14.1+${TORCH_VARIANT}\" \"torchaudio==0.13.1+${TORCH_VARIANT}\"\nCOPY requirements.txt /tmp/requirements-original.txt\nRUN grep -vE '^(torch|torchvision|torchaudio)==' /tmp/requirements-original.txt > /tmp/requirements.txt \\\n    && python -m pip install -r /tmp/requirements.txt folktables==0.0.12 matplotlib==3.7.5 seaborn==0.12.2 \\\n    && python -m pip check\nCOPY src/ /workspace/src/\nCOPY benchmark/ /workspace/benchmark/\nCOPY datasets/ /workspace/datasets/\nCOPY tutorial/ /workspace/tutorial/\nCOPY img/ /workspace/img/\nCOPY readme.md LICENSE requirements.txt /workspace/\nWORKDIR /workspace/src\nCMD [\"bash\"]\n", "tag": "tml/ffb:latest"})
+[   265s]   <- build_image:
+{
+ "success": true,
+ "image": "tml/ffb:latest",
+ "exit_code": 0,
+ "log_tail": "s 'done'\n#10 24.21   Created wheel for pathtools: filename=pathtools-0.1.2-py3-none-any.whl size=8807 sha256=182c9e8d0c58bef8571d735ccdf4c0a9c19267dac79f5545246f5d18823e4ba2\n#10 24.21   Stored in directory: /tmp/pip-ephem-wheel-cache-ys7d21gy/wheels/4c/8e/7e/72fbc243e1aeecae64a96875432e70d4e92f3d2d18123be004\n#10 24.21   Building wheel for zmq (setup.py): started\n#10 24.44   Building wheel for zmq (setup.py): finished with status 'done'\n#10 24.44   Created wheel for zmq: filename=zmq-0.0.0-py3-none-any.whl size=1275 sha256=3b0c58b541f79c06d69ca19b0a84d15aab0ef70b69dc0a1d7216f493c9e7bd85\n#10 24.44   Stored in directory: /tmp/pip-ephem-wheel-cache-ys7d21gy/wheels/3d/9b/51/ce9258d99aa48f7d809437392742f760d9ce7537079f5be719\n#10 24.44 Successfully built pathtools zmq\n#10 24.88 Installing collected packages: pytz, pathtools, appdirs, zipp, wheel, urllib3, typing_extensions, threadpoolctl, tabulate, smmap, six, setuptools, setproctitle, pyzmq, PyYAML, pyparsing, psutil, protobuf, Pillow, packaging, numpy, MarkupSafe, kiwisolver, joblib, idna, fonttools, cycler, click, charset-normalizer, certifi, zmq, sentry-sdk, scipy, requests, python-dateutil, patsy, importlib-resources, gitdb, docker-pycreds, contourpy, scikit-learn, pandas, matplotlib, GitPython, wandb, statsmodels, seaborn, folktables\n#10 25.00   Attempting uninstall: wheel\n#10 25.00     Found existing installation: wheel 0.44.0\n#10 25.01     Uninstalling wheel-0.44.0:\n#10 25.02       Successfully uninstalled wheel-0.44.0\n#10 25.27   Attempting uninstall: setuptools\n#10 25.27     Found existing installation: setuptools 57.5.0\n#10 25.30     Uninstalling setuptools-57.5.0:\n#10 25.39       Successfully uninstalled setuptools-57.5.0\n#10 46.77 Successfully installed GitPython-3.1.31 MarkupSafe-2.0.1 Pillow-9.4.0 PyYAML-6.0 appdirs-1.4.4 certifi-2022.12.7 charset-normalizer-3.1.0 click-8.1.3 contourpy-1.1.1 cycler-0.12.1 docker-pycreds-0.4.0 folktables-0.0.12 fonttools-4.57.0 gitdb-4.0.10 idna-3.4 importlib-resources-6.4.5 joblib-1.2.0 kiwisolver-1.4.7 matplotlib-3.7.5 numpy-1.24.2 packaging-23.0 pandas-1.5.3 pathtools-0.1.2 patsy-0.5.3 protobuf-4.22.1 psutil-5.9.4 pyparsing-3.1.4 python-dateutil-2.8.2 pytz-2022.7.1 pyzmq-24.0.1 requests-2.28.2 scikit-learn-1.2.2 scipy-1.10.1 seaborn-0.12.2 sentry-sdk-1.17.0 setproctitle-1.3.2 setuptools-65.6.3 six-1.16.0 smmap-5.0.0 statsmodels-0.13.5 tabulate-0.9.0 threadpoolctl-3.1.0 typing_extensions-4.5.0 urllib3-1.26.15 wandb-0.14.0 wheel-0.38.4 zipp-3.20.2 zmq-0.0.0\n#10 46.77 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n#10 46.89 \n#10 46.89 [notice] A new release of pip is available: 23.0.1 -> 25.0.1\n#10 46.89 [notice] To update, run: pip install --upgrade pip\n#10 47.96 No broken requirements found.\n#10 DONE 48.5s\n\n#11 [ 7/13] COPY src/ /workspace/src/\n#11 DONE 0.2s\n\n#12 [ 8/13] COPY benchmark/ /workspace/benchmark/\n#12 DONE 0.1s\n\n#13 [ 9/13] COPY datasets/ /workspace/datasets/\n#13 DONE 0.2s\n\n#14 [10/13] COPY tutorial/ /workspace/tutorial/\n#14 DONE 0.2s\n\n#15 [11/13] COPY img/ /workspace/img/\n#15 DONE 0.2s\n\n#16 [12/13] COPY readme.md LICENSE requirements.txt /workspace/\n#16 DONE 0.3s\n\n#17 [13/13] WORKDIR /workspace/src\n#17 DONE 0.1s\n\n#18 exporting to image\n#18 exporting layers\n#18 exporting layers 30.8s done\n#18 exporting manifest sha256:65f4a355bb6aab50d9cdcea2bcda613e902ac2098490881a913967d4f33ebe79 done\n#18 exporting config sha256:ab9e18497cfadba651fea383ede79330052b72bf13522d5f56244f5a3eddc386 done\n#18 exporting attestation manifest sha256:f1729e2530c01eda3174f0cca696dedb0f1146f2ff903b3a07bebca4ccc38289 0.0s done\n#18 exporting manifest list sha256:ec5816a7a66e4724aa59d96b55b2adc2bb74fe1cb93b51aca036acd38bd3329c done\n#18 naming to docker.io/tml/ffb:latest done\n#18 unpacking to docker.io/tml/ffb:latest\n#18 unpacking to docker.io/tml/ffb:latest 11.2s done\n#18 DONE 42.1s\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ffb/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/ffb/Dockerfile",
+ "timed_out": false
+}
+[   267s] round 6 CALLS provision_container({"image": "tml/ffb:latest", "name": "ffb", "gpu": "none"})
+[   269s]   <- provision_container:
+{"ok": true, "action": "created", "image": {"id": "ec5816a7a66e", "tag": "tml/ffb:latest", "built": false}, "status": {"container": "ffb", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ffb", "id": "80b51d0ec1c4", "image": "tml/ffb:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/src"}, "started_at": "2026-12-13T05:47:22.37893778Z", "usable": true}}
+[   275s] round 7 CALLS run_command_in_container({"container": "ffb", "command": "set -e\npython -c 'import sys, torch, torchvision, torchaudio; print(f\"Python {sys.version.split()[0]}; PyTorch {torch.__version__}; torchvision {torchvision.__version__}; torchaudio {torchaudio.__version__}; CUDA available: {torch.cuda.is_available()}\")'\nfor script in ffb_*.py; do\n    python \"$script\" --help >/tmp/ffb-help.txt\n    head -n 1 /tmp/ffb-help.txt\ndone", "cwd": "/workspace/src", "timeout": 120})
+[   275s] round 7 CALLS run_command_in_container({"container": "ffb", "command": "python - <<'PY'\nimport torch\nimport dataset, loss, metrics, networks, utils\ntorch.manual_seed(0)\nmodel = networks.MLP(n_features=4, mlp_layers=[8])\noptimizer = torch.optim.SGD(model.parameters(), lr=0.1)\n_, pred = model(torch.randn(8, 4))\nassert pred.shape == (8, 1)\ntarget = torch.randint(0, 2, pred.shape).float()\nobjective = torch.nn.functional.binary_cross_entropy(pred, target)\nassert torch.isfinite(objective)\nobjective.backward()\noptimizer.step()\nprint(f'FFB modules imported; MLP forward/backward/optimizer step passed: shape={tuple(pred.shape)}, loss={objective.item():.4f}')\nPY", "cwd": "/workspace/src", "timeout": 30})
+[   275s] round 7 CALLS grep({"pattern": "HSIC", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/src", "glob": "*.py", "output_mode": "content", "max_count": 35})
+[   275s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/src/ffb_image_hsic.py:
+  22: from loss import HSIC
+  323:     fair_criterion = HSIC()
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/src/ffb_tabular_hsic.py:
+  20: from loss import HSIC
+  202:     fair_criterion = HSIC()
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/src/ffb_text_hsic.py:
+  20: from loss import HSIC
+  183:     fair_criterion = HSIC()
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/src/loss.py:
+  75: # Loss  HSIC
+  76: class HSIC(torch.nn.Module):  # using linear
+  78:         super(HSIC, self).__init__()
+  90:         HSIC = torch.trace(torch.mm(L, torch.mm(H, torch.mm(K, H)))) / ((m - 1) ** 2)
+  91:         return HSIC
+[   277s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "python - <<'PY'\nimport torch\nimport dataset, loss, metrics, networks, utils\ntorch.manual_seed(0)\nmodel = networks.MLP(n_features=4, mlp_layers=[8])\noptimizer = torch.optim.SGD(model.parameters(), lr=0.1)\n_, pred = model(torch.randn(8, 4))\nassert pred.shape == (8, 1)\ntarget = torch.randint(0, 2, pred.shape).float()\nobjective = torch.nn.functional.binary_cross_entropy(pred, target)\nassert torch.isfinite(objective)\nobjective.backward()\noptimizer.step()\nprint(f'FFB modules imported; MLP forward/backward/optimizer step passed: shape={tuple(pred.shape)}, loss={objective.item():.4f}')\nPY",
+ "exit_code": 0,
+ "stdout": "FFB modules imported; MLP forward/backward/optimizer step passed: shape=(8, 1), loss=0.6812\n",
+ "stderr": "",
+ "duration": 1.774,
+ "timed_out": false,
+ "error": null
+}
+[   313s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "set -e\npython -c 'import sys, torch, torchvision, torchaudio; print(f\"Python {sys.version.split()[0]}; PyTorch {torch.__version__}; torchvision {torchvision.__version__}; torchaudio {torchaudio.__version__}; CUDA available: {torch.cuda.is_available()}\")'\nfor script in ffb_*.py; do\n    python \"$script\" --help >/tmp/ffb-help.txt\n    head -n 1 /tmp/ffb-help.txt\ndone",
+ "exit_code": 0,
+ "stdout": "Python 3.8.20; PyTorch 1.13.1+cpu; torchvision 0.14.1+cpu; torchaudio 0.13.1+cpu; CUDA available: False\nusage: ffb_image_diffdp.py [-h] [--data_path DATA_PATH]\nusage: ffb_image_diffeodd.py [-h] [--data_path DATA_PATH]\nusage: ffb_image_diffeopp.py [-h] [--data_path DATA_PATH]\nusage: ffb_image_erm.py [-h] [--data_path DATA_PATH]\nusage: ffb_image_hsic.py [-h] [--data_path DATA_PATH]\nusage: ffb_image_pr.py [-h] [--data_path DATA_PATH]\nusage: ffb_tabular_adv.py [-h] [--data_path DATA_PATH] [--dataset DATASET]\nusage: ffb_tabular_adv_gr.py [-h] [--data_path DATA_PATH]\nusage: ffb_tabular_cfair.py [-h] [--data_path DATA_PATH] [--dataset DATASET]\nusage: ffb_tabular_diffdp.py [-h] [--data_path DATA_PATH]\nusage: ffb_tabular_diffeodd.py [-h] [--data_path DATA_PATH]\nusage: ffb_tabular_diffeopp.py [-h] [--data_path DATA_PATH]\nusage: ffb_tabular_erm.py [-h] [--data_path DATA_PATH]\nusage: ffb_tabular_hsic.py [-h] [--data_path DATA_PATH]\nusage: ffb_tabular_laftr.py [-h] [--num_epochs NUM_EPOCHS]\nusage: ffb_tabular_pr.py [-h] [--data_path DATA_PATH]\nusage: ffb_text_diffdp.py [-h] [--data_path DATA_PATH] [--dataset {jigsaw}]\nusage: ffb_text_erm.py [-h] [--data_path DATA_PATH] [--dataset {jigsaw}]\nusage: ffb_text_hsic.py [-h] [--data_path DATA_PATH] [--dataset {jigsaw}]\nusage: ffb_text_pr.py [-h] [--data_path DATA_PATH] [--dataset {jigsaw}]\n",
+ "stderr": "",
+ "duration": 37.839,
+ "timed_out": false,
+ "error": null
+}
+[   315s] round 8 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/src/loss.py", "offset": 92, "limit": 27})
+[   315s]   <- read_file:
+@@ lines 93-119 of 301 | next offset 119 @@
+
+
+# Loss  PRLoss
+class PRLoss(torch.nn.Module):
+    def __init__(self):
+        super(PRLoss, self).__init__()
+
+
+    def forward(self, y_pred, s):
+        output_f = y_pred[s == 0]
+        output_m = y_pred[s == 1]
+
+        # For the mutual information,
+        # Pr[y|s] = sum{(xi,si),si=s} sigma(xi,si) / #D[xs]
+
+        # D[xs]
+        N_female = torch.tensor(output_f.shape[0]).to("cuda")
+        N_male = torch.tensor(output_m.shape[0]).to("cuda")
+
+        # male sample, #female sample
+        Dxisi = torch.stack((N_male, N_female), axis=0)
+
+        # Pr[y|s]
+        y_pred_female = torch.sum(output_f)
+        y_pred_male = torch.sum(output_m)
+        P_ys = torch.stack((y_pred_male, y_pred_female), axis=0) / Dxisi
+
+[   317s] round 9 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/ffb/src/loss.py", "offset": 230, "limit": 32})
+[   317s]   <- read_file:
+@@ lines 231-262 of 301 | next offset 262 @@
+        Ky = torch.exp(-Dyy / (2.0 * sy * sy))
+    # Kxc = torch.mm(Kx,H)            # centered kernel matrices
+    # Kyc = torch.mm(Ky,H)
+    Dxy = distmat(torch.cat([x, y]))
+    Dxy = Dxy[: x.size()[0], x.size()[0] :]
+    Kxy = torch.exp(-Dxy / (1.0 * sxy * sxy))
+
+    mmdval = torch.mean(Kx) + torch.mean(Ky) - 2 * torch.mean(Kxy)
+
+    return mmdval
+
+
+def mmd_pxpy_pxy(x, y, sigma=None, use_cuda=True, to_numpy=False):
+    """ """
+    if use_cuda:
+        x = x.cuda()
+        y = y.cuda()
+    m = int(x.size()[0])
+
+    Dxx = distmat(x)
+    Dyy = distmat(y)
+    if sigma:
+        Kx = torch.exp(-Dxx / (2.0 * sigma * sigma))  # kernel matrices
+        Ky = torch.exp(-Dyy / (2.0 * sigma * sigma))
+    else:
+        sx = sigma_estimation(x, x)
+        sy = sigma_estimation(y, y)
+        sxy = sigma_estimation(x, y)
+        Kx = torch.exp(-Dxx / (2.0 * sx * sx))
+        Ky = torch.exp(-Dyy / (2.0 * sy * sy))
+    A = torch.mean(Kx * Ky)
+    B = torch.mean(torch.mean(Kx, dim=0) * torch.mean(Ky, dim=0))
+[   319s] round 10 CALLS container_status({"container": ""})
+[   320s]   <- container_status:
+{"ok": true, "containers": [{"container": "spectral-signatures", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "spectral-signatures", "id": "e2f525fe7a89", "image": "tml/spectral_signatures:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:45:16.232350484Z", "usable": true}, {"container": "deeplift", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "deeplift", "id": "0a16f7991520", "image": "tml/deeplift:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/deeplift"}, "started_at": "2026-12-13T05:45:29.496740754Z", "usable": true}, {"container": "optimized-preprocessing", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "optimized-preprocessing", "id": "781e37e65efb", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:45:58.341733434Z", "usable": true}, {"container": "ipmix", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ipmix", "id": "f1c263372b27", "image": "tml/ipmix:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:46:32.012352502Z", "usable": true}, {"container": "protopnet", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "protopnet", "id": "0a9e0847a7b9", "image": "tml/protopnet:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:47:03.481484837Z", "usable": true}, {"container": "ep-bnp", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ep-bnp", "id": "c10d274c3fe7", "image": "tml/ep_bnp:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:47:07.44980638Z", "usable": true}, {"container": "ffb", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ffb", "id": "80b51d0ec1c4", "image": "tml/ffb:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/src"}, "started_at": "2026-12-13T05:47:22.37893778Z", "usable": true}, {"container": "uap", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "uap", "id": "c71a20ae6c55", "image": "tml/uap:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/uap"}, "started_at": "2026-12-13T05:47:46.156469421Z", "usable": true}, {"container": "cert-watermark", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "cert-watermark", "id": "bd6ed678f88e", "image": "tml/cert_watermark:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:47:46.466637372Z", "usable": true}]}
+[   329s] round 11 AGENT SAYS:
+Built and validated the Fair Fairness Benchmark CPU image, `tml/ffb:latest`. The `ffb` container (`80b51d0ec1c4`) is **running, healthy, and usable**, with working directory `/workspace/src` and no GPU attached. Other containers were left untouched.
+
+### Offline smoke tests
+
+| Test | Result |
+|---|---|
+| Imported `torch`, `torchvision`, and `torchaudio` and printed versions | Python `3.8.20`, PyTorch `1.13.1+cpu`, torchvision `0.14.1+cpu`, torchaudio `0.13.1+cpu`; CUDA available: `False` |
+| Ran `python "$script" --help` for every `ffb_*.py` in `/workspace/src` | All 20 tabular, image, and text entry points printed usage and exited successfully |
+| Imported `dataset`, `loss`, `metrics`, `networks`, and `utils`; ran one forward, backward, and SGD step with `networks.MLP` on a random `(8, 4)` CPU tensor | Passed; prediction shape `(8, 1)`, loss `0.6812` |
+
+No datasets or pretrained weights were downloaded, and no full training run was attempted. The `ffb_*_hsic.py` and `ffb_*_pr.py` scripts can show help on CPU, but their training losses hard-code CUDA. To run those paths, rebuild with `--build-arg TORCH_VARIANT=cu116` and run on an NVIDIA host with `--gpus all`. That GPU configuration was not tested.
+
+To try a CLI in the running container:
+
+```bash
+docker exec ffb python ffb_tabular_erm.py --help
+```
+
+### Final Dockerfile
+
+```dockerfile
+FROM python:3.8-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 WANDB_MODE=disabled MPLBACKEND=Agg
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git libtk8.6 \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace
+ARG TORCH_VARIANT=cpu
+RUN python -m pip install --no-deps --index-url "https://download.pytorch.org/whl/${TORCH_VARIANT}" \
+    "torch==1.13.1+${TORCH_VARIANT}" "torchvision==0.14.1+${TORCH_VARIANT}" "torchaudio==0.13.1+${TORCH_VARIANT}"
+COPY requirements.txt /tmp/requirements-original.txt
+RUN grep -vE '^(torch|torchvision|torchaudio)==' /tmp/requirements-original.txt > /tmp/requirements.txt \
+    && python -m pip install -r /tmp/requirements.txt folktables==0.0.12 matplotlib==3.7.5 seaborn==0.12.2 \
+    && python -m pip check
+COPY src/ /workspace/src/
+COPY benchmark/ /workspace/benchmark/
+COPY datasets/ /workspace/datasets/
+COPY tutorial/ /workspace/tutorial/
+COPY img/ /workspace/img/
+COPY readme.md LICENSE requirements.txt /workspace/
+WORKDIR /workspace/src
+CMD ["bash"]
+```
+
+==== SUMMARY ====
+time: 329s, agent rounds: 11
+tool calls: build_image x2, container_status x1, generate_dockerfile x1, grep x2, inspect_repo x1, ls x1, provision_container x1, read_file x5, run_command_in_container x2
+images built: tml/ffb:latest
+
+LAST THING THE AGENT SAID:
+Built and validated the Fair Fairness Benchmark CPU image, `tml/ffb:latest`. The `ffb` container (`80b51d0ec1c4`) is **running, healthy, and usable**, with working directory `/workspace/src` and no GPU attached. Other containers were left untouched.
+
+### Offline smoke tests
+
+| Test | Result |
+|---|---|
+| Imported `torch`, `torchvision`, and `torchaudio` and printed versions | Python `3.8.20`, PyTorch `1.13.1+cpu`, torchvision `0.14.1+cpu`, torchaudio `0.13.1+cpu`; CUDA available: `False` |
+| Ran `python "$script" --help` for every `ffb_*.py` in `/workspace/src` | All 20 tabular, image, and text entry points printed usage and exited successfully |
+| Imported `dataset`, `loss`, `metrics`, `networks`, and `utils`; ran one forward, backward, and SGD step with `networks.MLP` on a random `(8, 4)` CPU tensor | Passed; prediction shape `(8, 1)`, loss `0.6812` |
+
+No datasets or pretrained weights were downloaded, and no full training run was attempted. The `ffb_*_hsic.py` and `ffb_*_pr.py` scripts can show help on CPU, but their training losses hard-code CUDA. To run those paths, rebuild with `--build-arg TORCH_VARIANT=cu116` and run on an NVIDIA host with `--gpus all`. That GPU configuration was not tested.
+
+To try a CLI in the running container:
+
+```bash
+docker exec ffb python ffb_tabular_erm.py --help
+```
+
+### Final Dockerfile
+
+```dockerfile
+FROM python:3.8-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 WANDB_MODE=disabled MPLBACKEND=Agg
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git libtk8.6 \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace
+ARG TORCH_VARIANT=cpu
+RUN python -m pip install --no-deps --index-url "https://download.pytorch.org/whl/${TORCH_VARIANT}" \
+    "torch==1.13.1+${TORCH_VARIANT}" "torchvision==0.14.1+${TORCH_VARIANT}" "torchaudio==0.13.1+${TORCH_VARIANT}"
+COPY requirements.txt /tmp/requirements-original.txt
+RUN grep -vE '^(torch|torchvision|torchaudio)==' /tmp/requirements-original.txt > /tmp/requirements.txt \
+    && python -m pip install -r /tmp/requirements.txt folktables==0.0.12 matplotlib==3.7.5 seaborn==0.12.2 \
+    && python -m pip check
+COPY src/ /workspace/src/
+COPY benchmark/ /workspace/benchmark/
+COPY datasets/ /workspace/datasets/
+COPY tutorial/ /workspace/tutorial/
+COPY img/ /workspace/img/
+COPY readme.md LICENSE requirements.txt /workspace/
+WORKDIR /workspace/src
+CMD ["bash"]
+```

@@ -1,0 +1,10 @@
+
+=== optimized_preprocessing: https://github.com/fair-preprocessing/nips2017 @ 8b29775 (template)
+--- optimized_preprocessing: generated /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/Dockerfile
+    note: python:2.7-slim is on an old Debian release: if apt-get update fails, the package sources are switched to archive.debian.org
+    note: setuptools<70: older code and packages import pkg_resources, which newer setuptools removed
+    note: installed from imports that no dependency file declares (unpinned, best effort): DTools cvxpy matplotlib numpy pandas scipy seaborn scikit-learn tqdm. Pin them, or remove any that are not real dependencies
+--- optimized_preprocessing: smoke test in tml-eval/optimized_preprocessing:template
+Traceback (most recent call last):
+  File "<stdin>", line 92, in <module>
+ImportError: No module named cvxpy

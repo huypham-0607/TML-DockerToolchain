@@ -1,0 +1,135 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 330B done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.7-slim
+#2 DONE 0.5s
+
+#3 [1/8] FROM docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+#3 resolve docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b 0.0s done
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 89.57kB 0.0s done
+#5 DONE 0.2s
+
+#6 [2/5] WORKDIR /workspace
+#6 DONE 0.2s
+
+#7 [3/5] RUN pip install "setuptools<70"
+#7 3.706 Requirement already satisfied: setuptools<70 in /usr/local/lib/python3.7/site-packages (57.5.0)
+#7 3.753 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#7 4.901 
+#7 4.901 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#7 4.901 [notice] To update, run: pip install --upgrade pip
+#7 DONE 5.1s
+
+#8 [4/5] RUN pip install "tensorflow==1.15.5" "protobuf<3.20" "h5py<3" "numpy<1.19" "scipy<1.6" tqdm
+#8 1.799 Collecting tensorflow==1.15.5
+#8 1.974   Downloading tensorflow-1.15.5-cp37-cp37m-manylinux2010_x86_64.whl (110.5 MB)
+#8 9.568      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.5/110.5 MB 20.4 MB/s eta 0:00:00
+#8 10.99 Collecting protobuf<3.20
+#8 11.02   Downloading protobuf-3.19.6-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.1 MB)
+#8 11.07      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 21.9 MB/s eta 0:00:00
+#8 11.34 Collecting h5py<3
+#8 11.38   Downloading h5py-2.10.0-cp37-cp37m-manylinux1_x86_64.whl (2.9 MB)
+#8 11.52      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 21.8 MB/s eta 0:00:00
+#8 12.72 Collecting numpy<1.19
+#8 12.75   Downloading numpy-1.18.5-cp37-cp37m-manylinux1_x86_64.whl (20.1 MB)
+#8 13.58      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.1/20.1 MB 24.0 MB/s eta 0:00:00
+#8 14.41 Collecting scipy<1.6
+#8 14.43   Downloading scipy-1.5.4-cp37-cp37m-manylinux1_x86_64.whl (25.9 MB)
+#8 15.51      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 25.9/25.9 MB 23.9 MB/s eta 0:00:00
+#8 15.80 Collecting tqdm
+#8 15.83   Downloading tqdm-4.68.2-py3-none-any.whl (78 kB)
+#8 15.84      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.6/78.6 kB 16.5 MB/s eta 0:00:00
+#8 15.91 Collecting opt-einsum>=2.3.2
+#8 15.93   Downloading opt_einsum-3.3.0-py3-none-any.whl (65 kB)
+#8 15.94      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.5/65.5 kB 173.6 MB/s eta 0:00:00
+#8 16.01 Collecting gast==0.2.2
+#8 16.03   Downloading gast-0.2.2.tar.gz (10 kB)
+#8 16.04   Preparing metadata (setup.py): started
+#8 17.26   Preparing metadata (setup.py): finished with status 'done'
+#8 17.27 Requirement already satisfied: wheel>=0.26 in /usr/local/lib/python3.7/site-packages (from tensorflow==1.15.5) (0.41.2)
+#8 17.40 Collecting keras-applications>=1.0.8
+#8 17.50   Downloading Keras_Applications-1.0.8-py3-none-any.whl (50 kB)
+#8 17.51      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.7/50.7 kB 169.2 MB/s eta 0:00:00
+#8 17.66 Collecting tensorboard<1.16.0,>=1.15.0
+#8 17.76   Downloading tensorboard-1.15.0-py3-none-any.whl (3.8 MB)
+#8 18.01      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 15.3 MB/s eta 0:00:00
+#8 18.22 Collecting astor>=0.6.0
+#8 18.35   Downloading astor-0.8.1-py2.py3-none-any.whl (27 kB)
+#8 18.51 Collecting google-pasta>=0.1.6
+#8 18.66   Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+#8 18.66      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.5/57.5 kB 26.9 MB/s eta 0:00:00
+#8 20.91 Collecting wrapt>=1.11.1
+#8 20.98   Downloading wrapt-1.16.0-cp37-cp37m-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (77 kB)
+#8 20.99      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.5/77.5 kB 166.0 MB/s eta 0:00:00
+#8 21.13 Collecting keras-preprocessing>=1.0.5
+#8 21.27   Downloading Keras_Preprocessing-1.1.2-py2.py3-none-any.whl (42 kB)
+#8 21.28      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.6/42.6 kB 125.7 MB/s eta 0:00:00
+#8 21.44 Collecting six>=1.10.0
+#8 21.58   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#8 25.43 Collecting grpcio>=1.8.6
+#8 25.45   Downloading grpcio-1.62.3-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.6 MB)
+#8 25.66      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 28.0 MB/s eta 0:00:00
+#8 25.74 Collecting termcolor>=1.1.0
+#8 25.76   Downloading termcolor-2.3.0-py3-none-any.whl (6.9 kB)
+#8 25.81 Collecting tensorflow-estimator==1.15.1
+#8 25.84   Downloading tensorflow_estimator-1.15.1-py2.py3-none-any.whl (503 kB)
+#8 25.86      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 503.4/503.4 kB 35.4 MB/s eta 0:00:00
+#8 25.90 Collecting absl-py>=0.7.0
+#8 25.92   Downloading absl_py-2.1.0-py3-none-any.whl (133 kB)
+#8 25.93      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.7/133.7 kB 170.2 MB/s eta 0:00:00
+#8 26.11 Collecting importlib_metadata
+#8 26.13   Downloading importlib_metadata-6.7.0-py3-none-any.whl (22 kB)
+#8 26.41 Collecting werkzeug>=0.11.15
+#8 26.43   Downloading Werkzeug-2.2.3-py3-none-any.whl (233 kB)
+#8 26.44      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 233.6/233.6 kB 44.2 MB/s eta 0:00:00
+#8 26.46 Requirement already satisfied: setuptools>=41.0.0 in /usr/local/lib/python3.7/site-packages (from tensorboard<1.16.0,>=1.15.0->tensorflow==1.15.5) (57.5.0)
+#8 26.67 Collecting markdown>=2.6.8
+#8 26.70   Downloading Markdown-3.4.4-py3-none-any.whl (94 kB)
+#8 26.72      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.2/94.2 kB 40.3 MB/s eta 0:00:00
+#8 26.90 Collecting typing-extensions>=3.6.4
+#8 26.94   Downloading typing_extensions-4.7.1-py3-none-any.whl (33 kB)
+#8 27.07 Collecting zipp>=0.5
+#8 27.09   Downloading zipp-3.15.0-py3-none-any.whl (6.8 kB)
+#8 27.56 Collecting MarkupSafe>=2.1.1
+#8 27.58   Downloading MarkupSafe-2.1.5-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (25 kB)
+#8 27.67 Building wheels for collected packages: gast
+#8 27.67   Building wheel for gast (setup.py): started
+#8 28.72   Building wheel for gast (setup.py): finished with status 'done'
+#8 28.72   Created wheel for gast: filename=gast-0.2.2-py3-none-any.whl size=7554 sha256=a54486ae5d97da5050332df4da7083460d6ccf95e252361a1124383186a55d7d
+#8 28.72   Stored in directory: /tmp/pip-ephem-wheel-cache-rsdvd88_/wheels/21/7f/02/420f32a803f7d0967b48dd823da3f558c5166991bfd204eef3
+#8 28.73 Successfully built gast
+#8 28.99 Installing collected packages: tensorflow-estimator, zipp, wrapt, typing-extensions, termcolor, six, protobuf, numpy, MarkupSafe, grpcio, gast, astor, absl-py, werkzeug, scipy, opt-einsum, keras-preprocessing, importlib_metadata, h5py, google-pasta, tqdm, markdown, keras-applications, tensorboard, tensorflow
+#8 49.98 Successfully installed MarkupSafe-2.1.5 absl-py-2.1.0 astor-0.8.1 gast-0.2.2 google-pasta-0.2.0 grpcio-1.62.3 h5py-2.10.0 importlib_metadata-6.7.0 keras-applications-1.0.8 keras-preprocessing-1.1.2 markdown-3.4.4 numpy-1.18.5 opt-einsum-3.3.0 protobuf-3.19.6 scipy-1.5.4 six-1.17.0 tensorboard-1.15.0 tensorflow-1.15.5 tensorflow-estimator-1.15.1 termcolor-2.3.0 tqdm-4.68.2 typing-extensions-4.7.1 werkzeug-2.2.3 wrapt-1.16.0 zipp-3.15.0
+#8 49.98 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 50.23 
+#8 50.23 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#8 50.23 [notice] To update, run: pip install --upgrade pip
+#8 DONE 51.2s
+
+#9 [5/5] COPY . /workspace
+#9 DONE 0.2s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 33.9s done
+#10 exporting manifest sha256:484d1658a327b262dce334a6c46ef918551041069b85d915e59c27fa2b9a3e43 0.0s done
+#10 exporting config sha256:95b19fdb29576717b36aee5364c0fd9d42735f895cf76e1e135a96abfbeae315 0.1s done
+#10 exporting attestation manifest sha256:94b7d39e1638ebd96e18d8ea80903869524726b6e7823a94fefa94a6fa169abe 0.0s done
+#10 exporting manifest list sha256:327507be762c2feee27da739d294842ed1e2b58b3a79365c8be97ad4692978bb 0.0s done
+#10 naming to docker.io/tml/spectral_signatures-opus:latest
+#10 naming to docker.io/tml/spectral_signatures-opus:latest done
+#10 DONE 34.2s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)

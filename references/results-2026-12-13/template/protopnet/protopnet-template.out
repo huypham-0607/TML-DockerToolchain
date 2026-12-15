@@ -1,0 +1,21 @@
+
+=== protopnet: https://github.com/cfchen-duke/ProtoPNet @ 81bf2b7 (template)
+--- protopnet: generated /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/protopnet/Dockerfile
+    note: Python version not found; defaulting to 3.10
+    note: setuptools<70: older code and packages import pkg_resources, which newer setuptools removed
+    note: torch: CPU build (https://download.pytorch.org/whl/cpu). Docker on this machine cannot attach an NVIDIA GPU, or TML_TORCH_BUILD=cpu. On a GPU host, use the CUDA index instead (for example https://download.pytorch.org/whl/cu118)
+    note: installed from imports that no dependency file declares (unpinned, best effort): Augmentor Pillow opencv-python-headless matplotlib numpy. Pin them, or remove any that are not real dependencies
+    note: TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1: the code calls torch.load without weights_only (combine_models.ipynb:63, global_analysis.py:41, local_analysis.py:75 ...), and torch unpinned (the newest) loads only weights by default since 2.6, so whole saved models fail to load. This restores the old default: load only files you trust
+    note: code calls CUDA without checking for a GPU (combine_models.ipynb:64, combine_models.ipynb:68, combine_models.ipynb:116 ...): that code needs an NVIDIA GPU (run the container with --gpus all on a GPU host); the rest may run on CPU
+--- protopnet: smoke test in tml-eval/protopnet:template
+repository at /workspace
+python 3.10.22 | torch 2.14.1+cpu | torchvision 0.29.2+cpu | numpy 2.2.6 | opencv 5.1.0 | Augmentor 0.2.12 | Pillow 12.3.0 | matplotlib 3.10.9 | cuda available False
+backbones ok: 17 ProtoPNets build and run forward (densenet121, densenet161, densenet169, densenet201, resnet101, resnet152, resnet18, resnet34, resnet50, vgg11, vgg11_bn, vgg13, vgg13_bn, vgg16, vgg16_bn, vgg19, vgg19_bn) (5s)
+img_aug.py: KNOWN REPO BUG: Augmentor wrote 31 images under train_cropped/<class>/datasets/... (relative output_directory), not train_cropped_augmented/, then stopped: IndexError: There are no images in the pipeline. Add a directory using add_directory(), pointing it to a directory containing images.
+img_aug.py ran (0s)
+main.py ok: warm-up and joint epochs, push of 20 prototypes (images, boxes), 20 last-layer iterations, test accuracy 0.75 (20s)
+run_pruning.py ok: pruned with k=6 nearest patches, 100 last-layer iterations (./saved_models/resnet18/smoke/pruned_prototypes_epoch1_k6_pt3) (76s)
+global_analysis.py ok: nearest training and test patches of the 20 prototypes (690 images) (23s)
+local_analysis.py: KNOWN REPO LIMITATION: top k = 50 classes with 2 classes: selected index k out of range
+local_analysis.py ok: the 10 most activated prototypes of a test image (60 images) (1s)
+SMOKE OK

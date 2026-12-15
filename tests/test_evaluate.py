@@ -6,8 +6,10 @@
     probe and the smoke-test runner against them.
 """
 
+import re
 import subprocess
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -20,7 +22,8 @@ from tests.lifecycle.samples import requires_docker
 class TestHelpers(unittest.TestCase):
     def test_repos_file_lists_the_references(self):
         repos = ev.read_repos()
-        self.assertEqual(list(repos), ["ipmix", "ffb", "ep_bnp", "uap", "cert_watermark", "deeplift"])
+        self.assertEqual(list(repos), ["ipmix", "ffb", "ep_bnp", "uap", "cert_watermark", "deeplift",
+                                       "optimized_preprocessing", "protopnet", "spectral_signatures"])
         for name, (url, commit) in repos.items():
             self.assertTrue(url.startswith("https://github.com/"), name)
             self.assertRegex(commit, r"^[0-9a-f]{40}$")
@@ -32,6 +35,12 @@ class TestHelpers(unittest.TestCase):
             if "git clone" in text:
                 self.assertIn(url, text, name)
                 self.assertIn(commit, text, name)
+
+    def test_every_dockerfile_gets_the_repository(self):
+        # run.sh uses a local clone as the build context only when the Dockerfile starts a line with "COPY . "
+        for name in ev.read_repos():
+            text = (ev.REFERENCES / name / "Dockerfile").read_text()
+            self.assertTrue("git clone" in text or re.search(r"^COPY \. ", text, re.M), name)
 
     def test_compare(self):
         ref = {"python": "3.8", "torch": "1.13.1+cpu", "torchvision": "0.14.1+cpu"}
@@ -294,6 +303,33 @@ class TestPackages(unittest.TestCase):
         self.assertEqual(r.packages["same"], {"torch": "1.13.1"})
         self.assertEqual(r.packages["missing"], ["tabulate"])
 
+    def test_rows_are_grouped_by_repository(self):
+        import json
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t) / "results.json"
+            path.write_text(json.dumps([vars(ev.Result("ep_bnp", "agent", model="sol")),
+                                        vars(ev.Result("ffb", "agent", model="sol")),
+                                        vars(ev.Result("ffb", "template"))]))
+            rows = ev.merge([ev.Result("ffb", "agent", model="gpt-oss:120b"), ev.Result("ep_bnp", "template")], path)
+        self.assertEqual([(r.name, r.mode, r.model) for r in rows],
+                         [("ffb", "template", ""), ("ffb", "agent", "gpt-oss:120b"), ("ffb", "agent", "sol"),
+                          ("ep_bnp", "template", ""), ("ep_bnp", "agent", "sol")])
+
+    def test_same_packages_are_marked_and_still_listed(self):
+        packages = ev.compare_packages({"torch": "2.3.1", "numpy": "2.2.6"}, {"torch": "2.3.1", "numpy": "1.26.4"})
+        other = ev.compare_packages({"torch": "2.3.1", "numpy": "1.26.4"}, {"torch": "2.3.1", "numpy": "1.26.4"})
+        rows = [ev.Result("protopnet", "template", built=True, smoke_passed=True, packages=packages),
+                ev.Result("protopnet", "agent", built=True, smoke_passed=True, model="gpt-oss:120b", packages=packages),
+                ev.Result("protopnet", "agent", built=True, smoke_passed=False, model="sol", packages=other),
+                ev.Result("ffb", "template", built=True, smoke_passed=True, packages=packages)]
+        table = ev.report(rows)
+        self.assertEqual(table.count("numpy 2.2.6 vs 1.26.4"), 3)   # every row that has it keeps its own list
+        self.assertIn("**protopnet / agent (gpt-oss:120b)**: 1/2 same (50%), the same packages as protopnet / template\n"
+                      "- different version (pipeline vs reference): numpy 2.2.6 vs 1.26.4", table)
+        self.assertNotIn("**ffb / template**: 1/2 same (50%), the same", table)   # another repository: not a twin
+        self.assertIn("**protopnet / agent (sol)**: 2/2 same (100%)\n", table)
+        self.assertIn("Per run: template 2/2, agent (gpt-oss:120b) 1/1, agent (sol) 0/1.", table)
+
     def test_old_rows_without_packages_still_load(self):
         import json
         with tempfile.TemporaryDirectory() as t:
@@ -302,3 +338,112 @@ class TestPackages(unittest.TestCase):
             rows = ev.merge([], path)
         self.assertEqual(rows[0].packages, {})
         self.assertIn("| - |", ev.report(rows))
+
+
+class TestJobs(unittest.TestCase):
+    """--jobs: several repositories at a time in one process, one results.json write, a log per repository."""
+
+    def setUp(self):
+        import io
+        self._tmp = tempfile.TemporaryDirectory()
+        self.out = Path(self._tmp.name) / "out"
+        self.console = io.StringIO()
+        for p in (mock.patch.object(ev, "OUT", self.out),
+                  mock.patch.object(ev.subprocess, "run", return_value=mock.Mock(returncode=0))):   # docker info
+            p.start()
+            self.addCleanup(p.stop)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def main(self, argv, one):
+        from contextlib import redirect_stdout
+        with mock.patch.object(ev, "evaluate_one", side_effect=one), redirect_stdout(self.console):
+            return ev.main(argv)
+
+    def rows(self):
+        import json
+        return {(r["name"], r["mode"]): r for r in json.loads((self.out / "results.json").read_text())}
+
+    def test_repositories_run_at_the_same_time_and_log_separately(self):
+        both_running = threading.Barrier(2, timeout=10)    # fails (BrokenBarrierError) if they ran one by one
+
+        def one(name, url, commit, mode, skip_build):
+            print(f"working on {name}")
+            both_running.wait()
+            return ev.Result(name=name, mode=mode, built=True, smoke_passed=name == "ffb", seconds=1.0)
+
+        self.assertEqual(self.main(["--jobs", "2", "ffb", "uap"], one), 0)
+        self.assertEqual(set(self.rows()), {("ffb", "template"), ("uap", "template")})
+        logs = self.out / "logs"
+        self.assertEqual((logs / "ffb-template.out").read_text(), "working on ffb\n")
+        self.assertEqual((logs / "uap-template.out").read_text(), "working on uap\n")
+        console = self.console.getvalue()
+        self.assertIn("finished ffb: built, smoke pass", console)
+        self.assertIn("finished uap: built, smoke FAIL", console)
+        self.assertNotIn("working on", console)
+        self.assertIsNone(ev.SMOKE_THREADS)                # reset after the run
+
+    def test_a_crash_in_one_repository_keeps_the_others(self):
+        def one(name, url, commit, mode, skip_build):
+            if name == "ffb":
+                raise subprocess.CalledProcessError(128, ["git", "clone"])
+            return ev.Result(name=name, mode=mode, built=True, smoke_passed=True)
+
+        self.main(["--jobs", "2", "ffb", "uap"], one)
+        rows = self.rows()
+        self.assertIn("evaluation error: CalledProcessError", rows[("ffb", "template")]["build_note"])
+        self.assertTrue(rows[("uap", "template")]["smoke_passed"])
+
+    def test_agent_logs_carry_the_model(self):
+        def one(name, url, commit, mode, skip_build):
+            print("agent run")
+            return ev.Result(name=name, mode=mode, model=ev.current_model())
+
+        with mock.patch.dict("os.environ", {"LLM_PROVIDER": "rcac"}), mock.patch.dict("sys.modules", {"src.agent": mock.Mock()}):
+            self.main(["--agent", "--model", "gpt-oss:120b", "--jobs", "2", "ffb", "uap"], one)
+        self.assertTrue((self.out / "logs" / "ffb-agent-gpt-oss_120b.out").is_file())
+        self.assertEqual(self.rows()[("uap", "agent")]["model"], "gpt-oss:120b")
+
+    def test_jobs_must_be_positive(self):
+        import io
+        from contextlib import redirect_stderr
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            ev.main(["--jobs", "0", "ffb"])
+
+    def test_smoke_tests_get_their_share_of_the_cpu(self):
+        smoke = Path(self._tmp.name) / "smoke.py"
+        smoke.write_text("print('SMOKE OK')\n")
+        done = subprocess.CompletedProcess([], 0, "SMOKE OK\n", "")
+        with mock.patch.object(ev.subprocess, "run", return_value=done) as run:
+            ev.run_smoke("img", smoke)
+            self.assertNotIn("--env=OMP_NUM_THREADS", " ".join(run.call_args.args[0]))   # default: all CPUs
+            with mock.patch.object(ev, "SMOKE_THREADS", 6):
+                ev.run_smoke("img", smoke)
+        cmd = run.call_args.args[0]
+        self.assertIn("--env=OMP_NUM_THREADS=6", cmd)
+        self.assertIn("--env=OPENBLAS_NUM_THREADS=6", cmd)
+        self.assertLess(cmd.index("--env=OMP_NUM_THREADS=6"), cmd.index("img"))
+
+    def test_two_processes_do_not_drop_each_others_rows(self):
+        # two evaluate runs (two models in two terminals) save at the same moment: the lock keeps both rows
+        import time
+        from contextlib import redirect_stdout
+        real_merge = ev.merge
+
+        def slow_merge(new, path):
+            rows = real_merge(new, path)
+            time.sleep(0.3)        # both runs are now between reading and writing results.json
+            return rows
+
+        def one(name, url, commit, mode, skip_build):
+            return ev.Result(name=name, mode=mode, built=True)
+
+        with mock.patch.object(ev, "merge", side_effect=slow_merge), \
+                mock.patch.object(ev, "evaluate_one", side_effect=one), redirect_stdout(self.console):
+            runs = [threading.Thread(target=ev.main, args=([n],)) for n in ("ffb", "uap")]
+            for t in runs:
+                t.start()
+            for t in runs:
+                t.join()
+        self.assertEqual(set(self.rows()), {("ffb", "template"), ("uap", "template")})

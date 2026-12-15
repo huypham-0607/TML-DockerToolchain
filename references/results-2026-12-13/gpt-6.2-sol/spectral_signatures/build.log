@@ -1,0 +1,131 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 368B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.7-slim
+#2 DONE 0.3s
+
+#3 [1/4] FROM docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+#3 resolve docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b 0.0s done
+#3 CACHED
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [2/4] WORKDIR /workspace
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 320B done
+#6 DONE 0.0s
+
+#7 [3/4] RUN python -m pip install --prefer-binary     setuptools==67.8.0 tensorflow==1.15.5 protobuf==3.19.6     h5py==2.10.0 numpy==1.18.5 scipy==1.7.3 tqdm==4.67.1     && python -m pip check
+#7 1.579 Collecting setuptools==67.8.0
+#7 2.085   Downloading setuptools-67.8.0-py3-none-any.whl (1.1 MB)
+#7 3.899      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 610.4 kB/s eta 0:00:00
+#7 4.390 Collecting tensorflow==1.15.5
+#7 4.687   Downloading tensorflow-1.15.5-cp37-cp37m-manylinux2010_x86_64.whl (110.5 MB)
+#7 34.11      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.5/110.5 MB 5.5 MB/s eta 0:00:00
+#7 34.90 Collecting protobuf==3.19.6
+#7 34.96   Downloading protobuf-3.19.6-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.1 MB)
+#7 35.16      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 5.3 MB/s eta 0:00:00
+#7 35.35 Collecting h5py==2.10.0
+#7 35.41   Downloading h5py-2.10.0-cp37-cp37m-manylinux1_x86_64.whl (2.9 MB)
+#7 35.95      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 5.3 MB/s eta 0:00:00
+#7 36.60 Collecting numpy==1.18.5
+#7 36.72   Downloading numpy-1.18.5-cp37-cp37m-manylinux1_x86_64.whl (20.1 MB)
+#7 39.81      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.1/20.1 MB 6.4 MB/s eta 0:00:00
+#7 40.32 Collecting scipy==1.7.3
+#7 40.47   Downloading scipy-1.7.3-cp37-cp37m-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (38.1 MB)
+#7 44.67      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.1/38.1 MB 11.0 MB/s eta 0:00:00
+#7 44.78 Collecting tqdm==4.67.1
+#7 44.79   Downloading tqdm-4.67.1-py3-none-any.whl (78 kB)
+#7 44.80      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.5/78.5 kB 19.3 MB/s eta 0:00:00
+#7 44.83 Collecting keras-preprocessing>=1.0.5
+#7 44.84   Downloading Keras_Preprocessing-1.1.2-py2.py3-none-any.whl (42 kB)
+#7 44.84      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.6/42.6 kB 216.9 MB/s eta 0:00:00
+#7 44.89 Collecting opt-einsum>=2.3.2
+#7 44.94   Downloading opt_einsum-3.3.0-py3-none-any.whl (65 kB)
+#7 44.94      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.5/65.5 kB 58.2 MB/s eta 0:00:00
+#7 44.97 Collecting termcolor>=1.1.0
+#7 44.98   Downloading termcolor-2.3.0-py3-none-any.whl (6.9 kB)
+#7 45.00 Collecting absl-py>=0.7.0
+#7 45.02   Downloading absl_py-2.1.0-py3-none-any.whl (133 kB)
+#7 45.02      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.7/133.7 kB 25.1 MB/s eta 0:00:00
+#7 45.04 Collecting gast==0.2.2
+#7 45.06   Downloading gast-0.2.2.tar.gz (10 kB)
+#7 45.06   Preparing metadata (setup.py): started
+#7 45.26   Preparing metadata (setup.py): finished with status 'done'
+#7 46.08 Collecting wrapt>=1.11.1
+#7 46.10   Downloading wrapt-1.16.0-cp37-cp37m-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (77 kB)
+#7 46.11      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.5/77.5 kB 52.0 MB/s eta 0:00:00
+#7 47.13 Collecting grpcio>=1.8.6
+#7 47.19   Downloading grpcio-1.62.3-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.6 MB)
+#7 47.74      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 10.0 MB/s eta 0:00:00
+#7 47.82 Collecting six>=1.10.0
+#7 47.86   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#7 47.94 Collecting tensorflow-estimator==1.15.1
+#7 48.01   Downloading tensorflow_estimator-1.15.1-py2.py3-none-any.whl (503 kB)
+#7 48.06      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 503.4/503.4 kB 9.8 MB/s eta 0:00:00
+#7 48.13 Collecting google-pasta>=0.1.6
+#7 48.18   Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+#7 48.18      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.5/57.5 kB 11.4 MB/s eta 0:00:00
+#7 48.18 Requirement already satisfied: wheel>=0.26 in /usr/local/lib/python3.7/site-packages (from tensorflow==1.15.5) (0.41.2)
+#7 48.25 Collecting astor>=0.6.0
+#7 48.31   Downloading astor-0.8.1-py2.py3-none-any.whl (27 kB)
+#7 48.39 Collecting keras-applications>=1.0.8
+#7 48.45   Downloading Keras_Applications-1.0.8-py3-none-any.whl (50 kB)
+#7 48.46      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.7/50.7 kB 6.1 MB/s eta 0:00:00
+#7 48.55 Collecting tensorboard<1.16.0,>=1.15.0
+#7 48.61   Downloading tensorboard-1.15.0-py3-none-any.whl (3.8 MB)
+#7 49.08      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 8.1 MB/s eta 0:00:00
+#7 49.28 Collecting werkzeug>=0.11.15
+#7 49.34   Downloading Werkzeug-2.2.3-py3-none-any.whl (233 kB)
+#7 49.40      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 233.6/233.6 kB 3.7 MB/s eta 0:00:00
+#7 49.49 Collecting markdown>=2.6.8
+#7 49.54   Downloading Markdown-3.4.4-py3-none-any.whl (94 kB)
+#7 49.57      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.2/94.2 kB 3.0 MB/s eta 0:00:00
+#7 49.74 Collecting importlib-metadata>=4.4
+#7 49.79   Downloading importlib_metadata-6.7.0-py3-none-any.whl (22 kB)
+#7 49.99 Collecting MarkupSafe>=2.1.1
+#7 50.07   Downloading MarkupSafe-2.1.5-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (25 kB)
+#7 50.18 Collecting zipp>=0.5
+#7 50.29   Downloading zipp-3.15.0-py3-none-any.whl (6.8 kB)
+#7 50.42 Collecting typing-extensions>=3.6.4
+#7 50.50   Downloading typing_extensions-4.7.1-py3-none-any.whl (33 kB)
+#7 50.55 Building wheels for collected packages: gast
+#7 50.55   Building wheel for gast (setup.py): started
+#7 50.76   Building wheel for gast (setup.py): finished with status 'done'
+#7 50.76   Created wheel for gast: filename=gast-0.2.2-py3-none-any.whl size=7554 sha256=60784d4b4d9b8fe4af220cf2cb1dcc36fb89f983c4c199ae0e14b521b2eda23a
+#7 50.76   Stored in directory: /tmp/pip-ephem-wheel-cache-g5bzbg6m/wheels/21/7f/02/420f32a803f7d0967b48dd823da3f558c5166991bfd204eef3
+#7 50.76 Successfully built gast
+#7 50.90 Installing collected packages: tensorflow-estimator, zipp, wrapt, typing-extensions, tqdm, termcolor, six, setuptools, protobuf, numpy, MarkupSafe, grpcio, gast, astor, absl-py, werkzeug, scipy, opt-einsum, keras-preprocessing, importlib-metadata, h5py, google-pasta, markdown, keras-applications, tensorboard, tensorflow
+#7 51.11   Attempting uninstall: setuptools
+#7 51.11     Found existing installation: setuptools 57.5.0
+#7 51.12     Uninstalling setuptools-57.5.0:
+#7 51.15       Successfully uninstalled setuptools-57.5.0
+#7 59.26 Successfully installed MarkupSafe-2.1.5 absl-py-2.1.0 astor-0.8.1 gast-0.2.2 google-pasta-0.2.0 grpcio-1.62.3 h5py-2.10.0 importlib-metadata-6.7.0 keras-applications-1.0.8 keras-preprocessing-1.1.2 markdown-3.4.4 numpy-1.18.5 opt-einsum-3.3.0 protobuf-3.19.6 scipy-1.7.3 setuptools-67.8.0 six-1.17.0 tensorboard-1.15.0 tensorflow-1.15.5 tensorflow-estimator-1.15.1 termcolor-2.3.0 tqdm-4.67.1 typing-extensions-4.7.1 werkzeug-2.2.3 wrapt-1.16.0 zipp-3.15.0
+#7 59.26 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#7 59.57 
+#7 59.57 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#7 59.57 [notice] To update, run: pip install --upgrade pip
+#7 60.33 No broken requirements found.
+#7 DONE 60.4s
+
+#8 [4/4] COPY *.py config.json README.md LICENSE ./
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 21.7s done
+#9 exporting manifest sha256:5f6e4b2deeb9bd52bd0dc6a870f33676bfb2f3724acb6b190cf8617e4714e410 done
+#9 exporting config sha256:3b18af0f079a2b431b38c2daba0f2ecaf510f89e73a9d239880ba38c6d9bed77 done
+#9 exporting attestation manifest sha256:02a238008ddd5093d47613705dc735f1e33ff4b27a3c35eb89f53a3aeae149e3 done
+#9 exporting manifest list sha256:4e0cfe926e6796366ec1bb72edbeb7e351504b8f5af098328153d3b40d00edd7 done
+#9 naming to docker.io/tml/spectral_signatures:latest done
+#9 unpacking to docker.io/tml/spectral_signatures:latest
+#9 unpacking to docker.io/tml/spectral_signatures:latest 4.0s done
+#9 DONE 25.8s

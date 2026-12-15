@@ -1,0 +1,192 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 358B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 0.3s
+
+#3 [ 1/10] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#3 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#3 DONE 0.0s
+
+#4 [2/5] WORKDIR /workspace
+#4 CACHED
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 3.12kB done
+#6 DONE 0.0s
+
+#7 [3/5] RUN pip install --index-url https://download.pytorch.org/whl/cu128 --extra-index-url https://pypi.org/simple torch==2.7.1 torchvision==0.22.1
+#7 1.333 Looking in indexes: https://download.pytorch.org/whl/cu128, https://pypi.org/simple
+#7 1.755 Collecting torch==2.7.1
+#7 1.755   Obtaining dependency information for torch==2.7.1 from https://download-r2.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl.metadata
+#7 1.928   Downloading https://download-r2.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (29 kB)
+#7 2.144 Collecting torchvision==0.22.1
+#7 2.144   Obtaining dependency information for torchvision==0.22.1 from https://download-r2.pytorch.org/whl/cu128/torchvision-0.22.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl.metadata
+#7 2.181   Downloading https://download-r2.pytorch.org/whl/cu128/torchvision-0.22.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+#7 2.288 Collecting sympy>=1.13.3
+#7 2.367   Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+#7 2.826      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 13.8 MB/s eta 0:00:00
+#7 2.901 Collecting nvidia-cusparselt-cu12==0.6.3
+#7 2.915   Downloading nvidia_cusparselt_cu12-0.6.3-py3-none-manylinux2014_x86_64.whl (156.8 MB)
+#7 17.69      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 156.8/156.8 MB 9.4 MB/s eta 0:00:00
+#7 17.86 Collecting triton==3.3.1
+#7 17.88   Downloading triton-3.3.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (155.6 MB)
+#7 33.32      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 MB 8.2 MB/s eta 0:00:00
+#7 33.45 Collecting nvidia-cuda-nvrtc-cu12==12.8.61
+#7 33.48   Downloading nvidia_cuda_nvrtc_cu12-12.8.61-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (88.0 MB)
+#7 42.19      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.0/88.0 MB 9.1 MB/s eta 0:00:00
+#7 42.32 Collecting nvidia-cusolver-cu12==11.7.2.55
+#7 42.35   Downloading nvidia_cusolver_cu12-11.7.2.55-py3-none-manylinux_2_27_x86_64.whl (260.4 MB)
+#7 75.14      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 260.4/260.4 MB 14.9 MB/s eta 0:00:00
+#7 75.41 Collecting nvidia-nvjitlink-cu12==12.8.61
+#7 75.45   Downloading nvidia_nvjitlink_cu12-12.8.61-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.2 MB)
+#7 78.79      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.2/39.2 MB 13.8 MB/s eta 0:00:00
+#7 78.91 Collecting nvidia-cublas-cu12==12.8.3.14
+#7 78.94   Downloading nvidia_cublas_cu12-12.8.3.14-py3-none-manylinux_2_27_x86_64.whl (609.6 MB)
+#7 145.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 609.6/609.6 MB 12.6 MB/s eta 0:00:00
+#7 146.4 Collecting nvidia-curand-cu12==10.3.9.55
+#7 146.4   Downloading nvidia_curand_cu12-10.3.9.55-py3-none-manylinux_2_27_x86_64.whl (63.6 MB)
+#7 150.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.6/63.6 MB 15.0 MB/s eta 0:00:00
+#7 150.8 Collecting fsspec
+#7 150.9   Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+#7 150.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 9.9 MB/s eta 0:00:00
+#7 150.9 Collecting nvidia-cuda-cupti-cu12==12.8.57
+#7 151.0   Downloading nvidia_cuda_cupti_cu12-12.8.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.2 MB)
+#7 151.6      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 15.4 MB/s eta 0:00:00
+#7 151.7 Collecting nvidia-cudnn-cu12==9.7.1.26
+#7 151.7   Downloading nvidia_cudnn_cu12-9.7.1.26-py3-none-manylinux_2_27_x86_64.whl (726.9 MB)
+#7 217.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 726.9/726.9 MB 12.0 MB/s eta 0:00:00
+#7 218.3 Collecting filelock
+#7 218.4   Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+#7 218.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.0/133.0 kB 14.7 MB/s eta 0:00:00
+#7 218.4 Collecting nvidia-cufft-cu12==11.3.3.41
+#7 218.5   Downloading nvidia_cufft_cu12-11.3.3.41-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (193.1 MB)
+#7 234.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 193.1/193.1 MB 15.2 MB/s eta 0:00:00
+#7 234.9 Collecting typing-extensions>=4.10.0
+#7 234.9   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#7 234.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 312.4 MB/s eta 0:00:00
+#7 235.0 Collecting nvidia-cusparse-cu12==12.5.7.53
+#7 235.0   Downloading nvidia_cusparse_cu12-12.5.7.53-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (292.1 MB)
+#7 256.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 292.1/292.1 MB 12.0 MB/s eta 0:00:00
+#7 257.1 Collecting networkx
+#7 257.1   Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+#7 257.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 12.7 MB/s eta 0:00:00
+#7 257.3 Collecting nvidia-nvtx-cu12==12.8.55
+#7 257.3   Downloading nvidia_nvtx_cu12-12.8.55-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (89 kB)
+#7 257.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 21.8 MB/s eta 0:00:00
+#7 257.4 Collecting nvidia-cuda-runtime-cu12==12.8.57
+#7 257.4   Downloading nvidia_cuda_runtime_cu12-12.8.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (954 kB)
+#7 257.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 954.8/954.8 kB 13.8 MB/s eta 0:00:00
+#7 257.5 Collecting nvidia-cufile-cu12==1.13.0.11
+#7 257.5   Downloading nvidia_cufile_cu12-1.13.0.11-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+#7 257.6      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 14.0 MB/s eta 0:00:00
+#7 257.7 Collecting jinja2
+#7 257.7   Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#7 257.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 14.0 MB/s eta 0:00:00
+#7 257.8 Collecting nvidia-nccl-cu12==2.26.2
+#7 257.8   Downloading nvidia_nccl_cu12-2.26.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (201.3 MB)
+#7 275.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 201.3/201.3 MB 11.2 MB/s eta 0:00:00
+#7 276.3 Collecting numpy
+#7 276.3   Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+#7 278.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 7.0 MB/s eta 0:00:00
+#7 279.2 Collecting pillow!=8.3.*,>=5.3.0
+#7 279.2   Downloading pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+#7 280.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 8.4 MB/s eta 0:00:00
+#7 280.0 Requirement already satisfied: setuptools>=40.8.0 in /usr/local/lib/python3.10/site-packages (from triton==3.3.1->torch==2.7.1) (79.0.1)
+#7 280.1 Collecting mpmath<1.4,>=1.1.0
+#7 280.1   Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+#7 280.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 4.7 MB/s eta 0:00:00
+#7 280.5 Collecting MarkupSafe>=2.0
+#7 280.5   Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+#7 280.6 Downloading https://download-r2.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl (1039.4 MB)
+#7 363.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 GB 18.5 MB/s eta 0:00:00
+#7 363.2 Downloading https://download-r2.pytorch.org/whl/cu128/torchvision-0.22.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl (8.7 MB)
+#7 363.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 19.1 MB/s eta 0:00:00
+#7 363.7 Downloading https://download-r2.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl (1039.4 MB)
+#7 559.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 GB 8.4 MB/s eta 0:00:00
+#7 559.5 Downloading https://download-r2.pytorch.org/whl/cu128/torchvision-0.22.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl (8.7 MB)
+#7 560.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 8.4 MB/s eta 0:00:00
+#7 560.7 Installing collected packages: nvidia-cusparselt-cu12, mpmath, typing-extensions, triton, sympy, pillow, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, MarkupSafe, fsspec, filelock, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, jinja2, nvidia-cusolver-cu12, torch, torchvision
+#7 600.3 Successfully installed MarkupSafe-3.0.4 filelock-4.1.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.4.2 numpy-2.2.6 nvidia-cublas-cu12-12.8.3.14 nvidia-cuda-cupti-cu12-12.8.57 nvidia-cuda-nvrtc-cu12-12.8.61 nvidia-cuda-runtime-cu12-12.8.57 nvidia-cudnn-cu12-9.7.1.26 nvidia-cufft-cu12-11.3.3.41 nvidia-cufile-cu12-1.13.0.11 nvidia-curand-cu12-10.3.9.55 nvidia-cusolver-cu12-11.7.2.55 nvidia-cusparse-cu12-12.5.7.53 nvidia-cusparselt-cu12-0.6.3 nvidia-nccl-cu12-2.26.2 nvidia-nvjitlink-cu12-12.8.61 nvidia-nvtx-cu12-12.8.55 pillow-12.3.0 sympy-1.14.0 torch-2.7.1+cu128 torchvision-0.22.1+cu128 triton-3.3.1 typing-extensions-4.16.0
+#7 600.3 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#7 600.6 
+#7 600.6 [notice] A new release of pip is available: 23.0.1 -> 26.3.1
+#7 600.6 [notice] To update, run: pip install --upgrade pip
+#7 DONE 601.1s
+
+#8 [4/5] RUN pip install 'numpy==1.26.4' 'Pillow==9.5.0' 'cvxpy==1.5.4'
+#8 1.029 Collecting numpy==1.26.4
+#8 1.124   Downloading numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+#8 3.108      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 12.8 MB/s eta 0:00:00
+#8 3.476 Collecting Pillow==9.5.0
+#8 3.508   Downloading Pillow-9.5.0-cp310-cp310-manylinux_2_28_x86_64.whl (3.4 MB)
+#8 3.713      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 16.7 MB/s eta 0:00:00
+#8 3.898 Collecting cvxpy==1.5.4
+#8 3.920   Downloading cvxpy-1.5.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.2 MB)
+#8 3.995      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 16.5 MB/s eta 0:00:00
+#8 4.054 Collecting ecos>=2
+#8 4.076   Downloading ecos-2.0.14-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (218 kB)
+#8 4.088      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.9/218.9 kB 20.7 MB/s eta 0:00:00
+#8 4.178 Collecting scs>=3.2.4.post1
+#8 4.204   Downloading scs-3.3.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (43.3 MB)
+#8 6.451      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 MB 21.9 MB/s eta 0:00:00
+#8 6.588 Collecting osqp>=0.6.2
+#8 6.610   Downloading osqp-1.1.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (350 kB)
+#8 6.633      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 350.0/350.0 kB 15.0 MB/s eta 0:00:00
+#8 6.667 Collecting clarabel>=0.5.0
+#8 6.688   Downloading clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.2 MB)
+#8 6.763      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 15.5 MB/s eta 0:00:00
+#8 6.987 Collecting scipy>=1.1.0
+#8 7.006   Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+#8 9.116      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 19.7 MB/s eta 0:00:00
+#8 9.379 Collecting cffi
+#8 9.398   Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+#8 9.412      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.7/218.7 kB 16.5 MB/s eta 0:00:00
+#8 9.432 Requirement already satisfied: setuptools in /usr/local/lib/python3.10/site-packages (from osqp>=0.6.2->cvxpy==1.5.4) (79.0.1)
+#8 9.460 Collecting joblib
+#8 9.475   Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#8 9.501      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 12.6 MB/s eta 0:00:00
+#8 9.503 Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/site-packages (from osqp>=0.6.2->cvxpy==1.5.4) (3.1.6)
+#8 9.549 Collecting pycparser
+#8 9.567   Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+#8 9.570      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.2/51.2 kB 18.3 MB/s eta 0:00:00
+#8 9.576 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2->osqp>=0.6.2->cvxpy==1.5.4) (3.0.4)
+#8 9.627 Collecting cloudpickle>=3.0
+#8 9.642   Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#8 9.832 Installing collected packages: pycparser, Pillow, numpy, cloudpickle, scipy, joblib, cffi, scs, osqp, ecos, clarabel, cvxpy
+#8 11.01   Attempting uninstall: Pillow
+#8 11.01     Found existing installation: pillow 12.3.0
+#8 11.02     Uninstalling pillow-12.3.0:
+#8 11.10       Successfully uninstalled pillow-12.3.0
+#8 11.25   Attempting uninstall: numpy
+#8 11.25     Found existing installation: numpy 2.2.6
+#8 11.32     Uninstalling numpy-2.2.6:
+#8 11.79       Successfully uninstalled numpy-2.2.6
+#8 17.00 Successfully installed Pillow-9.5.0 cffi-2.1.1 clarabel-0.11.1 cloudpickle-3.1.3 cvxpy-1.5.4 ecos-2.0.14 joblib-1.6.0 numpy-1.26.4 osqp-1.1.3 pycparser-3.11 scipy-1.15.3 scs-3.3.2
+#8 17.00 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 17.13 
+#8 17.13 [notice] A new release of pip is available: 23.0.1 -> 26.3.1
+#8 17.13 [notice] To update, run: pip install --upgrade pip
+#8 DONE 17.5s
+
+#9 [5/5] COPY . /workspace
+#9 DONE 0.1s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 161.4s done
+#10 exporting manifest sha256:a17a0b761ba42efda8acc48e801d8873268cf8b36736bf7be17671f8ad7ad783 0.0s done
+#10 exporting config sha256:1cc1aabb6a00951fe2d2d4c07538d3b48c2bfc76c0143abdf5f4e268f50fc04e done
+#10 exporting attestation manifest sha256:d5317c5356df37a6708eb259c18c5879813a4706431f76079075cc57c57d89ff done
+#10 exporting manifest list sha256:40cd315fcc5f63d46992e3b948822b909a06f0d6fd1303fc69b016ef9a751b08 done
+#10 naming to docker.io/tml/ipmix:latest done
+#10 unpacking to docker.io/tml/ipmix:latest
+#10 unpacking to docker.io/tml/ipmix:latest 49.9s done
+#10 DONE 211.4s

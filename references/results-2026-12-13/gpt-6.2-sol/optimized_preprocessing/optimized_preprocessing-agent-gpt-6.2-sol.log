@@ -1,0 +1,1115 @@
+PROMPT: Containerize the repository at /home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing so that its code can run. At the end, show the final Dockerfile you used.
+step limit: 150
+
+[     3s] round 1 CALLS inspect_repo({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "search": false})
+[     3s]   <- inspect_repo:
+{
+ "root": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing",
+ "primary_language": "Python",
+ "languages": {
+  "Jupyter Notebook": 4,
+  "Python": 2
+ },
+ "total_files": 134,
+ "tree": "optimized_preprocessing/\n\u251c\u2500\u2500 Adult/\n\u2502   \u251c\u2500\u2500 code/\n\u2502   \u2502   \u251c\u2500\u2500 nips_plots/\n\u2502   \u2502   \u251c\u2500\u2500 .DS_Store\n\u2502   \u2502   \u251c\u2500\u2500 DTools3.py\n\u2502   \u2502   \u251c\u2500\u2500 DTools3.pyc\n\u2502   \u2502   \u251c\u2500\u2500 Generate_Adult_Data.ipynb\n\u2502   \u2502   \u2514\u2500\u2500 run_classifiers_preprocessed.ipynb\n\u2502   \u251c\u2500\u2500 data/\n\u2502   \u2502   \u251c\u2500\u2500 adult.data\n\u2502   \u2502   \u2514\u2500\u2500 adult.names\n\u2502   \u251c\u2500\u2500 experiment_data1/\n\u2502   \u2502   \u251c\u2500\u2500 .DS_Store\n\u2502   \u2502   \u251c\u2500\u2500 epsilon\n\u2502   \u2502   \u251c\u2500\u2500 test_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_3.csv\n\u2502   \u2502   \u2514\u2500\u2500 train_new_4.csv\n\u2502   \u2514\u2500\u2500 experiment_data2/\n\u2502       \u251c\u2500\u2500 epsilon\n\u2502       \u251c\u2500\u2500 test_0.csv\n\u2502       \u251c\u2500\u2500 test_1.csv\n\u2502       \u251c\u2500\u2500 test_2.csv\n\u2502       \u251c\u2500\u2500 test_3.csv\n\u2502       \u251c\u2500\u2500 test_4.csv\n\u2502       \u251c\u2500\u2500 test_new_0.csv\n\u2502       \u251c\u2500\u2500 test_new_1.csv\n\u2502       \u251c\u2500\u2500 test_new_2.csv\n\u2502       \u251c\u2500\u2500 test_new_3.csv\n\u2502       \u251c\u2500\u2500 test_new_4.csv\n\u2502       \u251c\u2500\u2500 train_0.csv\n\u2502       \u251c\u2500\u2500 train_1.csv\n\u2502       \u251c\u2500\u2500 train_2.csv\n\u2502       \u251c\u2500\u2500 train_3.csv\n\u2502       \u251c\u2500\u2500 train_4.csv\n\u2502       \u251c\u2500\u2500 train_new_0.csv\n\u2502       \u251c\u2500\u2500 train_new_1.csv\n\u2502       \u251c\u2500\u2500 train_new_2.csv\n\u2502       \u251c\u2500\u2500 train_new_3.csv\n\u2502       \u2514\u2500\u2500 train_new_4.csv\n\u251c\u2500\u2500 compas/\n\u2502   \u251c\u2500\u2500 code/\n\u2502   \u2502   \u251c\u2500\u2500 nips_plots/\n\u2502   \u2502   \u251c\u2500\u2500 .DS_Store\n\u2502   \u2502   \u251c\u2500\u2500 DTools2.py\n\u2502   \u2502   \u251c\u2500\u2500 DTools2.pyc\n\u2502   \u2502   \u251c\u2500\u2500 Generate_Compas_Data.ipynb\n\u2502   \u2502   \u2514\u2500\u2500 run_classifiers_preprocessed.ipynb\n\u2502   \u251c\u2500\u2500 data/\n\u2502   \u2502   \u2514\u2500\u2500 compas-scores-two-years.csv\n\u2502   \u251c\u2500\u2500 experiment_data1/\n\u2502   \u2502   \u251c\u2500\u2500 test_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_3.csv\n\u2502   \u2502   \u2514\u2500\u2500 train_new_4.csv\n\u2502   \u251c\u2500\u2500 experiment_data2/\n\u2502   \u2502   \u251c\u2500\u2500 test_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 test_new_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_3.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_4.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_0.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_1.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_2.csv\n\u2502   \u2502   \u251c\u2500\u2500 train_new_3.csv\n\u2502   \u2502   \u2514\u2500\u2500 train_new_4.csv\n\u2502   \u2514\u2500\u2500 experiment_data3/\n\u2502       \u251c\u2500\u2500 test_0.csv\n\u2502       \u251c\u2500\u2500 test_1.csv\n\u2502       \u251c\u2500\u2500 test_2.csv\n\u2502       \u251c\u2500\u2500 test_3.csv\n\u2502       \u251c\u2500\u2500 test_4.csv\n\u2502       \u251c\u2500\u2500 test_new_0.csv\n\u2502       \u251c\u2500\u2500 test_new_1.csv\n\u2502       \u251c\u2500\u2500 test_new_2.csv\n\u2502       \u251c\u2500\u2500 test_new_3.csv\n\u2502       \u251c\u2500\u2500 test_new_4.csv\n\u2502       \u251c\u2500\u2500 train_0.csv\n\u2502       \u251c\u2500\u2500 train_1.csv\n\u2502       \u251c\u2500\u2500 train_2.csv\n\u2502       \u251c\u2500\u2500 train_3.csv\n\u2502       \u251c\u2500\u2500 train_4.csv\n\u2502       \u251c\u2500\u2500 train_new_0.csv\n\u2502       \u251c\u2500\u2500 train_new_1.csv\n\u2502       \u251c\u2500\u2500 train_new_2.csv\n\u2502       \u251c\u2500\u2500 train_new_3.csv\n\u2502       \u2514\u2500\u2500 train_new_4.csv\n\u251c\u2500\u2500 LICENSE\n\u2514\u2500\u2500 README.md",
+ "important_files": {
+  "documentation": [
+   "README.md"
+  ],
+  "license": [
+   "LICENSE"
+  ]
+ },
+ "existing_docker": {
+  "present": false,
+  "dockerfiles": [],
+  "compose": [],
+  "apptainer": []
+ },
+ "large_files": [],
+ "dependency_files": [],
+ "python_requires": [],
+ "packages": {},
+ "conda_channels": [],
+ "index_urls": [],
+ "install_commands": [],
+ "setup_sections": [
+  "README.md > Dependencies"
+ ],
+ "search_results": [],
+ "environment": {
+  "python": {
+   "value": "2.7",
+   "confidence": 0.5,
+   "constraints": [],
+   "conflict": false
+  },
+  "cuda": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  },
+  "cudnn": {
+   "value": null,
+   "confidence": 0.0,
+   "constraints": [],
+   "conflict": false
+  }
+ },
+ "frameworks": [],
+ "third_party_imports": [
+  "DTools",
+  "cvxpy",
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "scipy",
+  "seaborn",
+  "sklearn",
+  "tqdm"
+ ],
+ "imports_itself_as": null,
+ "gpu": {
+  "uses_cuda": false,
+  "gpu_required": false,
+  "needs_nvcc": false,
+  "hardcoded_cuda": []
+ },
+ "warnings": [
+  "no CUDA usage found; a CPU image may be enough"
+ ]
+}
+[     8s] round 2 CALLS ls({"path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing"})
+[     8s]   <- ls:
+['/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/.git/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/LICENSE', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/README.md', '/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/']
+[    12s] round 3 CALLS generate_dockerfile({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing"})
+[    12s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/README.md", "offset": 0, "limit": 100})
+[    12s] round 3 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/DTools3.py", "offset": 0, "limit": 145})
+[    12s] round 3 CALLS grep({"pattern": "import ", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 100})
+[    12s]   <- read_file:
+@@ lines 1-145 of 305 | next offset 145 @@
+"""
+Created on Fri Aug  5 11:17:36 2016
+
+@author: fdcalmon
+"""
+
+import numpy as np
+import pandas as pd
+from cvxpy import *
+
+
+class DTools():
+    '''
+    Class that contains the optimization problem for the data discrimination problem.
+    The class is initialized with a data frame, and a set of features (columns) of the
+    data frame that will be used for computing the joint frequency (estimated distribution)
+    across the dataset.
+    '''
+    
+    def __init__(self, df=[],features = []):
+        self.df = df.copy()
+        
+        if len(df)==0:
+            print 'Initialize with a dataframe...'
+            return
+        
+        if not features:
+            self.features = list(df)
+        else:
+            self.features = features
+        
+        # build joint distribution
+        self.dfJoint = self.df.groupby(self.features).size().reset_index()        
+        self.dfJoint.rename(columns={0:'Count'},inplace=True)
+        #print 'Here'
+        self.dfJoint['Frequency'] = self.dfJoint['Count'].apply(lambda x : x/float(len(self.df)))
+                
+        # initialize the features that will be used for optimization
+        self.D_features = []    # discriminatory features
+        self.Y_features = []    # binary decision variable
+        self.X_features = []    # variables used for decision making
+        
+        # values that each feature can assume
+        self.D_values = []
+        self.Y_values = [] 
+        
+        # place holder for mapping dataframe
+        self.dfP = [] # this will hold the conditional mappings 
+        
+        # place holder for the distortion mapping
+        self.dfD = []
+        
+        # excess distortion constraint placeholder
+        self.clist = []
+        
+        # excess distortion matrices
+        self.CMlist = []
+        
+    # this is a general function that creates a mask based on overlapping,
+    # multilevel indices. It is not a beautiful function, but it's what we have.
+    def getMask(self,dfRef):
+        # generates a mask assuming the multindex column is a subset of the multindex rows
+        dfRows = pd.DataFrame(index = dfRef.index).reset_index()
+        dfCols = pd.DataFrame(index = dfRef.columns).reset_index()
+        target_ix = list(dfRef.columns.names)
+        for i in range(dfRef.shape[0]):
+            val1 = dfRows.loc[i,target_ix].tolist()
+            for j in range(dfRef.shape[1]):
+                val2 = dfCols.loc[j,target_ix].tolist()
+                if all([x == y  for (x,y) in zip(val1,val2)]):
+                    dfRef.iloc[[i],[j]] = 1.0
+                    
+        return dfRef
+            
+    # method for setting the features
+    def setFeatures(self,D=[],X=[],Y=[]):
+        self.D_features = D
+        self.Y_features = Y
+        self.X_features = X
+        
+        # Get values for Pandas multindex
+        self.D_values = [self.dfJoint[feature].unique().tolist() for feature in self.D_features]
+        self.Y_values = [self.dfJoint[feature].unique().tolist() for feature in self.Y_features]
+        self.X_values = [self.dfJoint[feature].unique().tolist() for feature in self.X_features]
+        
+        # Create multindex for mapping dataframe
+        self.DXY_features = self.D_features+self.X_features+self.Y_features
+        self.DXY_values = self.D_values+self.X_values+self.Y_values
+        self.DXY_index = pd.MultiIndex.from_product(self.DXY_values, names = self.DXY_features)
+
+
+
+        # Create multindex for distortion dataframe
+        self.XY_features = self.X_features+self.Y_features
+        self.XY_values = self.X_values+self.Y_values
+        self.XY_index = pd.MultiIndex.from_product(self.XY_values, names = self.XY_features)
+        
+        # Initialize mapping dataframe
+        self.dfP = pd.DataFrame(np.zeros((len(self.DXY_index),len(self.XY_index))), \
+                    index=self.DXY_index, columns = self.XY_index)
+
+        # Initialize distortion dataframe
+        self.dfD = pd.DataFrame(np.zeros((len(self.XY_index),len(self.XY_index))), \
+                    index=self.XY_index.copy(), columns = self.XY_index.copy())
+        
+        ###
+        # Generate masks for recovering marginals
+        ###
+        self.dfPxyd = pd.DataFrame(index=self.dfP.index,columns=['Frequency'])
+        index_list = [list(x) for x in self.dfPxyd.index.tolist()]
+
+        # find corresponding frequency value
+        i = 0
+        for comb in self.dfJoint[self.DXY_features].values.tolist():
+            idx = index_list.index(comb) # get the entry corresponding to the combination
+            # add marginal to list
+            self.dfPxyd.iloc[idx,0] = self.dfJoint.loc[i,'Frequency']
+            i+=1
+    
+        # create mask that reduces Pxyd to Pxy
+        # so Pxyd.dot(dfMask1) = Pxy
+        self.dfMask_Pxyd_to_Pxy = pd.DataFrame(np.zeros((len(self.dfP),len(self.dfD))),index = self.dfP.index, columns = self.dfD.index)
+        self.dfMask_Pxyd_to_Pxy = self.getMask(self.dfMask_Pxyd_to_Pxy)    
+
+        # compute mask that reduces Pxyd to Pyd
+        self.YD_features_index = self.dfJoint.groupby(self.Y_features+self.D_features)['Frequency'].sum().index
+        self.dfMask_Pxyd_to_Pyd = pd.DataFrame(np.zeros((len(self.dfP),len(self.YD_features_index))),\
+                                    index = self.dfP.index,columns = self.YD_features_index)
+        self.dfMask_Pxyd_to_Pyd = self.getMask(self.dfMask_Pxyd_to_Pyd)
+    
+        # get  matrix for p_yd, with y varying in the columns
+        self.dfD_to_Y_address = pd.DataFrame(range(len(list(self.dfMask_Pxyd_to_Pyd))),index=self.dfMask_Pxyd_to_Pyd.columns)
+        self.dfD_to_Y_address = pd.pivot_table(self.dfD_to_Y_address.reset_index(),columns=self.D_features,index=self.Y_features,values=0)
+        
+        # compute mask that reduces Pxyd to Py
+        self.y_index = self.dfD_to_Y_address.index
+        self.dfMask_Pxyd_to_Py = pd.DataFrame(np.zeros((len(self.dfP),len(self.y_index))), \
+                                index = self.dfP.index,columns = self.y_index)
+        self.dfMask_Pxyd_to_Py = self.getMask(self.dfMask_Pxyd_to_Py)
+        
+        # compute mask that reduces Pxy to Py
+        self.dfMask_Pxy_to_Py = pd.DataFrame(np.zeros((len(list(self.dfP)),len(self.y_index))),\
+                                index = self.dfP.columns,columns = self.y_index)
+        self.dfMask_Pxy_to_Py = self.getMask(self.dfMask_Pxy_to_Py)
+        
+[    12s]   <- read_file:
+@@ lines 1-21 of 21 @@
+# Optimized Pre-Processing for Discrimination Prevention
+
+This repository provides code for our optimization-based pre-processing framework for reducing discrimination introduced in our <a href="https://arxiv.org/abs/1704.03354" target="_blank">NIPS17</a> paper.
+
+#### Dependencies 
+1. [CVXPY](https://github.com/cvxgrp/cvxpy)
+2. [Jupyter](https://github.com/jupyter)
+
+
+#### Using the code
+
+1. Jupyter Notebook for pre-processing the Adult dataset can be found in the directory "Adult".
+2. Jupyter Notebook for pre-processing the Compas dataset can be found in the directory "Compas".
+
+Please cite the corresponding paper when using the code.
+
+#### References
+1. <a href="https://arxiv.org/abs/1704.03354" target="_blank">Optimized Pre-Processing for Discrimination Prevention</a> <br>
+Flavio Calmon, Dennis Wei, Bhanukiran Vinzamuri, Karthikeyan Natesan Ramamurthy and Kush R. Varshney. <br>
+31st Advances in Neural Information Processing Systems (NIPS), Long Beach, CA, December 2017.
+
+[    12s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/Generate_Adult_Data.ipynb:
+  11:     "import numpy as np\n",
+  12:     "import pandas as pd\n",
+  13:     "import scipy\n",
+  14:     "import matplotlib.pyplot as plt\n",
+  15:     "import seaborn as sns\n",
+  16:     "from tqdm import tqdm\n",
+  17:     "from cvxpy import *\n",
+  18:     "from DTools3 import *\n",
+  19:     "from matplotlib import gridspec\n",
+  20:     "from matplotlib.patches import Rectangle\n",
+  176:     "from sklearn.model_selection import ShuffleSplit\n",
+  837:     "from sklearn.ensemble import RandomForestClassifier\n",
+  838:     "from sklearn.linear_model import LogisticRegression\n",
+  1079:     "from sklearn.ensemble import RandomForestClassifier\n",
+  1080:     "from sklearn.linear_model import LogisticRegression\n",
+  1081:     "import warnings\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/run_classifiers_preprocessed.ipynb:
+  11:     "import numpy as np\n",
+  12:     "import pandas as pd\n",
+  13:     "import scipy\n",
+  14:     "import matplotlib.pyplot as plt\n",
+  15:     "import seaborn as sns\n",
+  16:     "from tqdm import tqdm\n",
+  17:     "from cvxpy import *\n",
+  18:     "from DTools import *\n",
+  19:     "from matplotlib import gridspec\n",
+  20:     "from matplotlib.patches import Rectangle\n",
+  72:     "from sklearn.ensemble import RandomForestClassifier\n",
+  73:     "from sklearn.linear_model import LogisticRegression\n",
+  74:     "from sklearn.svm import SVC, LinearSVC\n",
+  75:     "from sklearn.naive_bayes import MultinomialNB\n",
+  76:     "from sklearn.tree import DecisionTreeClassifier\n",
+  77:     "from sklearn.metrics import confusion_matrix, roc_auc_score, auc, classification_report"
+  362:     "from scipy.stats import t\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/Generate_Compas_Data.ipynb:
+  11:     "import numpy as np\n",
+  12:     "import pandas as pd\n",
+  13:     "import scipy\n",
+  14:     "import matplotlib.pyplot as plt\n",
+  15:     "import itertools\n",
+  16:     "import seaborn as sns\n",
+  17:     "from tqdm import tqdm\n",
+  18:     "from cvxpy import *\n",
+  19:     "from DTools2 import *\n",
+  20:     "from matplotlib import gridspec\n",
+  21:     "from matplotlib.patches import Rectangle\n",
+  479:     "from sklearn.model_selection import ShuffleSplit\n",
+  1056:     "from sklearn.ensemble import RandomForestClassifier\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/run_classifiers_preprocessed.ipynb:
+  11:     "import numpy as np\n",
+  12:     "import pandas as pd\n",
+  13:     "import scipy\n",
+  14:     "import matplotlib.pyplot as plt\n",
+  15:     "import seaborn as sns\n",
+  16:     "from tqdm import tqdm\n",
+  17:     "from cvxpy import *\n",
+  18:     "from DTools import *\n",
+  19:     "from matplotlib import gridspec\n",
+  20:     "from matplotlib.patches import Rectangle\n",
+  72:     "from sklearn.ensemble import RandomForestClassifier\n",
+  73:     "from sklearn.linear_model import LogisticRegression\n",
+  74:     "from sklearn.svm import SVC, LinearSVC\n",
+  75:     "from sklearn.naive_bayes import MultinomialNB\n",
+  76:     "from sklearn.metrics import confusion_matrix, roc_auc_score, auc, classification_report"
+  338:     "from scipy.stats import t\n",
+[    12s]   <- generate_dockerfile:
+{
+ "dockerfile": "FROM python:2.7-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN (apt-get update || (sed -i -e 's|http://deb.debian.org/debian|http://archive.debian.org/debian|' -e 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' -e '/-updates/d' /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update)) && apt-get install -y --no-install-recommends build-essential git \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install \"setuptools<70\"\nRUN for p in DTools cvxpy matplotlib numpy pandas scipy seaborn scikit-learn tqdm; do pip install \"$p\" || echo \"could not install $p (guessed from imports)\"; done\nCOPY . /workspace\nCMD [\"bash\"]\n",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/Dockerfile",
+ "notes": [
+  "python:2.7-slim is on an old Debian release: if apt-get update fails, the package sources are switched to archive.debian.org",
+  "setuptools<70: older code and packages import pkg_resources, which newer setuptools removed",
+  "installed from imports that no dependency file declares (unpinned, best effort): DTools cvxpy matplotlib numpy pandas scipy seaborn scikit-learn tqdm. Pin them, or remove any that are not real dependencies"
+ ]
+}
+[    17s] round 4 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/DTools3.py", "offset": 145, "limit": 170})
+[    17s] round 4 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/DTools2.py", "offset": 145, "limit": 210})
+[    17s] round 4 CALLS grep({"pattern": ".ix[", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": null, "output_mode": "content", "max_count": 30})
+[    17s] round 4 CALLS grep({"pattern": "read_csv(", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 30})
+[    17s]   <- read_file:
+@@ lines 146-332 of 332 @@
+        # compute mask that reduces Pxyd to Pd
+        self.dfMask_Pxyd_to_Pd = pd.DataFrame(np.zeros((len(self.dfP),self.dfD_to_Y_address.shape[1])),\
+                                index = self.dfP.index,columns = self.dfD_to_Y_address.columns)
+        self.dfMask_Pxyd_to_Pd = self.getMask(self.dfMask_Pxyd_to_Pd)    
+            
+    
+    # method for passing the distortion value
+    def setDistortion(self,Dclass,clist=[]):
+        '''
+            Inputs:
+            * 'Dclass' is a class with a method 'getDistortion' that computes the distortion between two dictionaries of features
+            * clist: list of excess disotion constraints. Sould be of the form (delta_i,c_i) (see paper)
+        '''
+        
+        # set constraint list
+        #self.clist = clist        
+        
+        # create row dictionay (rows represent old values)
+        # this will make it easier to compute distrotion metric
+        rows_tuple = self.dfD.index.tolist()
+        rows_dict = [{self.XY_features[i]:t[i] for i in range(len(self.XY_features))} for t in rows_tuple]
+
+        # create columns dictionay (columns represent new values)
+        cols_tuple = self.dfD.columns.tolist()
+        cols_dict = [{self.XY_features[i]:t[i] for i in range(len(self.XY_features))} for t in cols_tuple]
+
+
+        for i in range(self.dfD.shape[0]):
+            old_values = rows_dict[i]    
+            for j in range(self.dfD.shape[1]):
+                new_values = cols_dict[j]
+                self.dfD.iloc[[i],[j]] = Dclass.getDistortion(old_values,new_values)
+        
+        Dmatrix = self.dfD.as_matrix()
+        self.Dmatrix = Dmatrix
+
+        # Create constraint matrix list for excess distortion
+        # since old values index the rows, we go through the D matrix line by line, marking as 1 events where
+        # the threshold is violated. This will be multiplied by the probability matrix, resulting in the excess
+        # distortion metric
+
+        # self.CMlist = [np.zeros(Dmatrix.shape) for i in range(len(self.clist))]
+        
+        # # This part of the code is slow and stupid.
+        # # It can be improved.
+        # for x in range(len(self.CMlist)):
+        #     c = self.clist[x]
+        #     for i in range(Dmatrix.shape[0]):
+        #         for j in range(Dmatrix.shape[1]):
+        #             if Dmatrix[i,j] >= c:
+        #                 self.CMlist[x][i,j] =1.0
+
+
+    def optimize(self,epsilon=1.,dlist=[],verbose=True,solver=None,cost='TV'):
+
+    	# dlist will be collection of variables D and distortion metric in the form (category, distortion). Note that if D is more than one feature, *all* features must be specified.
+
+    	# for now we assume the same function across all categories
+    	# and the same distortion constraint per discriminatory category
+
+        self.epsilon = epsilon
+        self.dlist = dlist
+        #self.mean_distortion = mean_distortion
+
+        Pmap = Variable(self.dfP.shape[0],self.dfP.shape[1])  # main conditional map
+        #PmapXY = Variable(dfP.shape[1],dfP.shape[1])  # main conditional map
+        PXhYh = Variable(self.dfMask_Pxyd_to_Pxy.shape[1]) # marginal distribution of (Xh Yh)
+        PYhgD = Variable(self.dfD_to_Y_address.shape[1],self.dfD_to_Y_address.shape[0]) # rows represent p_(y|D)
+        PYhD = Variable(self.dfD_to_Y_address.shape[1],self.dfD_to_Y_address.shape[0])
+
+        # marginal distribution
+        dfMarginal = self.dfJoint.groupby(self.DXY_features)['Frequency'].sum()
+        PxydMarginal = pd.concat([self.dfP,dfMarginal],axis=1).fillna(0)['Frequency'].values
+        self.PxydMarginal = PxydMarginal
+        PyMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Py).T
+        PdMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Pd).T
+        PxyMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Pxy).T
+        # add constraints
+
+        # valid distribution
+        constraints = [sum_entries(Pmap, axis=1)==1]
+        constraints.append(Pmap>=0)
+
+        # definition of marginal PxhYh
+        constraints.append(PXhYh == sum_entries(np.diag(PxydMarginal)*Pmap,axis=0).T)
+
+        # Define the joint distribution P_{YH,D}
+        # constraints.append(PYhD == (self.dfMask_Pxyd_to_Pd.values.T).dot(np.diag(PxydMarginal))*Pmap*self.dfMask_Pxy_to_Py.values)
+
+        # add the conditional mapping
+        # constraints.append(PYhgD == np.diag(PdMarginal**(-1))*PYhD)
+        constraints.append(PYhgD == np.diag(np.ravel(PdMarginal)**(-1)).dot(self.dfMask_Pxyd_to_Pd.values.T).dot(np.diag(PxydMarginal))*Pmap*self.dfMask_Pxy_to_Py.values)
+
+
+        # add excess distortion 
+        #Pxy_xhyh = np.nan_to_num(np.diag(PxyMarginal**(-1))).dot(self.dfMask_Pxyd_to_Pxy.values.T).dot(np.diag(PxydMarginal))*Pmap
+
+        # for i in range(len(self.CMlist)):
+        #     #Cost = mul_elemwise(self.CMlist[i],Pxy_xhyh)
+        #     constraints.append(sum_entries(mul_elemwise(self.CMlist[i],Pxy_xhyh),axis=1)<=self.dlist[i])
+
+        t = self.DXY_index.tolist()
+        for (cat,mean_distortion) in dlist:
+        	# get index of category in dfP
+        	relev_index = [i for i in range(len(t)) if set(cat) < set(t[i])]
+
+        	# add constraint and sum across axis
+        	constraints.append(sum_entries(mul_elemwise(self.Dmatrix,Pmap[relev_index,:]),axis=1)<=mean_distortion)
+
+
+        # epsilon definition for discrimination control
+        #epsilon = .1
+        #disc_upper = Variable()
+        #disc_lower = Variable()
+        
+        # Discrimination control
+        for d in range(self.dfMask_Pxyd_to_Pd.shape[1]):
+            #constraints.append(sum(kl_div(PYhgD[d,:].T,PyMarginal))<=self.epsilon)
+            #constraints.append(norm(PYhgD[d,:].T-PyMarginal,1)<=disc)
+            # constraints.append(PYhgD[d,:].T-PyMarginal<=PyMarginal*(self.epsilon))
+            # constraints.append(PYhgD[d,:].T-PyMarginal>=-PyMarginal*(self.epsilon))
+            for d2 in range(self.dfMask_Pxyd_to_Pd.shape[1]):
+            	if d>d2:
+            		continue
+            	constraints.append(PYhgD[d,:].T<=PYhgD[d2,:].T*(1+self.epsilon))
+            	constraints.append(PYhgD[d2,:].T<=PYhgD[d,:].T*(1+self.epsilon))
+            
+            
+        # Mean distortion
+        #Pxy_xhyhJoint = (self.dfMask_Pxyd_to_Pxy.values.T).dot(np.diag(PxydMarginal))*Pmap
+        #constraints.append(sum_entries(mul_elemwise(self.dfD.as_matrix(),Pxy_xhyhJoint),axis=1)<=self.mean_distortion)
+
+        # Expected distortion
+        
+            
+        #constraints.append(disc<=self.epsilon)
+            
+        # add objective
+        #constraints.append(norm(PXhYh-PxyMarginal, 1)<=self.epsilon)
+
+        if cost=='TV':
+        	obj = Minimize(norm(PXhYh-PxyMarginal, 1)/2.0)
+        elif cost == 'L2':
+        	obj = Minimize(norm(PXhYh-PxyMarginal, 2))
+        else:
+        	non_zero_ix = list(np.where(PxyMarginal>1e-5)[0])
+	        obj = Minimize(sum(kl_div(PxyMarginal[non_zero_ix],PXhYh[non_zero_ix])))
+
+        prob = Problem(obj,constraints)
+        if solver == 'SCS':
+        	prob.solve(verbose=verbose,solver=solver,max_iters = 75000)
+        else:
+        	prob.solve(verbose=verbose,solver=solver)
+
+        self.dfP.loc[:,:] = Pmap.value
+        self.optimum = prob.value
+        self.const = []
+        for (cat,mean_distortion) in dlist:
+        	# get index of category in dfP
+        	relev_index = [i for i in range(len(t)) if set(cat) < set(t[i])]
+
+        	# add constraint and sum across axis
+        	self.const.append((cat,sum_entries(mul_elemwise(self.Dmatrix,Pmap[relev_index,:]),axis=1).value))
+
+    def computeMarginals(self):
+        #mask = self.dfMask_Pxyd_to_Pxy.T.values
+        self.dfFull = pd.DataFrame((np.diag(self.PxydMarginal)).dot(self.dfP.values),index = self.dfP.index, columns=self.dfP.columns)
+
+        self.dfPyMarginal = pd.DataFrame(self.PxydMarginal.dot(self.dfMask_Pxyd_to_Py).T,index=self.dfMask_Pxyd_to_Py.columns)
+        self.dfPdMarginal = pd.DataFrame(self.PxydMarginal.dot(self.dfMask_Pxyd_to_Pd).T,index = self.dfMask_Pxyd_to_Pd.columns)
+        self.dfPxyMarginal = pd.DataFrame(self.PxydMarginal.dot(self.dfMask_Pxyd_to_Pxy).T,index = self.dfMask_Pxyd_to_Pxy.columns)
+
+        self.dfPyhgD = pd.DataFrame(np.diag(np.ravel(self.dfPdMarginal.values)**(-1)).dot(self.dfMask_Pxyd_to_Pd.values.T).dot(self.dfFull.values).dot(self.dfMask_Pxy_to_Py.values),index = self.dfPdMarginal.index, columns =self.dfMask_Pxy_to_Py.columns )
+        
+        self.dfPxydMarginal = pd.DataFrame(self.PxydMarginal, index = self.dfMask_Pxyd_to_Pxy.index)
+        
+        self.dfPxygdPrior = self.dfPxydMarginal.reset_index().groupby(self.D_features+self.Y_features)[0].sum().unstack(self.Y_features)
+        self.dfPxygdPrior = self.dfPxygdPrior.div(self.dfPxygdPrior.sum(axis=1),axis=0)
+
+
+
+
+
+
+
+
+    
+[    17s]   <- read_file:
+@@ lines 146-305 of 305 @@
+        # compute mask that reduces Pxyd to Pd
+        self.dfMask_Pxyd_to_Pd = pd.DataFrame(np.zeros((len(self.dfP),self.dfD_to_Y_address.shape[1])),\
+                                index = self.dfP.index,columns = self.dfD_to_Y_address.columns)
+        self.dfMask_Pxyd_to_Pd = self.getMask(self.dfMask_Pxyd_to_Pd)    
+            
+    
+    # method for passing the distortion value
+    def setDistortion(self,Dclass,clist=[]):
+        '''
+            Inputs:
+            * 'Dclass' is a class with a method 'getDistortion' that computes the distortion between two dictionaries of features
+            * clist: list of excess disotion constraints. Sould be of the form (delta_i,c_i) (see paper)
+        '''
+        
+        # set constraint list
+        self.clist = clist        
+        
+        # create row dictionay (rows represent old values)
+        # this will make it easier to compute distrotion metric
+        rows_tuple = self.dfD.index.tolist()
+        rows_dict = [{self.XY_features[i]:t[i] for i in range(len(self.XY_features))} for t in rows_tuple]
+
+        # create columns dictionay (columns represent new values)
+        cols_tuple = self.dfD.columns.tolist()
+        cols_dict = [{self.XY_features[i]:t[i] for i in range(len(self.XY_features))} for t in cols_tuple]
+
+
+        for i in range(self.dfD.shape[0]):
+            old_values = rows_dict[i]    
+            for j in range(self.dfD.shape[1]):
+                new_values = cols_dict[j]
+                self.dfD.iloc[[i],[j]] = Dclass.getDistortion(old_values,new_values)
+        
+        Dmatrix = self.dfD.as_matrix()
+
+        # Create constraint matrix list for excess distortion
+        # since old values index the rows, we go through the D matrix line by line, marking as 1 events where
+        # the threshold is violated. This will be multiplied by the probability matrix, resulting in the excess
+        # distortion metric
+
+        self.CMlist = [np.zeros(Dmatrix.shape) for i in range(len(self.clist))]
+        
+        # This part of the code is slow and stupid.
+        # It can be improved.
+        for x in range(len(self.CMlist)):
+            c = self.clist[x]
+            for i in range(Dmatrix.shape[0]):
+                for j in range(Dmatrix.shape[1]):
+                    if Dmatrix[i,j] >= c:
+                        self.CMlist[x][i,j] =1.0
+
+
+    def optimize(self,epsilon=1.,dlist=[],verbose=True,mean_distortion=1e6):
+
+        self.epsilon = epsilon
+        self.dlist = dlist
+        self.mean_distortion = mean_distortion
+
+        Pmap = Variable(self.dfP.shape[0],self.dfP.shape[1])  # main conditional map
+        #PmapXY = Variable(dfP.shape[1],dfP.shape[1])  # main conditional map
+        PXhYh = Variable(self.dfMask_Pxyd_to_Pxy.shape[1]) # marginal distribution of (Xh Yh)
+        PYhgD = Variable(self.dfD_to_Y_address.shape[1],self.dfD_to_Y_address.shape[0]) # rows represent p_(y|D)
+        PYhD = Variable(self.dfD_to_Y_address.shape[1],self.dfD_to_Y_address.shape[0])
+
+        # marginal distribution
+        dfMarginal = self.dfJoint.groupby(self.DXY_features)['Frequency'].sum()
+        PxydMarginal = pd.concat([self.dfP,dfMarginal],axis=1).fillna(0)['Frequency'].values
+        self.PxydMarginal = PxydMarginal
+        PyMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Py).T
+        PdMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Pd).T
+        PxyMarginal = PxydMarginal.dot(self.dfMask_Pxyd_to_Pxy).T
+        # add constraints
+
+        # valid distribution
+        constraints = [sum_entries(Pmap, axis=1)==1]
+        constraints.append(Pmap>=0)
+
+        # definition of marginal PxhYh
+        constraints.append(PXhYh == sum_entries(np.diag(PxydMarginal)*Pmap,axis=0).T)
+
+        # Define the joint distribution P_{YH,D}
+        # constraints.append(PYhD == (self.dfMask_Pxyd_to_Pd.values.T).dot(np.diag(PxydMarginal))*Pmap*self.dfMask_Pxy_to_Py.values)
+
+        # add the conditional mapping
+        # constraints.append(PYhgD == np.diag(PdMarginal**(-1))*PYhD)
+        constraints.append(PYhgD == np.diag(np.ravel(PdMarginal)**(-1)).dot(self.dfMask_Pxyd_to_Pd.values.T).dot(np.diag(PxydMarginal))*Pmap*self.dfMask_Pxy_to_Py.values)
+
+
+        # add excess distorion 
+        Pxy_xhyh = np.nan_to_num(np.diag(PxyMarginal**(-1))).dot(self.dfMask_Pxyd_to_Pxy.values.T).dot(np.diag(PxydMarginal))*Pmap
+
+        for i in range(len(self.CMlist)):
+            #Cost = mul_elemwise(self.CMlist[i],Pxy_xhyh)
+            constraints.append(sum_entries(mul_elemwise(self.CMlist[i],Pxy_xhyh),axis=1)<=self.dlist[i])
+
+        # epsilon definition for discrimination control
+        #epsilon = .1
+        #disc_upper = Variable()
+        #disc_lower = Variable()
+        
+                # Discrimination control
+        for d in range(self.dfMask_Pxyd_to_Pd.shape[1]):
+            #constraints.append(sum(kl_div(PYhgD[d,:].T,PyMarginal))<=self.epsilon)
+            #constraints.append(norm(PYhgD[d,:].T-PyMarginal,1)<=disc)
+            # constraints.append(PYhgD[d,:].T-PyMarginal<=PyMarginal*(self.epsilon))
+            # constraints.append(PYhgD[d,:].T-PyMarginal>=-PyMarginal*(self.epsilon))
+            for d2 in range(self.dfMask_Pxyd_to_Pd.shape[1]):
+            	if d>d2:
+            		continue
+            	constraints.append(PYhgD[d,:].T<=PYhgD[d2,:].T*(1+self.epsilon))
+            	constraints.append(PYhgD[d2,:].T<=PYhgD[d,:].T*(1+self.epsilon))
+        
+
+            
+            
+        # Mean distortion
+        #Pxy_xhyhJoint = (self.dfMask_Pxyd_to_Pxy.values.T).dot(np.diag(PxydMarginal))*Pmap
+        #constraints.append(sum_entries(mul_elemwise(self.dfD.as_matrix(),Pxy_xhyhJoint),axis=1)<=self.mean_distortion)
+            
+        #constraints.append(disc<=self.epsilon)
+            
+        # add objective
+        #constraints.append(norm(PXhYh-PxyMarginal, 1)<=self.epsilon)
+
+        obj = Minimize(norm(PXhYh-PxyMarginal, 1)/2)
+        #obj = Minimize(sum(kl_div(PXhYh,PxyMarginal)))
+
+        prob = Problem(obj,constraints)
+        prob.solve(verbose=verbose)
+
+        self.dfP.loc[:,:] = Pmap.value
+        self.optimum = prob.value
+        self.const = []
+        for i in range(len(self.CMlist)):
+            #Cost = mul_elemwise(self.CMlist[i],Pxy_xhyh)
+            self.const.append(sum_entries(mul_elemwise(self.CMlist[i],Pxy_xhyh),axis=1).value.max())
+
+    def computeMarginals(self):
+        #mask = self.dfMask_Pxyd_to_Pxy.T.values
+        self.dfFull = pd.DataFrame((np.diag(self.PxydMarginal)).dot(self.dfP.values),index = self.dfP.index, columns=self.dfP.columns)
+
+        self.dfPyMarginal = pd.DataFrame(self.PxydMarginal.dot(self.dfMask_Pxyd_to_Py).T,index=self.dfMask_Pxyd_to_Py.columns)
+        self.dfPdMarginal = pd.DataFrame(self.PxydMarginal.dot(self.dfMask_Pxyd_to_Pd).T,index = self.dfMask_Pxyd_to_Pd.columns)
+        self.dfPxyMarginal = pd.DataFrame(self.PxydMarginal.dot(self.dfMask_Pxyd_to_Pxy).T,index = self.dfMask_Pxyd_to_Pxy.columns)
+
+        self.dfPyhgD = pd.DataFrame(np.diag(np.ravel(self.dfPdMarginal.values)**(-1)).dot(self.dfMask_Pxyd_to_Pd.values.T).dot(self.dfFull.values).dot(self.dfMask_Pxy_to_Py.values),index = self.dfPdMarginal.index, columns =self.dfMask_Pxy_to_Py.columns )
+        
+        self.dfPxydMarginal = pd.DataFrame(self.PxydMarginal, index = self.dfMask_Pxyd_to_Pxy.index)
+        
+        self.dfPxygdPrior = self.dfPxydMarginal.reset_index().groupby(self.D_features+self.Y_features)[0].sum().unstack(self.Y_features)
+        self.dfPxygdPrior = self.dfPxygdPrior.div(self.dfPxygdPrior.sum(axis=1),axis=0)
+
+
+
+
+
+
+
+
+    
+[    17s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/run_classifiers_preprocessed.ipynb:
+  33:     "train_0 = pd.read_csv(path + \"train_0.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  34:     "train_1 = pd.read_csv(path + \"train_1.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  35:     "train_2 = pd.read_csv(path + \"train_2.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  36:     "train_3 = pd.read_csv(path + \"train_3.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  37:     "train_4 = pd.read_csv(path + \"train_4.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  38:     "test_0 = pd.read_csv(path + \"test_0.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  39:     "test_1 = pd.read_csv(path + \"test_1.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  40:     "test_2 = pd.read_csv(path + \"test_2.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  41:     "test_3 = pd.read_csv(path + \"test_3.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/Generate_Compas_Data.ipynb:
+  44:     "df = pd.read_csv(\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/run_classifiers_preprocessed.ipynb:
+  33:     "train_0 = pd.read_csv(path + \"train_0.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  34:     "train_1 = pd.read_csv(path + \"train_1.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  35:     "train_2 = pd.read_csv(path + \"train_2.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  36:     "train_3 = pd.read_csv(path + \"train_3.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  37:     "train_4 = pd.read_csv(path + \"train_4.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  38:     "test_0 = pd.read_csv(path + \"test_0.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  39:     "test_1 = pd.read_csv(path + \"test_1.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  40:     "test_2 = pd.read_csv(path + \"test_2.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  41:     "test_3 = pd.read_csv(path + \"test_3.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  42:     "test_4 = pd.read_csv(path + \"test_4.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  43:     "train_new_0 = pd.read_csv(path + \"train_new_0.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  44:     "train_new_1 = pd.read_csv(path + \"train_new_1.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  45:     "train_new_2 = pd.read_csv(path + \"train_new_2.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  46:     "train_new_3 = pd.read_csv(path + \"train_new_3.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  47:     "train_new_4 = pd.read_csv(path + \"train_new_4.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  48:     "test_new_0 = pd.read_csv(path + \"test_new_0.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  49:     "test_new_1 = pd.read_csv(path + \"test_new_1.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  50:     "test_new_2 = pd.read_csv(path + \"test_new_2.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  51:     "test_new_3 = pd.read_csv(path + \"test_new_3.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+  52:     "test_new_4 = pd.read_csv(path + \"test_new_4.csv\",index_col=None, header=0, usecols=range(1,6))\n",
+
+Note: the search stopped early (it hit its time limit or the maximum match count). The matches above are valid but incomplete. Narrow the search (a more specific pattern or a narrower path), or raise max_count, to see the rest.
+[    17s]   <- grep:
+No matches found
+[    22s] round 5 CALLS grep({"pattern": "path =", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 30})
+[    22s] round 5 CALLS grep({"pattern": "solver=", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 30})
+[    22s] round 5 CALLS grep({"pattern": "http", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 20})
+[    22s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/run_classifiers_preprocessed.ipynb:
+  32:     "path =r'../experiment_data2/' # use your path\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/run_classifiers_preprocessed.ipynb:
+  32:     "path =r'../experiment_data2/' # use your path\n",
+[    22s]   <- grep:
+No matches found
+[    22s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/Generate_Compas_Data.ipynb:
+  732:     "    DT.optimize(epsilon=epsilon,dlist = dlist,verbose=False,cost='TV',solver='CBC')\n",
+  826:     "DT.optimize(epsilon=epsilon,dlist = dlist,verbose=False,cost='TV',solver='CBC')\n",
+  977:     "    DT.optimize(epsilon=epsilon,dlist = dlist,verbose=False,cost='TV',solver='CBC')\n",
+[    28s] round 6 CALLS grep({"pattern": "eature", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 35})
+[    28s] round 6 CALLS grep({"pattern": "log_loss", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 10})
+[    28s] round 6 CALLS grep({"pattern": "as_matrix", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 30})
+[    28s] round 6 CALLS read_file({"file_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/Generate_Compas_Data.ipynb", "offset": 32, "limit": 40})
+[    28s]   <- read_file:
+@@ lines 33-72 of 1327 | next offset 72 @@
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "metadata": {
+    "collapsed": true
+   },
+   "outputs": [],
+   "source": [
+    "DATA_FOLDER = '../data/'\n",
+    "\n",
+    "df = pd.read_csv(\n",
+    "    DATA_FOLDER + 'compas-scores-two-years.csv',\n",
+    "    index_col=0)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "metadata": {
+    "collapsed": false
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "(7214, 52)"
+      ]
+     },
+     "execution_count": 4,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.shape"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+[    28s]   <- grep:
+No matches found
+[    28s]   <- grep:
+No matches found
+[    28s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/run_classifiers_preprocessed.ipynb:
+  53:     "features = ['race','age_cat','c_charge_degree','priors_count','is_recid']\n",
+  54:     "D_features = ['race']\n",
+  55:     "Y_features = ['is_recid']\n",
+  56:     "X_features = ['age_cat', 'c_charge_degree','priors_count']\n",
+  87:     "def RunLRClassifier(TrainList,TestList,TrainNewList,TestNewList,D_features,X_features,Y_features):\n",
+  91:     "        dft = pd.get_dummies(TrainNewList[i][D_features+X_features])\n",
+  93:     "        lr.fit(dft,TrainNewList[i][Y_features])\n",
+  94:     "        dft = pd.get_dummies(TestNewList[i][D_features+X_features])\n",
+  96:     "        ytrue=TestList[i][Y_features]\n",
+  99:     "        dft=TestList[i][D_features+X_features+Y_features]\n",
+  104:     "def RunLRWithoutDClassifier(TrainList,TestList,D_features,X_features,Y_features):\n",
+  108:     "        dft = pd.get_dummies(TrainList[i][X_features])\n",
+  110:     "        lr.fit(dft,TrainList[i][Y_features])\n",
+  111:     "        dft = pd.get_dummies(TestList[i][X_features])\n",
+  113:     "        ytrue=TestList[i][Y_features]\n",
+  116:     "        dft=TestList[i][D_features+X_features+Y_features]\n",
+  121:     "def RunPlainLRClassifier(TrainList,TestList,D_features,X_features,Y_features):\n",
+  125:     "        dft = pd.get_dummies(TrainList[i][D_features+X_features])\n",
+  127:     "        lr.fit(dft,TrainList[i][Y_features])\n",
+  128:     "        dft = pd.get_dummies(TestList[i][D_features+X_features])\n",
+  130:     "        ytrue=TestList[i][Y_features]\n",
+  133:     "        dft=TestList[i][D_features+X_features+Y_features]\n",
+  138:     "def RunRFClassifier(TrainList,TestList,TrainNewList,TestNewList,D_features,X_features,Y_features):\n",
+  142:     "        dft = pd.get_dummies(TrainNewList[i][D_features+X_features])\n",
+  144:     "        rf.fit(dft,TrainNewList[i][Y_features])\n",
+  145:     "        dft = pd.get_dummies(TestNewList[i][D_features+X_features])\n",
+  147:     "        ytrue=TestList[i][Y_features]\n",
+  150:     "        dft=TestList[i][D_features+X_features+Y_features]\n",
+  155:     "def RunRFWithoutDClassifier(TrainList,TestList,D_features,X_features,Y_features):\n",
+  159:     "        dft = pd.get_dummies(TrainList[i][X_features])\n",
+  161:     "        rf.fit(dft,TrainList[i][Y_features])\n",
+  162:     "        dft = pd.get_dummies(TestList[i][X_features])\n",
+  164:     "        ytrue=TestList[i][Y_features]\n",
+  167:     "        dft=TestList[i][D_features+X_features+Y_features]\n",
+  172:     "def RunPlainRFClassifier(TrainList,TestList,D_features,X_features,Y_features):\n",
+
+Note: the search stopped early (it hit its time limit or the maximum match count). The matches above are valid but incomplete. Narrow the search (a more specific pattern or a narrower path), or raise max_count, to see the rest.
+[    33s] round 7 CALLS grep({"pattern": "print ", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 45})
+[    33s] round 7 CALLS grep({"pattern": "map(", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 30})
+[    33s] round 7 CALLS grep({"pattern": "np.", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.py", "output_mode": "count", "max_count": 10})
+[    33s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/DTools2.py: 10
+
+Note: the search stopped early (it hit its time limit or the maximum match count). The matches above are valid but incomplete. Narrow the search (a more specific pattern or a narrower path), or raise max_count, to see the rest.
+[    33s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/Generate_Adult_Data.ipynb:
+  427:     "This is where the brute of the work will be done. May take a while to run, and will print randomization progress."
+  841:     "print '----------------------------------------------------------------'\n",
+  842:     "print 'LogReg original data (with disc. variable):'\n",
+  846:     "print 'Train performance: (original dataset)'\n",
+  847:     "print rf.score(dft,df_train[Y_features])\n",
+  853:     "# print df_train_pred.groupby(D_features)['pred'].mean()\n",
+  856:     "print 'Test performance (original dataset): '\n",
+  857:     "print rf.score(dft,df_test[Y_features])\n",
+  859:     "print 'Test classification result:'\n",
+  865:     "print df_test_pred.groupby(D_features)['pred'].mean()\n",
+  869:     "print '----------------------------------------------------------------'\n",
+  870:     "print 'LogReg on perturbed data:'\n",
+  876:     "print 'Train performance (pert. dataset): '\n",
+  877:     "print rf.score(dft,df_train_new[Y_features])\n",
+  882:     "print df_train_pred.groupby(D_features)['pred'].mean()\n",
+  884:     "print 'Train discrimination ratios result:'\n",
+  889:     "print ratio_df\n",
+  896:     "print 'Perturbed test performance when scored on original test y variable: '\n",
+  897:     "print rf.score(dft,df_test[Y_features])\n",
+  905:     "print 'Test classification result:'\n",
+  906:     "print df_test_pred.groupby(D_features)['pred'].mean()\n",
+  910:     "print 'Test discrimination ratios result:'\n",
+  915:     "print ratio_df\n",
+  919:     "print '----------------------------------------------------------------'\n",
+  920:     "print 'LogReg original data (DROPPING disc. variable):'\n",
+  924:     "print 'Dropping D train performance: '\n",
+  925:     "print rf.score(dft,df_train[Y_features])\n",
+  931:     "print df_train_pred.groupby(D_features)['pred'].mean()\n",
+  933:     "print 'Train discrimination ratios result:'\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/Generate_Compas_Data.ipynb:
+  787:     "We'll print the marginals out in this case just to make sure it is operating as intended."
+  835:     "print ratio_df\n",
+  837:     "print 'Discrimination (y=1)'\n",
+  846:     "print ratio_df\n",
+  848:     "print 'Discrimination (y=0)'\n",
+  896:     "This is where the brute of the work will be done. May take a while to run, and will print randomization progress."
+  1057:     "print '----------------------------------------------------------------'\n",
+  1058:     "print 'RandForrest on perturbed data:'\n",
+  1064:     "print 'Train performance (pert. dataset): '\n",
+  1065:     "print rf.score(dft,df_train_new[Y_features])\n",
+  1068:     "#print 'Test performance (pert. dataset): '\n",
+  1069:     "#print rf.score(dft,df_test_new[Y_features])\n",
+  1070:     "#print '---------------'\n",
+  1077:     "print 'Perturbed test performance when scored on original test y variable: '\n",
+  1078:     "print rf.score(dft,df_test[Y_features])\n",
+  1086:     "print 'Discrimination metric:'\n",
+
+Note: the search stopped early (it hit its time limit or the maximum match count). The matches above are valid but incomplete. Narrow the search (a more specific pattern or a narrower path), or raise max_count, to see the rest.
+[    33s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/Generate_Adult_Data.ipynb:
+  698:     "    dfPtrain = DT.dfP.applymap(lambda x : 0 if x<1e-8 else x)\n",
+  706:     "    dTest = dTest.applymap(lambda x: x if x>1e-8 else 0)\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/Generate_Compas_Data.ipynb:
+  983:     "    dfPtrain = DT.dfP.applymap(lambda x : 0 if x<1e-8 else x)\n",
+  991:     "    dTest = dTest.applymap(lambda x: x if x>1e-8 else 0)\n",
+[    47s] round 8 CALLS build_image({"repo_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "dockerfile": "# syntax=docker/dockerfile:1\nFROM python:3.11-slim-bookworm\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1\nWORKDIR /workspace\nRUN pip install --only-binary=:all: \\\n    numpy==1.26.4 scipy==1.12.0 pandas==1.5.3 scikit-learn==1.1.3 \\\n    cvxpy==1.5.4 cylp==0.92.3 matplotlib==3.7.5 seaborn==0.11.2 \\\n    tqdm==4.67.1 notebook==7.3.3 ipykernel==6.29.5\nCOPY Adult/ ./Adult/\nCOPY compas/ ./compas/\nCOPY README.md LICENSE ./\n# Migrate the copied Python 2 sources and notebooks, not the host checkout.\nRUN python - <<'PY'\nimport re\nfrom pathlib import Path\nfrom lib2to3.refactor import RefactoringTool, get_fixers_from_package\nimport nbformat\nfrom IPython.core.inputtransformer2 import TransformerManager\n\nconvert = RefactoringTool(get_fixers_from_package('lib2to3.fixes'))\nfor directory, module in [('Adult/code', 'DTools3'), ('compas/code', 'DTools2')]:\n    root = Path(directory)\n    script = root / (module + '.py')\n    src = str(convert.refactor_string(script.read_text().expandtabs(4) + '\\n', str(script)))\n    src = src.replace('.as_matrix()', '.to_numpy()')\n    src = re.sub(r'Variable\\((self\\.\\w+\\.shape\\[\\d\\]),\\s*(self\\.\\w+\\.shape\\[\\d\\])\\)', r'Variable((\\1, \\2))', src)\n    src = src.replace('sum_entries(', 'sum(').replace('mul_elemwise(', 'multiply(')\n    src = src.replace('np.diag(PxydMarginal)*Pmap', 'np.diag(PxydMarginal) @ Pmap')\n    src = src.replace('))*Pmap', ')) @ Pmap').replace('Pmap*self.dfMask_Pxy_to_Py.values', 'Pmap @ self.dfMask_Pxy_to_Py.values')\n    src = src.replace('axis=0).T)', 'axis=0))')\n    src = src.replace(\"pd.concat([self.dfP,dfMarginal],axis=1).fillna(0)['Frequency'].values\", 'dfMarginal.reindex(self.dfP.index, fill_value=0).to_numpy()')\n    compile(src, str(script), 'exec')\n    script.write_text(src)\n\n    for path in root.glob('*.ipynb'):\n        nb = nbformat.read(path, as_version=4)\n        nb.metadata.kernelspec = dict(name='python3', display_name='Python 3', language='python')\n        nb.metadata.language_info = dict(name='python', version='3.11')\n        for cell in nb.cells:\n            if cell.cell_type != 'code':\n                continue\n            # Preserve IPython magic lines for interactive use.\n            src = re.sub(r'(?m)^(\\s*)([%!].*)$', r'\\1# docker-ipython: \\2', cell.source.expandtabs(4))\n            src = str(convert.refactor_string(src + '\\n', str(path)))\n            src = src.replace('# docker-ipython: ', '')\n            cell.source = src.replace('from DTools import', 'from ' + module + ' import').rstrip('\\n')\n            compile(TransformerManager().transform_cell(cell.source), str(path), 'exec')\n        nbformat.write(nb, path)\nPY\nEXPOSE 8888\nCMD [\"bash\"]\n", "tag": "tml/optimized_preprocessing:latest"})
+[   181s]   <- build_image:
+{
+ "success": true,
+ "image": "tml/optimized_preprocessing:latest",
+ "exit_code": 0,
+ "log_tail": " asttokens, terminado, stack_data, scipy, rfc3987-syntax, rfc3339-validator, requests, referencing, python-dateutil, prompt_toolkit, matplotlib-inline, jupyter-core, joblib, jinja2, jedi, ipython-pygments-lexers, httpcore, contourpy, cffi, beautifulsoup4, anyio, scs, scikit-learn, pandas, osqp, matplotlib, jupyter-server-terminals, jupyter-client, jsonschema-specifications, ipython, httpx, ecos, cylp, clarabel, arrow, argon2-cffi-bindings, seaborn, jsonschema, isoduration, ipykernel, cvxpy, argon2-cffi, nbformat, nbclient, jupyter-events, nbconvert, jupyter-server, notebook-shim, jupyterlab-server, jupyter-lsp, jupyterlab, notebook\n#9 74.19 Successfully installed MarkupSafe-3.0.4 anyio-4.16.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 arrow-1.4.0 asttokens-3.0.2 async-lru-2.5.0 attrs-26.1.0 babel-2.19.0 beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 clarabel-0.11.1 cloudpickle-3.1.3 comm-0.2.3 contourpy-1.3.3 cvxpy-1.5.4 cycler-0.12.1 cylp-0.92.3 debugpy-1.8.22 defusedxml-0.7.1 ecos-2.0.14 executing-2.3.0 fastjsonschema-2.22.3 fonttools-4.69.1 fqdn-1.6.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 hypothesis-6.173.2 idna-3.22 ipykernel-6.29.5 ipython-9.19.1 ipython-pygments-lexers-1.2.0 isoduration-20.11.0 jedi-0.20.2 jinja2-3.1.6 joblib-1.6.0 json5-0.17.3 jsonpointer-3.12 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-client-8.10.0 jupyter-core-5.9.1 jupyter-events-0.12.1 jupyter-lsp-2.3.1 jupyter-server-2.21.2 jupyter-server-terminals-0.5.4 jupyterlab-4.3.8 jupyterlab-pygments-0.3.0 jupyterlab-server-2.29.0 kiwisolver-1.5.1 lark-1.3.1 matplotlib-3.7.5 matplotlib-inline-0.2.2 mistune-3.4.0 nbclient-0.11.0 nbconvert-7.18.0 nbformat-5.11.1 nest-asyncio-1.6.0 notebook-7.3.3 notebook-shim-0.2.4 numpy-1.26.4 osqp-1.1.3 overrides-7.7.0 pandas-1.5.3 pandocfilters-1.5.1 parso-0.8.8 pexpect-4.9.0 pillow-13.0.0 platformdirs-4.14.10 prometheus-client-0.26.0 prompt_toolkit-3.0.53 psutil-7.2.2 ptyprocess-0.7.0 pure-eval-0.2.4 pycparser-3.12 pygments-2.21.0 pyparsing-3.3.3 python-dateutil-4.0.0 python-json-logger-4.2.0 pytz-2026.6 pyyaml-6.0.4 pyzmq-27.3.0 referencing-0.37.0 requests-2.34.2 rfc3339-validator-0.1.4 rfc3986-validator-0.1.1 rfc3987-syntax-1.1.0 rpds-py-2026.9.1 scikit-learn-1.1.3 scipy-1.12.0 scs-3.3.2 seaborn-0.11.2 send2trash-2.2.0 six-1.17.0 sortedcontainers-2.4.0 soupsieve-4.1.5 stack_data-0.6.3 terminado-0.19.0 threadpoolctl-3.8.0 tornado-6.6.2 tqdm-4.67.1 traitlets-5.16.1 turbohtml-1.17.2 typing_extensions-4.16.0 tzdata-2026.6 uri-template-1.3.0 urllib3-2.8.0 wcwidth-0.9.6 webcolors-25.10.0 websocket-client-1.9.2\n#9 74.19 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n#9 74.45 \n#9 74.45 [notice] A new release of pip is available: 24.0 -> 26.3.1\n#9 74.45 [notice] To update, run: pip install --upgrade pip\n#9 DONE 75.6s\n\n#10 [4/7] COPY Adult/ ./Adult/\n#10 DONE 0.2s\n\n#11 [5/7] COPY compas/ ./compas/\n#11 DONE 0.1s\n\n#12 [6/7] COPY README.md LICENSE ./\n#12 DONE 0.0s\n\n#13 [7/7] RUN python - <<'PY'\n#13 0.149 <stdin>:3: DeprecationWarning: lib2to3 package is deprecated and may not be able to parse Python 3.10+\n#13 DONE 1.8s\n\n#14 exporting to image\n#14 exporting layers\n#14 exporting layers 31.5s done\n#14 exporting manifest sha256:29207c78118e187331b34ad3ea5d4aaa0a75c27f31ec76d01f66afe3368027d6 done\n#14 exporting config sha256:f9642797a546d8f4df59528d4d2f82320269b1dca3cdc8d6128d4f4ca0ae53b2 done\n#14 exporting attestation manifest sha256:5e86b8acabec0a923f5b5183c680e7b129ad9c8b709c769f3f3ab46d1c505ea5 done\n#14 exporting manifest list sha256:cbf6089e4bbf24c96a6f9804cbe64cb41e4803b7e4eb729265d4782f4c2372b6 done\n#14 naming to docker.io/tml/optimized_preprocessing:latest done\n#14 unpacking to docker.io/tml/optimized_preprocessing:latest\n#14 unpacking to docker.io/tml/optimized_preprocessing:latest 7.0s done\n#14 DONE 38.5s\n",
+ "log_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/build.log",
+ "dockerfile_path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/runs/optimized_preprocessing/Dockerfile",
+ "timed_out": false
+}
+[   183s] round 9 CALLS provision_container({"image": "tml/optimized_preprocessing:latest", "name": "optimized-preprocessing", "gpu": "none"})
+[   185s]   <- provision_container:
+{"ok": true, "action": "created", "image": {"id": "cbf6089e4bbf", "tag": "tml/optimized_preprocessing:latest", "built": false}, "status": {"container": "optimized-preprocessing", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "optimized-preprocessing", "id": "781e37e65efb", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:45:58.341733434Z", "usable": true}}
+[   192s] round 10 CALLS run_command_in_container({"container": "optimized-preprocessing", "command": "set -e\npython -c 'import sys, cvxpy, sklearn; print(\"Python\", sys.version.split()[0]); print(\"CVXPY\", cvxpy.__version__, \"scikit-learn\", sklearn.__version__, \"(CPU-only image)\"); print(\"Solvers:\", \", \".join(cvxpy.installed_solvers()))'\nfor spec in Adult:DTools3 compas:DTools2; do\n  (cd \"${spec%:*}/code\"; python - \"${spec#*:}\" <<'PY'\nimport importlib, itertools, sys\nimport numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nm = importlib.import_module(sys.argv[1])\ndf = pd.DataFrame(list(itertools.product(['d0','d1'], ['x0','x1'], ['y0','y1'])), columns=['D','X','Y'])\ndt = m.DTools(df)\ndt.setFeatures(D=['D'], X=['X'], Y=['Y'])\nclass Distortion:\n    @staticmethod\n    def getDistortion(old, new):\n        return float(old != new)\nif m.__name__ == 'DTools2':\n    dt.setDistortion(Distortion)\n    dt.optimize(epsilon=0.1, dlist=[(('d0',), 1), (('d1',), 1)], solver='CBC', verbose=False)\nelse:\n    dt.setDistortion(Distortion, clist=[0.5])\n    dt.optimize(epsilon=0.1, dlist=[1], verbose=False)\ndt.computeMarginals()\nassert np.isfinite(dt.optimum)\nnp.testing.assert_allclose(dt.dfP.sum(axis=1), 1, atol=1e-6)\nnp.testing.assert_allclose(dt.dfFull.to_numpy().sum(), 1, atol=1e-6)\nx = pd.get_dummies(df[['D', 'X']])\nassert len(LogisticRegression().fit(x, df.Y).predict(x)) == len(df)\nprint(f'{m.__name__}: solved {dt.dfP.shape} map; row sums and marginal mass OK; tiny classifier fit/predict OK')\nPY\n  )\ndone\njupyter notebook --version", "cwd": "/workspace", "timeout": 60})
+[   199s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "set -e\npython -c 'import sys, cvxpy, sklearn; print(\"Python\", sys.version.split()[0]); print(\"CVXPY\", cvxpy.__version__, \"scikit-learn\", sklearn.__version__, \"(CPU-only image)\"); print(\"Solvers:\", \", \".join(cvxpy.installed_solvers()))'\nfor spec in Adult:DTools3 compas:DTools2; do\n  (cd \"${spec%:*}/code\"; python - \"${spec#*:}\" <<'PY'\nimport importlib, itertools, sys\nimport numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nm = importlib.import_module(sys.argv[1])\ndf = pd.DataFrame(list(itertools.product(['d0','d1'], ['x0','x1'], ['y0','y1'])), columns=['D','X','Y'])\ndt = m.DTools(df)\ndt.setFeatures(D=['D'], X=['X'], Y=['Y'])\nclass Distortion:\n    @staticmethod\n    def getDistortion(old, new):\n        return float(old != new)\nif m.__name__ == 'DTools2':\n    dt.setDistortion(Distortion)\n    dt.optimize(epsilon=0.1, dlist=[(('d0',), 1), (('d1',), 1)], solver='CBC', verbose=False)\nelse:\n    dt.setDistortion(Distortion, clist=[0.5])\n    dt.optimize(epsilon=0.1, dlist=[1], verbose=False)\ndt.computeMarginals()\nassert np.isfinite(dt.optimum)\nnp.testing.assert_allclose(dt.dfP.sum(axis=1), 1, atol=1e-6)\nnp.testing.assert_allclose(dt.dfFull.to_numpy().sum(), 1, atol=1e-6)\nx = pd.get_dummies(df[['D', 'X']])\nassert len(LogisticRegression().fit(x, df.Y).predict(x)) == len(df)\nprint(f'{m.__name__}: solved {dt.dfP.shape} map; row sums and marginal mass OK; tiny classifier fit/predict OK')\nPY\n  )\ndone\njupyter notebook --version",
+ "exit_code": 0,
+ "stdout": "Python 3.11.18\nCVXPY 1.5.4 scikit-learn 1.1.3 (CPU-only image)\nSolvers: CBC, CLARABEL, ECOS, ECOS_BB, OSQP, SCIPY, SCS\nDTools3: solved (8, 4) map; row sums and marginal mass OK; tiny classifier fit/predict OK\nDTools2: solved (8, 4) map; row sums and marginal mass OK; tiny classifier fit/predict OK\n7.3.3\n",
+ "stderr": "",
+ "duration": 6.313,
+ "timed_out": false,
+ "error": null
+}
+[   202s] round 11 CALLS run_command_in_container({"container": "optimized-preprocessing", "command": "python - <<'PY'\nfrom pathlib import Path\nimport nbformat\nfrom nbclient import NotebookClient\nfor directory in ('Adult/code', 'compas/code'):\n    for path in sorted(Path(directory).glob('*.ipynb')):\n        nb = nbformat.read(path, as_version=4)\n        nb.cells = [cell for cell in nb.cells if cell.cell_type == 'code'][:2]\n        NotebookClient(nb, kernel_name='python3', timeout=15, resources={'metadata': {'path': str(path.parent.resolve())}}).execute()\n        print(f'{path}: first two code cells passed')\nPY", "cwd": "/workspace", "timeout": 60})
+[   216s]   <- run_command_in_container:
+{
+ "ok": true,
+ "command": "python - <<'PY'\nfrom pathlib import Path\nimport nbformat\nfrom nbclient import NotebookClient\nfor directory in ('Adult/code', 'compas/code'):\n    for path in sorted(Path(directory).glob('*.ipynb')):\n        nb = nbformat.read(path, as_version=4)\n        nb.cells = [cell for cell in nb.cells if cell.cell_type == 'code'][:2]\n        NotebookClient(nb, kernel_name='python3', timeout=15, resources={'metadata': {'path': str(path.parent.resolve())}}).execute()\n        print(f'{path}: first two code cells passed')\nPY",
+ "exit_code": 0,
+ "stdout": "Adult/code/Generate_Adult_Data.ipynb: first two code cells passed\nAdult/code/run_classifiers_preprocessed.ipynb: first two code cells passed\ncompas/code/Generate_Compas_Data.ipynb: first two code cells passed\ncompas/code/run_classifiers_preprocessed.ipynb: first two code cells passed\n",
+ "stderr": "",
+ "duration": 13.945,
+ "timed_out": false,
+ "error": null
+}
+[   219s] round 12 CALLS grep({"pattern": ".sort(", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 30})
+[   219s]   <- grep:
+No matches found
+[   222s] round 13 CALLS grep({"pattern": "np.random.choice", "path": "/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing", "glob": "*.ipynb", "output_mode": "content", "max_count": 30})
+[   222s]   <- grep:
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/Adult/code/Generate_Adult_Data.ipynb:
+  414:     "        mapVal = np.random.choice(range(len(draw)),p=draw.tolist())\n",
+/home/halzyon/Data/coding_work/coursework/VIP_TML/TML-DockerToolchain/references/.repos/optimized_preprocessing/compas/code/Generate_Compas_Data.ipynb:
+  883:     "        mapVal = np.random.choice(range(len(draw)),p=draw.tolist())\n",
+[   224s] round 14 CALLS container_status({"container": ""})
+[   224s]   <- container_status:
+{"ok": true, "containers": [{"container": "uap", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "uap", "id": "6b5fbdc0b812", "image": "tml/uap:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/uap"}, "started_at": "2026-12-13T05:45:16.022170455Z", "usable": true}, {"container": "spectral-signatures", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "spectral-signatures", "id": "e2f525fe7a89", "image": "tml/spectral_signatures:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:45:16.232350484Z", "usable": true}, {"container": "deeplift", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "deeplift", "id": "0a16f7991520", "image": "tml/deeplift:latest", "mode": "idle", "gpu": false, "workdir": "/workspace/deeplift"}, "started_at": "2026-12-13T05:45:29.496740754Z", "usable": true}, {"container": "optimized-preprocessing", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "optimized-preprocessing", "id": "781e37e65efb", "image": "tml/optimized_preprocessing:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:45:58.341733434Z", "usable": true}, {"container": "ipmix", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "ipmix", "id": "f1c263372b27", "image": "tml/ipmix:latest", "mode": "idle", "gpu": false, "workdir": "/workspace"}, "started_at": "2026-12-13T05:46:32.012352502Z", "usable": true}]}
+[   241s] round 15 AGENT SAYS:
+Built `tml/optimized_preprocessing:latest` and verified that both the Adult and COMPAS preprocessing modules run on CPU. The `optimized-preprocessing` container (`781e37e65efb`) was left **running, healthy, and usable** in idle mode with working directory `/workspace` and no GPU attached. Neither workflow requires CUDA.
+
+### Smoke tests
+
+| Command or test | Result |
+|---|---|
+| `python -c 'import sys, cvxpy, sklearn; print(sys.version.split()[0], cvxpy.__version__, sklearn.__version__); print(cvxpy.installed_solvers())'` | Python 3.11.18, CVXPY 1.5.4, scikit-learn 1.1.3; CBC and six other solvers available |
+| `python - DTools3` from `/workspace/Adult/code` and `python - DTools2` from `/workspace/compas/code`, each with an eight-row synthetic test on stdin | Both solved an `8 × 4` probability map and passed row-sum, marginal-mass, and classifier fit/predict checks. The COMPAS test used CBC. |
+| `python -` with an `nbclient` test that ran the first two code cells of each notebook from its own directory | All four notebooks passed their startup cells. |
+| `jupyter notebook --version` | `7.3.3` |
+
+The tests ran offline. They did not execute the full notebooks or reproduce the paper’s experiments.
+
+To open the notebooks in a browser:
+
+```bash
+docker run --rm -it -p 127.0.0.1:8888:8888 \
+  tml/optimized_preprocessing:latest \
+  jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+```
+
+Open the tokenized localhost URL printed by Jupyter, then browse to `Adult/code` or `compas/code`.
+
+### Final Dockerfile
+
+The build updates legacy Python, pandas, and CVXPY calls **inside the image only**. It leaves the host checkout unchanged.
+
+```dockerfile
+# syntax=docker/dockerfile:1
+FROM python:3.11-slim-bookworm
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /workspace
+RUN pip install --only-binary=:all: \
+    numpy==1.26.4 scipy==1.12.0 pandas==1.5.3 scikit-learn==1.1.3 \
+    cvxpy==1.5.4 cylp==0.92.3 matplotlib==3.7.5 seaborn==0.11.2 \
+    tqdm==4.67.1 notebook==7.3.3 ipykernel==6.29.5
+COPY Adult/ ./Adult/
+COPY compas/ ./compas/
+COPY README.md LICENSE ./
+# Migrate the copied Python 2 sources and notebooks, not the host checkout.
+RUN python - <<'PY'
+import re
+from pathlib import Path
+from lib2to3.refactor import RefactoringTool, get_fixers_from_package
+import nbformat
+from IPython.core.inputtransformer2 import TransformerManager
+
+convert = RefactoringTool(get_fixers_from_package('lib2to3.fixes'))
+for directory, module in [('Adult/code', 'DTools3'), ('compas/code', 'DTools2')]:
+    root = Path(directory)
+    script = root / (module + '.py')
+    src = str(convert.refactor_string(script.read_text().expandtabs(4) + '\n', str(script)))
+    src = src.replace('.as_matrix()', '.to_numpy()')
+    src = re.sub(r'Variable\((self\.\w+\.shape\[\d\]),\s*(self\.\w+\.shape\[\d\])\)', r'Variable((\1, \2))', src)
+    src = src.replace('sum_entries(', 'sum(').replace('mul_elemwise(', 'multiply(')
+    src = src.replace('np.diag(PxydMarginal)*Pmap', 'np.diag(PxydMarginal) @ Pmap')
+    src = src.replace('))*Pmap', ')) @ Pmap').replace('Pmap*self.dfMask_Pxy_to_Py.values', 'Pmap @ self.dfMask_Pxy_to_Py.values')
+    src = src.replace('axis=0).T)', 'axis=0))')
+    src = src.replace("pd.concat([self.dfP,dfMarginal],axis=1).fillna(0)['Frequency'].values", 'dfMarginal.reindex(self.dfP.index, fill_value=0).to_numpy()')
+    compile(src, str(script), 'exec')
+    script.write_text(src)
+
+    for path in root.glob('*.ipynb'):
+        nb = nbformat.read(path, as_version=4)
+        nb.metadata.kernelspec = dict(name='python3', display_name='Python 3', language='python')
+        nb.metadata.language_info = dict(name='python', version='3.11')
+        for cell in nb.cells:
+            if cell.cell_type != 'code':
+                continue
+            # Preserve IPython magic lines for interactive use.
+            src = re.sub(r'(?m)^(\s*)([%!].*)$', r'\1# docker-ipython: \2', cell.source.expandtabs(4))
+            src = str(convert.refactor_string(src + '\n', str(path)))
+            src = src.replace('# docker-ipython: ', '')
+            cell.source = src.replace('from DTools import', 'from ' + module + ' import').rstrip('\n')
+            compile(TransformerManager().transform_cell(cell.source), str(path), 'exec')
+        nbformat.write(nb, path)
+PY
+EXPOSE 8888
+CMD ["bash"]
+```
+
+==== SUMMARY ====
+time: 241s, agent rounds: 15
+tool calls: build_image x1, container_status x1, generate_dockerfile x1, grep x14, inspect_repo x1, ls x1, provision_container x1, read_file x5, run_command_in_container x2
+images built: tml/optimized_preprocessing:latest
+
+LAST THING THE AGENT SAID:
+Built `tml/optimized_preprocessing:latest` and verified that both the Adult and COMPAS preprocessing modules run on CPU. The `optimized-preprocessing` container (`781e37e65efb`) was left **running, healthy, and usable** in idle mode with working directory `/workspace` and no GPU attached. Neither workflow requires CUDA.
+
+### Smoke tests
+
+| Command or test | Result |
+|---|---|
+| `python -c 'import sys, cvxpy, sklearn; print(sys.version.split()[0], cvxpy.__version__, sklearn.__version__); print(cvxpy.installed_solvers())'` | Python 3.11.18, CVXPY 1.5.4, scikit-learn 1.1.3; CBC and six other solvers available |
+| `python - DTools3` from `/workspace/Adult/code` and `python - DTools2` from `/workspace/compas/code`, each with an eight-row synthetic test on stdin | Both solved an `8 × 4` probability map and passed row-sum, marginal-mass, and classifier fit/predict checks. The COMPAS test used CBC. |
+| `python -` with an `nbclient` test that ran the first two code cells of each notebook from its own directory | All four notebooks passed their startup cells. |
+| `jupyter notebook --version` | `7.3.3` |
+
+The tests ran offline. They did not execute the full notebooks or reproduce the paper’s experiments.
+
+To open the notebooks in a browser:
+
+```bash
+docker run --rm -it -p 127.0.0.1:8888:8888 \
+  tml/optimized_preprocessing:latest \
+  jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+```
+
+Open the tokenized localhost URL printed by Jupyter, then browse to `Adult/code` or `compas/code`.
+
+### Final Dockerfile
+
+The build updates legacy Python, pandas, and CVXPY calls **inside the image only**. It leaves the host checkout unchanged.
+
+```dockerfile
+# syntax=docker/dockerfile:1
+FROM python:3.11-slim-bookworm
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /workspace
+RUN pip install --only-binary=:all: \
+    numpy==1.26.4 scipy==1.12.0 pandas==1.5.3 scikit-learn==1.1.3 \
+    cvxpy==1.5.4 cylp==0.92.3 matplotlib==3.7.5 seaborn==0.11.2 \
+    tqdm==4.67.1 notebook==7.3.3 ipykernel==6.29.5
+COPY Adult/ ./Adult/
+COPY compas/ ./compas/
+COPY README.md LICENSE ./
+# Migrate the copied Python 2 sources and notebooks, not the host checkout.
+RUN python - <<'PY'
+import re
+from pathlib import Path
+from lib2to3.refactor import RefactoringTool, get_fixers_from_package
+import nbformat
+from IPython.core.inputtransformer2 import TransformerManager
+
+convert = RefactoringTool(get_fixers_from_package('lib2to3.fixes'))
+for directory, module in [('Adult/code', 'DTools3'), ('compas/code', 'DTools2')]:
+    root = Path(directory)
+    script = root / (module + '.py')
+    src = str(convert.refactor_string(script.read_text().expandtabs(4) + '\n', str(script)))
+    src = src.replace('.as_matrix()', '.to_numpy()')
+    src = re.sub(r'Variable\((self\.\w+\.shape\[\d\]),\s*(self\.\w+\.shape\[\d\])\)', r'Variable((\1, \2))', src)
+    src = src.replace('sum_entries(', 'sum(').replace('mul_elemwise(', 'multiply(')
+    src = src.replace('np.diag(PxydMarginal)*Pmap', 'np.diag(PxydMarginal) @ Pmap')
+    src = src.replace('))*Pmap', ')) @ Pmap').replace('Pmap*self.dfMask_Pxy_to_Py.values', 'Pmap @ self.dfMask_Pxy_to_Py.values')
+    src = src.replace('axis=0).T)', 'axis=0))')
+    src = src.replace("pd.concat([self.dfP,dfMarginal],axis=1).fillna(0)['Frequency'].values", 'dfMarginal.reindex(self.dfP.index, fill_value=0).to_numpy()')
+    compile(src, str(script), 'exec')
+    script.write_text(src)
+
+    for path in root.glob('*.ipynb'):
+        nb = nbformat.read(path, as_version=4)
+        nb.metadata.kernelspec = dict(name='python3', display_name='Python 3', language='python')
+        nb.metadata.language_info = dict(name='python', version='3.11')
+        for cell in nb.cells:
+            if cell.cell_type != 'code':
+                continue
+            # Preserve IPython magic lines for interactive use.
+            src = re.sub(r'(?m)^(\s*)([%!].*)$', r'\1# docker-ipython: \2', cell.source.expandtabs(4))
+            src = str(convert.refactor_string(src + '\n', str(path)))
+            src = src.replace('# docker-ipython: ', '')
+            cell.source = src.replace('from DTools import', 'from ' + module + ' import').rstrip('\n')
+            compile(TransformerManager().transform_cell(cell.source), str(path), 'exec')
+        nbformat.write(nb, path)
+PY
+EXPOSE 8888
+CMD ["bash"]
+```

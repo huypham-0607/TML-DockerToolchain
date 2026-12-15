@@ -102,6 +102,15 @@ def fix_companions(torch_pins: list[str]) -> tuple[list[str], list[str]]:
     return [f"{n}=={v}" if v else n for n, v in pins.items()], notes
 
 
+# Python versions whose last python:<ver>-slim images are on Debian releases that may have moved from
+# deb.debian.org to archive.debian.org (2.7: Debian 10 "buster"), where `apt-get update` gets 404.
+# For these, a failed update retries with the archive: the sed also turns deb.debian.org/debian-security
+# into the archive, and drops the -updates suites, which the archive does not carry for every release.
+ARCHIVED_DEBIAN_PYTHON = {"2.7", "3.5", "3.6"}
+ARCHIVE_SOURCES_SED = ("sed -i -e 's|http://deb.debian.org/debian|http://archive.debian.org/debian|' "
+                       "-e 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' "
+                       "-e '/-updates/d' /etc/apt/sources.list")
+
 # Standard-library modules that need an OS package on python:<ver>-slim (Debian) images
 STDLIB_OS_PACKAGES = {"tkinter": "libtk8.6", "_tkinter": "libtk8.6", "turtle": "libtk8.6"}
 
@@ -366,10 +375,15 @@ def generate_dockerfile(repo_path: str | Path, torch_build: str | None = None) -
         notes.append("the code uses wandb: WANDB_MODE=disabled so that scripts run without a wandb login "
                      "(set WANDB_MODE=online at run time to log)")
 
+    apt_update = "apt-get update"
+    if py in ARCHIVED_DEBIAN_PYTHON:
+        apt_update = f"(apt-get update || ({ARCHIVE_SOURCES_SED} && apt-get -o Acquire::Check-Valid-Until=false update))"
+        notes.append(f"python:{py}-slim is on an old Debian release: if apt-get update fails, the package "
+                     "sources are switched to archive.debian.org")
     lines = [
         f"FROM python:{py}-slim",
         f"ENV {env_vars}",
-        f"RUN apt-get update && apt-get install -y --no-install-recommends {' '.join(os_packages)} \\",
+        f"RUN {apt_update} && apt-get install -y --no-install-recommends {' '.join(os_packages)} \\",
         "    && rm -rf /var/lib/apt/lists/*",
         "WORKDIR /workspace",
     ]
@@ -444,6 +458,17 @@ def generate_dockerfile(repo_path: str | Path, torch_build: str | None = None) -
         lines.append(f'RUN for p in {names}; do pip install "$p"{constraint} || echo "could not install $p (guessed from imports)"; done')
         notes.append(f"installed from imports that no dependency file declares (unpinned, best effort): {names}. "
                      "Pin them, or remove any that are not real dependencies")
+    # torch 2.6 changed torch.load's default to weights_only=True, which refuses whole saved models and
+    # other pickled objects (ProtoPNet: torch.save(model), then torch.load(path)). Code that relies on the
+    # old default gets it back when the image has torch 2.6 or later, or an unpinned (newest) torch.
+    # Set after the installs, so that adding it does not invalidate their cached layers.
+    torch_pin = next((p.split("==")[1] for p in torch_pins if p.startswith("torch==")), None)
+    if torch_pins and env.torch_load_calls and (torch_pin is None or _vkey(torch_pin) >= (2, 6)):
+        lines.append("ENV TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1")
+        where = ", ".join(env.torch_load_calls[:3]) + (" ..." if len(env.torch_load_calls) > 3 else "")
+        notes.append(f"TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1: the code calls torch.load without weights_only ({where}), "
+                     f"and torch {torch_pin or 'unpinned (the newest)'} loads only weights by default since 2.6, so "
+                     "whole saved models fail to load. This restores the old default: load only files you trust")
     if env.self_package:
         # the code imports the repository as a package (UAP: from uap.train.model_structure import ...):
         # it must sit in a directory of that name, with its parent (and itself, for top-level imports

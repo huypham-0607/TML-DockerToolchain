@@ -153,7 +153,7 @@ All four toolchains are implemented and connected to the agent in `src/agent.py`
 | Toolchain | Package | State |
 | --- | --- | --- |
 | Repository inspection | `src/repo/` | Sections A to D, combined by `inspect.py` |
-| Dockerization | `src/docker/` | One `python:<ver>-slim` template (`generate.py`): PyTorch from the PyTorch index (CPU or CUDA build), `+cuNNN` pins, matched torchvision / torchaudio, packages imported but not declared, duplicate pins removed, OS packages for `tkinter`, `WANDB_MODE=disabled` for wandb, a package layout for repositories that import themselves. A `docker build` wrapper (`build.py`). |
+| Dockerization | `src/docker/` | One `python:<ver>-slim` template (`generate.py`): PyTorch from the PyTorch index (CPU or CUDA build), `+cuNNN` pins, matched torchvision / torchaudio, packages imported but not declared, duplicate pins removed, OS packages for `tkinter`, `WANDB_MODE=disabled` for wandb, a package layout for repositories that import themselves, TensorFlow 1.15 (Python 3.7) for code that uses `tf.contrib`, `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` for `torch.load` calls with torch 2.6 or later, and the Debian archive for Python 2.7 / 3.5 / 3.6 images. A `docker build` wrapper (`build.py`). |
 | Container lifecycle | `src/lifecycle/` | Provision, status, logs, diagnosis with hints, stop, destroy |
 | Container execution | `src/execution/` | `docker exec` with structured results and a timeout |
 
@@ -190,7 +190,7 @@ Sections:
 | `scripts/smoke_test.py` | Checks the configuration, the LLM endpoint, tool calling, and one agent inspection. |
 | `scripts/run_agent.py` | Runs the agent and prints every step. |
 | `scripts/evaluate.py` | Scores the pipeline against the reference Dockerfiles. Refer to [Evaluation](#evaluation-against-the-reference-dockerfiles). |
-| `references/` | Hand-made reference Dockerfiles and CPU smoke tests for the six target repositories. Refer to `references/README.md`. |
+| `references/` | Hand-made reference Dockerfiles and CPU smoke tests for the nine target repositories. Refer to `references/README.md`. |
 | `src/lifecycle/tools.py` | The six lifecycle tools: `provision_container`, `container_status`, `container_logs`, `diagnose_container`, `stop_container`, `destroy_container`. |
 | `src/execution/tools.py` | The tool `run_command_in_container`. |
 | `pyproject.toml`, `uv.lock`, `.python-version` | Project metadata, locked dependencies, and the Python version. |
@@ -253,7 +253,7 @@ Repositories that pin no version get the newest PyTorch, and work. To use the CP
 
 ## Evaluation Against the Reference Dockerfiles
 
-`references/` has a hand-made Dockerfile for each of the six target repositories (IPMix, Fair Fairness Benchmark, EP/BNP, UAP, Certified Watermarks, DeepLIFT), with a CPU smoke test (`smoke.py`) that runs the repository's own code without a GPU, a dataset or the network. `references/README.md` lists the problems in each repository that the Dockerfiles had to work around: the cases the pipeline must handle.
+`references/` has a hand-made Dockerfile for each of the nine target repositories (IPMix, Fair Fairness Benchmark, EP/BNP, UAP, Certified Watermarks, DeepLIFT, Optimized Pre-Processing, ProtoPNet, Spectral Signatures), with a CPU smoke test (`smoke.py`) that runs the repository's own code without a GPU, a dataset or the network. `references/README.md` lists the problems in each repository that the Dockerfiles had to work around: the cases the pipeline must handle.
 
 1. Build and test the references (once):
 
@@ -267,6 +267,8 @@ Repositories that pin no version get the newest PyTorch, and work. To use the CP
    uv run python -m scripts.evaluate                 # template step only: no LLM, no API key
    uv run python -m scripts.evaluate --agent ffb     # the full agent on one repository (about 2 minutes)
    uv run python -m scripts.evaluate --agent --model qwen3.6:27b ffb   # the same tools, another LLM
+   uv run python -m scripts.evaluate --jobs 3 ffb uap deeplift         # 3 repositories at the same time
+   uv run python -m scripts.save_results                               # keep the results: references/, a file per model
    ```
 
 For each repository, `scripts/evaluate.py` clones it at the pinned commit (`references/repos.txt`), lets the pipeline build an image, and reports:
@@ -278,7 +280,11 @@ For each repository, `scripts/evaluate.py` clones it at the pinned commit (`refe
 | Packages vs reference | How many of the reference image's Python packages the pipeline's image has at the same version (`pip list` in both; pip, setuptools, wheel and the NVIDIA libraries of CUDA builds are left out). The report lists the packages with another version, the missing ones and the extra ones. |
 | Smoke test | The reference `smoke.py` passes in the pipeline's image. |
 
-The table is saved to `runs/eval/results.md` and `runs/eval/results.json`, and the package comparison, one line per package, to `runs/eval/packages.csv` (for a spreadsheet). Each run adds or replaces one row per repository, mode and model, and keeps the other rows, so repositories and models can be run one at a time (`--fresh` starts over). `--skip-build` scores the image that an earlier run built, without running the pipeline again. The agent's transcript is saved to `runs/eval/<name>-agent-<model>.log`.
+The table is saved to `runs/eval/results.md` and `runs/eval/results.json`, and the package comparison, one line per package, to `runs/eval/packages.csv` (for a spreadsheet). Each run adds or replaces one row per repository, mode and model, and keeps the other rows, so repositories and models can be run one at a time (`--fresh` starts over). The table puts each repository's rows together (template first, then each model) and gives the smoke-test count per run. When two rows of a repository have the same packages (an agent that kept the template's Dockerfile), the second one says so, above its own package list. `--skip-build` scores the image that an earlier run built, without running the pipeline again. The agent's transcript is saved to `runs/eval/<name>-agent-<model>.log`.
+
+**Keeping results.** `runs/` is not in git. `scripts/save_results.py` copies the results to `references/`, one file per model: `results-<date>-<model>.md` holds the template rows (the baseline) and that model's rows, and `results-<date>-<model>-packages.csv` holds their package comparison. The run logs that were copied to `runs/eval/archive/<template|model>/` (Dockerfiles, build logs, transcripts) go to `references/results-<date>/`. Give model names to save only those, for example `save_results gpt-oss:120b`.
+
+**Several at a time.** `--jobs N` evaluates N repositories at the same time, in one process. Each one's output goes to `runs/eval/logs/<name>-template.out` (or `-agent-<model>.out`), and the terminal shows one line per finished repository. In agent mode, the runs share one model and its rate limiter, so the provider's limit holds in total (RCAC: 20 requests a minute). Each smoke test gets an equal share of the CPU threads, so parallel tests do not slow each other down. Two runs for two models can go in two terminals: a lock keeps both runs' rows in `results.json`. Do not run two models on the same repository at the same time: both tag their image `tml/<name>:latest`.
 
 **Other agents.** `--model` drives the same tools with another LLM (it sets `LLM_MODEL`), and `--provider openai` or `--provider anthropic` with OpenAI or Claude instead of RCAC (it sets `LLM_PROVIDER`; needs `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`). Each model gets its own rows, labelled for example `agent (qwen3.6:27b)`, so the table compares models. RCAC lists the models your key can use at `https://genai.rcac.purdue.edu/api/models`.
 
@@ -386,9 +392,10 @@ TML-DockerToolchain/
 │   ├── run_agent.py   run the agent and print every step
 │   └── evaluate.py    score the pipeline against references/
 ├── references/        hand-made reference Dockerfiles and smoke tests
-│   ├── repos.txt      the six repositories and their pinned commits
+│   ├── repos.txt      the nine repositories and their pinned commits
 │   ├── run.sh         build and smoke-test a reference
 │   └── ipmix/ ffb/ ep_bnp/ uap/ cert_watermark/ deeplift/
+│       optimized_preprocessing/ protopnet/ spectral_signatures/
 ├── runs/              generated Dockerfiles, build logs, evaluation results (Git ignores it)
 └── tests/
 ```
@@ -460,7 +467,7 @@ Repository → Dockerfile → successful image build → container starts → ar
 
 ## Next Steps
 
-- **Run the full agent on the six reference repositories** (`scripts/evaluate.py --agent`) and record the results.
+- **Run the full agent on the nine reference repositories** (`scripts/evaluate.py --agent`) and record the results.
 - **Test the CUDA builds on a GPU host (RCAC):** IPMix training, the EP/BNP defenses, the FFB HSIC / PR methods and all of Certified Watermarks call `.cuda()` directly and cannot run on CPU.
 - **A CUDA base-image template** (`nvidia/cuda:<ver>-devel`) for repositories that compile CUDA code.
 - **Prefer the repository's own Dockerfile** when it has one (the agent is told to try it first; the template still ignores it).

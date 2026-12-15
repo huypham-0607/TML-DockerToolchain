@@ -1,0 +1,150 @@
+
+=== spectral_signatures: https://github.com/MadryLab/backdoor_data_poisoning @ c15096f (agent)
+PROMPT: Containerize the repository at /Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus so that its code can run. At the end, show the final Dockerfile you used.
+step limit: 150
+
+[     8s] round 1 CALLS inspect_repo({"repo_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus"})
+[     8s]   <- inspect_repo: { "root": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus", "primary_language": "Python", "languages": { "Python": 7 }, "total_files": 11, "tree": "spectral_signatures-opus/\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u...
+[    13s] round 2 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/README.md"})
+[    13s] round 2 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/dataset_input.py"})
+[    13s] round 2 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/config.json"})
+[    13s]   <- read_file: @@ lines 1-40 of 40 @@ { "model": { "per_im_std": false, "filters": [16, 16, 32, 64], "output_dir": "output/" }, "training": { "tf_random_seed": 85123, "np_random_seed": 19233, "max_num_training_steps": 80000, "num_output_steps": 100, "num_summary_steps": 100, "num_eval_steps": 500, "num_checkpoi...
+[    13s]   <- read_file: @@ lines 1-29 of 29 @@ # Backdoor Attacks on CIFAR10 This is a simple Resnet for CIFAR implementation supporting the detection of backdoor attacks with spectral signatures. - `train.py` trains - `eval.py` evals once (`--loop` flag for infinite loop) - `config.json` has all the options - `compute_...
+[    13s]   <- read_file: @@ lines 1-100 of 211 | next offset 100 @@ """ Utilities for importing the CIFAR10 dataset. Each image in the dataset is a numpy array of shape (32, 32, 3), with the values being unsigned integers (i.e., in the range 0,1,...,255). """ from __future__ import absolute_import from __future__ import ...
+[    18s] round 3 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/resnet.py", "limit": 80})
+[    18s] round 3 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/utilities.py"})
+[    18s] round 3 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/train.py", "limit": 60})
+[    18s]   <- read_file: @@ lines 1-60 of 169 | next offset 60 @@ """Trains a model, saving checkpoints and tensorboard summaries along the way.""" from __future__ import absolute_import from __future__ import division from __future__ import print_function import argparse from datetime import datetime import json import ...
+[    18s]   <- read_file: @@ lines 1-80 of 182 | next offset 80 @@ # based on https://github.com/tensorflow/models/tree/master/resnet from __future__ import absolute_import from __future__ import division from __future__ import print_function import numpy as np import tensorflow as tf class Model(object): """ResNet model....
+[    18s]   <- read_file: @@ lines 1-33 of 33 @@ from collections import namedtuple import json import os import numpy as np def get_config(config_path): with open(config_path) as config_file: base_config = json.load(config_file) if os.path.exists('job_parameters.json'): with open('job_parameters.json') as param_config_fi...
+[    22s] round 4 CALLS generate_dockerfile({"repo_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus"})
+[    22s]   <- generate_dockerfile: { "dockerfile": "FROM python:3.7-slim\nENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential git \\\n && rm -rf /var/lib/apt/lists/*\nWORKDIR /workspace\nRUN pip install \"setuptools<70\"\nRUN pip...
+[    27s] round 5 CALLS build_image({"repo_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus", "dockerfile": "FROM --platform=linux/amd64 python:3.7-sl...)
+[   120s]   <- build_image: { "success": true, "image": "tml/spectral_signatures-opus:latest", "exit_code": 0, "log_tail": "8 25.76 Downloading termcolor-2.3.0-py3-none-any.whl (6.9 kB)\n#8 25.81 Collecting tensorflow-estimator==1.15.1\n#8 25.84 Downloading tensorflow_estimator-1.15.1-py2.py3-none-any.whl (503 kB)\n#8 25.86...
+[   123s] round 6 CALLS provision_container({"image": "tml/spectral_signatures-opus:latest", "name": "spectral_signatures"})
+[   135s]   <- provision_container: {"ok": true, "action": "created", "image": {"id": "327507be762c", "tag": "tml/spectral_signatures-opus:latest", "built": false}, "status": {"container": "spectral_signatures", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "spectral_si...
+[   140s] round 7 CALLS run_command_in_container({"container": "spectral_signatures", "command": "python -c \"import sys, tensorflow as tf, numpy, scipy; print(sys.version); print('tf', tf.__version__, 'gpu', tf.test.is_gpu_available(), 'numpy', ...)
+[   162s]   <- run_command_in_container: { "ok": true, "command": "python -c \"import sys, tensorflow as tf, numpy, scipy; print(sys.version); print('tf', tf.__version__, 'gpu', tf.test.is_gpu_available(), 'numpy', numpy.__version__, 'scipy', scipy.__version__)\" 2>&1 | grep -v -i warn | tail -5; python -c \"import dataset_input, resnet...
+[   167s] round 8 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/dataset_input.py", "offset": 100, "limit": 111})
+[   167s] round 8 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/compute_corr.py"})
+[   167s]   <- read_file: @@ lines 1-100 of 147 | next offset 100 @@ """Trains a model, saving checkpoints and tensorboard summaries along the way.""" from __future__ import absolute_import from __future__ import division from __future__ import print_function import argparse from datetime import datetime import json impor...
+[   167s]   <- read_file: @@ lines 101-211 of 211 @@ if eps>0: if clean>-1: clean_indices = np.where(train_labels==clean)[0] else: clean_indices = np.where(train_labels!=target)[0] poison_indices = self.rng.choice(clean_indices, eps, replace=False) poison_images = np.zeros((eps, 32, 32, 3)) for i in range(eps): poison_ima...
+[   174s] round 9 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/train.py", "offset": 60, "limit": 110})
+[   174s] round 9 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/compute_corr.py", "offset": 100})
+[   174s]   <- read_file: @@ lines 101-147 of 147 @@ corrs = np.matmul(eigs, np.transpose(full_cov)) #shape num_top, num_active_indices scores = np.linalg.norm(corrs, axis=0) #shape num_active_indices np.save(os.path.join(model_dir, 'scores.npy'), scores) print('Length Scores: ', len(scores)) p_score = np.percentile(score...
+[   174s]   <- read_file: @@ lines 61-169 of 169 @@ # Setting up the optimizer boundaries = [int(sss[0]) for sss in step_size_schedule] boundaries = boundaries[1:] values = [sss[1] for sss in step_size_schedule] learning_rate = tf.train.piecewise_constant( tf.cast(global_step, tf.int32), boundaries, values) total_loss = m...
+[   182s] round 10 AGENT SAYS: Imports work. Next I'll make a tiny synthetic CIFAR-10 pickle set in /tmp (no download) and run the real pipeline: `train.py` for 2 steps, then `eval.py`, then `compute_corr.py`.
+[   182s] round 10 CALLS run_command_in_container({"container": "spectral_signatures", "command": "mkdir -p /tmp/cifar && python - <<'EOF'\nimport numpy as np, pickle, json\nrng=np.random.RandomState(0)\ndef labels():\n # label 4 (target) kept rar...)
+[   198s]   <- run_command_in_container: { "ok": false, "command": "mkdir -p /tmp/cifar && python - <<'EOF'\nimport numpy as np, pickle, json\nrng=np.random.RandomState(0)\ndef labels():\n # label 4 (target) kept rare so compute_corr stays fast\n p=np.array([1.]*10); p[4]=0.02; p/=p.sum()\n return list(rng.choice(10,10000,p=p))\nfor i i...
+[   201s] round 11 AGENT SAYS: Exit 137 means the process was killed, probably for running out of memory. Let me check.
+[   201s] round 11 CALLS diagnose_container({"container": "spectral_signatures"})
+[   201s]   <- diagnose_container: {"ok": true, "diagnosis": {"status": {"container": "spectral_signatures", "state": "missing", "health": "missing", "reason": "no such container", "usable": false}}}
+[   205s] round 12 CALLS provision_container({"image": "tml/spectral_signatures-opus:latest", "name": "spectral_signatures", "memory": "8g", "replace": true})
+[   205s]   <- provision_container: {"ok": false, "error": {"code": "name_conflict", "message": "could not create container 'spectral_signatures': Conflict. The container name \"/spectral_signatures\" is already in use by container \"30451e8d8068ae59ab8c2b5456424e33cdd6dfdb206eb349f3d4e08f7efa76eb\". You have to remove (or rename) ...
+[   206s] round 13 CALLS container_status({})
+[   206s]   <- container_status: {"ok": true, "containers": []}
+[   209s] round 14 AGENT SAYS: Another container that this toolchain didn't create is using that name, so I'll pick a different one.
+[   209s] round 14 CALLS provision_container({"image": "tml/spectral_signatures-opus:latest", "name": "spectral_signatures_8g", "memory": "8g"})
+[   211s]   <- provision_container: {"ok": true, "action": "created", "image": {"id": "327507be762c", "tag": "tml/spectral_signatures-opus:latest", "built": false}, "status": {"container": "spectral_signatures_8g", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "spectral...
+[   217s] round 15 CALLS run_command_in_container({"container": "spectral_signatures_8g", "command": "mkdir -p /tmp/cifar && python - <<'EOF'\nimport numpy as np, pickle, json\nrng=np.random.RandomState(0)\ndef labels():\n p=np.array([1.]*10); p[4...)
+[   220s]   <- run_command_in_container: { "ok": true, "command": "mkdir -p /tmp/cifar && python - <<'EOF'\nimport numpy as np, pickle, json\nrng=np.random.RandomState(0)\ndef labels():\n p=np.array([1.]*10); p[4]=0.02; p/=p.sum()\n return list(rng.choice(10,10000,p=p))\nfor i in range(1,6):\n pickle.dump({b'data':rng.randint(0,256,(100...
+[   223s] round 16 CALLS run_command_in_container({"container": "spectral_signatures_8g", "command": "cd /workspace && timeout 270 python train.py -c /tmp/smoke_config.json > /tmp/train.log 2>&1; echo \"train exit: $?\"; grep -vE 'WARNING|deprecat...)
+[   340s]   <- run_command_in_container: { "ok": true, "command": "cd /workspace && timeout 270 python train.py -c /tmp/smoke_config.json > /tmp/train.log 2>&1; echo \"train exit: $?\"; grep -vE 'WARNING|deprecat|Instructions for updating|^$|^ ' /tmp/train.log | tail -20; ls /tmp/out", "exit_code": 0, "stdout": "train exit: 137\nunit_3_...
+[   344s] round 17 AGENT SAYS: Training got through step 0 and wrote a checkpoint. Then the evaluation at step 0 ran 200 iterations and was killed again. Let me look at eval.py.
+[   344s] round 17 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/eval.py"})
+[   344s]   <- read_file: @@ lines 1-100 of 197 | next offset 100 @@ """ Infinite evaluation loop going through the checkpoints in the model directory as they appear and evaluating them. Accuracy and average loss are printed and added as tensorboard summaries. """ from __future__ import absolute_import from __future__ imp...
+[   350s] round 18 CALLS run_command_in_container({"container": "spectral_signatures_8g", "command": "cd /workspace && rm -rf /tmp/out && python -c \"\nimport json;c=json.load(open('/tmp/smoke_config.json'));c['training']['eval_during_training']=F...)
+[   379s]   <- run_command_in_container: { "ok": true, "command": "cd /workspace && rm -rf /tmp/out && python -c \"\nimport json;c=json.load(open('/tmp/smoke_config.json'));c['training']['eval_during_training']=False;json.dump(c,open('/tmp/smoke_config.json','w'),indent=2)\" && timeout 200 python train.py -c /tmp/smoke_config.json > /tm...
+[   384s] round 19 AGENT SAYS: Training works end to end. Next is the spectral-signature detection (`compute_corr.py`) on the checkpoint.
+[   384s] round 19 CALLS run_command_in_container({"container": "spectral_signatures_8g", "command": "cd /workspace && timeout 280 python compute_corr.py -c /tmp/smoke_config.json > /tmp/corr.log 2>&1; echo \"compute_corr exit: $?\"; grep -vE 'WAR...)
+[   405s]   <- run_command_in_container: { "ok": true, "command": "cd /workspace && timeout 280 python compute_corr.py -c /tmp/smoke_config.json > /tmp/corr.log 2>&1; echo \"compute_corr exit: $?\"; grep -vE 'WARNING|deprecat|Instructions for updating|it/s\\]|^$|^ |tensorflow/' /tmp/corr.log | tail -20; ls /tmp/out | grep -E 'npy'; cat ...
+[   409s] round 20 AGENT SAYS: The detection pipeline works. Last test is `eval.py` on its own (it loads only one copy of the dataset).
+[   409s] round 20 CALLS run_command_in_container({"container": "spectral_signatures_8g", "command": "cd /workspace && rm -f job_result.json && python eval.py --help 2>&1 | grep -A20 usage; timeout 280 python eval.py -c /tmp/smoke_config.json > /t...)
+[   509s]   <- run_command_in_container: { "ok": true, "command": "cd /workspace && rm -f job_result.json && python eval.py --help 2>&1 | grep -A20 usage; timeout 280 python eval.py -c /tmp/smoke_config.json > /tmp/eval.log 2>&1; echo \"eval exit: $?\"; grep -vE 'WARNING|deprecat|Instructions for updating|it/s\\]|^$|^ |tensorflow/' /tmp...
+[   514s] round 21 AGENT SAYS: `eval.py` was also killed with 8 GB, this time while running alone. I'll watch memory use to find out why.
+[   514s] round 21 CALLS run_command_in_container({"container": "spectral_signatures_8g", "command": "cd /workspace && (timeout 120 python eval.py -c /tmp/smoke_config.json > /tmp/eval2.log 2>&1 &) ; for i in $(seq 1 22); do sleep 5; echo \"t=$((i...)
+[   628s]   <- run_command_in_container: { "ok": true, "command": "cd /workspace && (timeout 120 python eval.py -c /tmp/smoke_config.json > /tmp/eval2.log 2>&1 &) ; for i in $(seq 1 22); do sleep 5; echo \"t=$((i*5))s mem=$(( $(cat /sys/fs/cgroup/memory.current)/1048576 ))MB $(tail -c 120 /tmp/eval2.log | tr '\\r' '\\n' | grep -o '[0-9]...
+[   630s] round 22 CALLS run_command_in_container({"container": "spectral_signatures_8g", "command": "tail -c 600 /tmp/eval2.log; echo; dmesg 2>/dev/null | tail -3; cat /sys/fs/cgroup/memory.events"})
+[   631s]   <- run_command_in_container: { "ok": true, "command": "tail -c 600 /tmp/eval2.log; echo; dmesg 2>/dev/null | tail -3; cat /sys/fs/cgroup/memory.events", "exit_code": 0, "stdout": "cpu_feature_guard.cc:142] Your CPU supports instructions that this TensorFlow binary was not compiled to use: AVX2 FMA\n2026-12-14 17:01:10.338161...
+[   636s] round 23 AGENT SAYS: The cgroup recorded OOM kills, but memory looked low when I sampled it. Something must spike fast. Let me read the rest of eval.py.
+[   636s] round 23 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/eval.py", "offset": 100})
+[   636s]   <- read_file: @@ lines 101-197 of 197 @@ tf.Summary.Value(tag='accuracy_nat_eval', simple_value= acc_nat), tf.Summary.Value(tag='accuracy_nat', simple_value= acc_nat)]) summary_writer.add_summary(summary, global_step.eval(sess)) step = global_step.eval(sess) print('Eval at step: {}'.format(step)) print(' natur...
+[   646s] round 24 CALLS run_command_in_container({"container": "spectral_signatures_8g", "command": "grep -E 'MemTotal|MemAvailable|SwapTotal' /proc/meminfo; nproc; cat /sys/fs/cgroup/memory.peak 2>/dev/null"})
+[   646s]   <- run_command_in_container: { "ok": true, "command": "grep -E 'MemTotal|MemAvailable|SwapTotal' /proc/meminfo; nproc; cat /sys/fs/cgroup/memory.peak 2>/dev/null", "exit_code": 0, "stdout": "MemTotal: 8124516 kB\nMemAvailable: 2607980 kB\nSwapTotal: 1048572 kB\n10\n4858118144\n", "stderr": "", "duration": 0.162, "timed_out":...
+[   655s] round 25 CALLS run_command_in_container({"container": "spectral_signatures_8g", "command": "cd /workspace && python -c \"\nimport json;c=json.load(open('/tmp/smoke_config.json'));c['data']['poison_eps']=0;json.dump(c,open('/tmp/smoke_eva...)
+[   753s]   <- run_command_in_container: { "ok": true, "command": "cd /workspace && python -c \"\nimport json;c=json.load(open('/tmp/smoke_config.json'));c['data']['poison_eps']=0;json.dump(c,open('/tmp/smoke_eval_config.json','w'),indent=2)\" && timeout 250 python eval.py -c /tmp/smoke_eval_config.json > /tmp/eval3.log 2>&1; echo \"eva...
+[   757s] round 26 AGENT SAYS: `eval.py` passes. Last I'll check `train_and_compute_corr.py`, which ran code at import time in the first test.
+[   757s] round 26 CALLS grep({"path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/train_and_compute_corr.py", "pattern": "config", "output_mode":...)
+[   758s]   <- grep: /Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/.git/hooks/commit-msg.sample: 31: git config --get-regexp "^core\.comment(char|string)\$" || /Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval...
+[   761s] round 27 CALLS read_file({"file_path": "/Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/references/.repos/spectral_signatures-opus/train_and_compute_corr.py"})
+[   761s]   <- read_file: @@ lines 1-4 of 4 @@ import subprocess subprocess.call(['python', 'train.py']) subprocess.call(['python', 'compute_corr.py'])
+[   764s] round 28 AGENT SAYS: That's only a wrapper that runs `train.py` and then `compute_corr.py` with the default `config.json`. Both scripts are already tested. Now cleanup.
+[   764s] round 28 CALLS container_status({})
+[   764s]   <- container_status: {"ok": true, "containers": [{"container": "spectral_signatures", "state": "running", "health": "healthy", "reason": "running; the readiness probe passes", "handle": {"name": "spectral_signatures", "id": "30451e8d8068", "image": "tml/spectral_signatures:latest", "mode": "idle", "gpu": false, "work...
+[   768s] round 29 CALLS destroy_container({"container": "spectral_signatures_8g"})
+[   768s]   <- destroy_container: {"ok": true, "result": {"container": "spectral_signatures_8g", "stopped": true, "killed": false, "removed": true, "exit_code": 143, "status": {"container": "spectral_signatures_8g", "state": "missing", "health": "missing", "reason": "removed", "usable": false}}}
+[   785s] round 30 AGENT SAYS: I built the image **`tml/spectral_signatures-opus:latest`** on the first try. Training, the spectral-signature detection and evaluation all ran without errors in it, using small fake data. To run them, the container needs about 5 GB of free RAM. This Docker host is short of memory right now, and ...
+
+==== SUMMARY ====
+time: 785s, agent rounds: 30
+tool calls: build_image x1, container_status x2, destroy_container x1, diagnose_container x1, generate_dockerfile x1, grep x1, inspect_repo x1, provision_container x3, read_file x13, run_command_in_container x11
+images built: tml/spectral_signatures-opus:latest
+
+LAST THING THE AGENT SAID:
+I built the image **`tml/spectral_signatures-opus:latest`** on the first try. Training, the spectral-signature detection and evaluation all ran without errors in it, using small fake data. To run them, the container needs about 5 GB of free RAM. This Docker host is short of memory right now, and three of my test runs were killed for running out of it.
+
+**Environment:** Python 3.7, TensorFlow 1.15.5 (CPU), numpy 1.18.5, scipy 1.5.4, protobuf 3.19.6, h5py 2.10.0, tqdm. The repository has no requirements file, so I took the versions from its imports and its use of `tf.contrib`, which only exists in TensorFlow 1.x. TensorFlow 1.15 has no ARM build, so the image is forced to `linux/amd64` and runs emulated on this Mac. It is slow but works.
+
+**GPU:** nothing needs one. The code has no `.cuda()` calls and everything ran on CPU.
+
+## Smoke tests
+I ran these in a container started with `memory="8g"`. Since no download was allowed, I made a fake CIFAR-10 set in the real pickle format (5×10,000 training images plus a test batch) in `/tmp/cifar`. I pointed a copy of `config.json` at it, with 2 training steps, batch size 16 and 50 poisoned images.
+
+| Test | Result |
+|---|---|
+| Versions | Python 3.7, `tf 1.15.5`, GPU False, `numpy 1.18.5`, `scipy 1.5.4` |
+| Import `dataset_input, resnet, utilities, eval, train, compute_corr` | OK. `train_and_compute_corr.py` just runs `train.py` then `compute_corr.py` with the default `config.json`; as expected, it fails at import looking for the dataset at `/scratch/datasets/cifar10` |
+| `python train.py --help` / `python eval.py --help` | Print the usage text (`-c CONFIG`, `--loop`) |
+| `python train.py -c /tmp/smoke_config.json` (with `eval_during_training=false`) | **exit 0**: steps 0–2 ran, "Num Poisoned Left: 50", checkpoints 0–2 written |
+| `python compute_corr.py -c /tmp/smoke_config.json` | **exit 0**: restored checkpoint-2, printed the top singular values, "Num Bad Removed: 7", wrote `scores.npy`, `removed_inds.npy` and `job_result.json` |
+| `python eval.py -c /tmp/smoke_eval_config.json` (with `poison_eps=0`) | **exit 0**: "Eval at step: 2, natural: 11.39%, poisoned: 0.00%" |
+
+## Memory: read this before running real experiments
+- **My first container died.** `train.py` got killed (exit 137, out of memory) with the default memory limit, and the container was gone afterwards. I started a new one with 8 GB under a different name, `spectral_signatures_8g`, because a container from another job already uses the name `spectral_signatures`.
+- **Why it needs so much RAM:** with `poison_eps > 0`, the data loader converts the whole 50k training set to float64 and makes several copies. Peak use was about 4.8 GB.
+- **This host is too small for that right now.** The Docker VM has about 8 GB in total, and only about 2.6 GB was free because other teams' containers are running.
+- **What got killed:**
+  - evaluation during training, because it loads a second copy of the dataset;
+  - `eval.py` with `poison_eps=50`.
+
+  Both are how the repository's code uses memory, not faults in the image. That's why the table shows training with evaluation turned off and `eval.py` with `poison_eps=0`.
+- **For real runs**, provision with `memory="8g"` or more, on a host with at least that much free.
+
+## Containers
+I removed my test container `spectral_signatures_8g` with `destroy_container`. I left nothing running. `container_status` still lists other jobs' containers, which I didn't touch: `spectral_signatures` (image `tml/spectral_signatures:latest`, not this build), `deeplift-opus`, `protopnet`, `protopnet-opus`, `cert_watermark`, `cert-watermark`, `optimized_preprocessing` and `tml-optimized_preprocessing-opus-af16c6`.
+
+To use the image: `provision_container(image="tml/spectral_signatures-opus:latest", memory="8g")`. Mount your CIFAR-10 python batches and set `data.cifar10_path` in the config, then run `python train.py -c config.json` and `python compute_corr.py -c config.json` from `/workspace`.
+
+## Final Dockerfile
+```dockerfile
+FROM --platform=linux/amd64 python:3.7-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive
+WORKDIR /workspace
+RUN pip install "setuptools<70"
+RUN pip install "tensorflow==1.15.5" "protobuf<3.20" "h5py<3" "numpy<1.19" "scipy<1.6" tqdm
+COPY . /workspace
+CMD ["bash"]
+```
+A copy is saved at `.../runs/spectral_signatures-opus/Dockerfile`.
+
+full transcript: /Users/julius/Documents/Github/TML-DockerToolchain/.claude/worktrees/claude-eval/runs/eval-opus/spectral_signatures-agent-claude-opus-5-5.log
+--- spectral_signatures: smoke test in tml/spectral_signatures-opus:latest
+repository at /workspace
+python 3.7.17 | tensorflow 1.15.5 | numpy 1.18.5 | scipy 1.5.4 | tqdm 4.68.2
+poison() ok: pixel, pattern and ell triggers, single image and batch (0s)
+random CIFAR-10 stand-ins and a 30-step config written (2s)
+train.py ok: 100 poisoned training images (pixel trigger, label 9 -> 4), 30 steps, training accuracy 15.62%, checkpoint-30 (43s)
+eval.py ok: natural accuracy 9.75%, poisoned (trigger -> target) accuracy 0.00% (37s)
+compute_corr.py ok: spectral scores for the 296 target-class examples; flagged 45 (19 of the 100 poisoned, 26 clean) (9s)
+retraining ok: the flagged examples are left out, 81 poisoned images left (as compute_corr.py said) (21s)
+SMOKE OK

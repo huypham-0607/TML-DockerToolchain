@@ -1,0 +1,52 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 778B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#4 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.17kB done
+#5 DONE 0.0s
+
+#6 [3/8] WORKDIR /workspace
+#6 CACHED
+
+#7 [4/8] RUN pip install "setuptools<70"
+#7 CACHED
+
+#8 [2/8] RUN apt-get update && apt-get install -y --no-install-recommends build-essential git     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [5/8] RUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple "torch" "torchvision"
+#9 CACHED
+
+#10 [7/8] RUN for p in Augmentor Pillow opencv-python-headless matplotlib numpy; do pip install "$p" -c /tmp/torch-constraints.txt || echo "could not install $p (guessed from imports)"; done
+#10 CACHED
+
+#11 [8/8] COPY . /workspace
+#11 CACHED
+
+#12 [6/8] RUN pip freeze | grep -iE '^(torch|torchvision|torchaudio)==' > /tmp/torch-constraints.txt
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:139cc1cf6ea6cfb570b67189fd6374fa2ff3d632f29d478cd6e643d84b61c78f done
+#13 exporting config sha256:65e20b1111f016aabe562c142cc2c249a31384235d4b6134f538c2e38171b9c8 0.0s done
+#13 exporting attestation manifest sha256:ef3720959b8c8301d873ee326a904bcbd62d72d46fa94fbb49f4814774629aef 0.0s done
+#13 exporting manifest list sha256:777e02a765943d004e2659eabeed19876c4f02d98778dc19e352999708d897ed 0.0s done
+#13 naming to docker.io/tml-eval/protopnet:template
+#13 naming to docker.io/tml-eval/protopnet:template done
+#13 unpacking to docker.io/tml-eval/protopnet:template done
+#13 DONE 0.1s

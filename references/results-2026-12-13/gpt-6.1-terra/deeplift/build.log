@@ -1,0 +1,175 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 461B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.7-slim
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+#4 resolve docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b 0.0s done
+#4 DONE 0.0s
+
+#5 [2/5] WORKDIR /workspace/deeplift
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 10.78kB done
+#6 DONE 0.0s
+
+#7 [3/5] RUN pip install 'setuptools<70'     && pip install 'numpy==1.18.5' 'tensorflow==1.14.0' 'protobuf==3.20.3' 'h5py==2.10.0' 'keras==2.2.4' 'scipy==1.7.3' 'matplotlib==3.5.3' 'nose==1.3.7' 'pytest==7.4.4' 'PyYAML==6.0.1'
+#7 0.939 Requirement already satisfied: setuptools<70 in /usr/local/lib/python3.7/site-packages (57.5.0)
+#7 0.956 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#7 1.262 
+#7 1.262 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#7 1.262 [notice] To update, run: pip install --upgrade pip
+#7 8.211 Collecting numpy==1.18.5
+#7 8.836   Downloading numpy-1.18.5-cp37-cp37m-manylinux1_x86_64.whl (20.1 MB)
+#7 18.05      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.1/20.1 MB 2.7 MB/s eta 0:00:00
+#7 18.59 Collecting tensorflow==1.14.0
+#7 18.75   Downloading tensorflow-1.14.0-cp37-cp37m-manylinux1_x86_64.whl (109.3 MB)
+#7 48.86      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 109.3/109.3 MB 8.2 MB/s eta 0:00:00
+#7 49.52 Collecting protobuf==3.20.3
+#7 49.59   Downloading protobuf-3.20.3-cp37-cp37m-manylinux_2_5_x86_64.manylinux1_x86_64.whl (1.0 MB)
+#7 49.77      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 5.7 MB/s eta 0:00:00
+#7 49.88 Collecting h5py==2.10.0
+#7 49.89   Downloading h5py-2.10.0-cp37-cp37m-manylinux1_x86_64.whl (2.9 MB)
+#7 50.15      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 11.4 MB/s eta 0:00:00
+#7 50.20 Collecting keras==2.2.4
+#7 50.22   Downloading Keras-2.2.4-py2.py3-none-any.whl (312 kB)
+#7 50.25      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 312.5/312.5 kB 12.3 MB/s eta 0:00:00
+#7 50.52 Collecting scipy==1.7.3
+#7 50.55   Downloading scipy-1.7.3-cp37-cp37m-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (38.1 MB)
+#7 55.61      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.1/38.1 MB 6.1 MB/s eta 0:00:00
+#7 56.13 Collecting matplotlib==3.5.3
+#7 56.22   Downloading matplotlib-3.5.3-cp37-cp37m-manylinux_2_5_x86_64.manylinux1_x86_64.whl (11.2 MB)
+#7 58.21      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.2/11.2 MB 5.6 MB/s eta 0:00:00
+#7 58.32 Collecting nose==1.3.7
+#7 58.40   Downloading nose-1.3.7-py3-none-any.whl (154 kB)
+#7 58.43      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 154.7/154.7 kB 5.1 MB/s eta 0:00:00
+#7 58.57 Collecting pytest==7.4.4
+#7 58.62   Downloading pytest-7.4.4-py3-none-any.whl (325 kB)
+#7 58.67      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.3/325.3 kB 6.8 MB/s eta 0:00:00
+#7 58.86 Collecting PyYAML==6.0.1
+#7 58.96   Downloading PyYAML-6.0.1-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (670 kB)
+#7 59.02      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 670.1/670.1 kB 10.2 MB/s eta 0:00:00
+#7 59.13 Collecting keras-applications>=1.0.6
+#7 59.22   Downloading Keras_Applications-1.0.8-py3-none-any.whl (50 kB)
+#7 59.23      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.7/50.7 kB 3.3 MB/s eta 0:00:00
+#7 59.34 Collecting absl-py>=0.7.0
+#7 59.44   Downloading absl_py-2.1.0-py3-none-any.whl (133 kB)
+#7 59.45      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.7/133.7 kB 9.0 MB/s eta 0:00:00
+#7 59.53 Collecting keras-preprocessing>=1.0.5
+#7 59.60   Downloading Keras_Preprocessing-1.1.2-py2.py3-none-any.whl (42 kB)
+#7 59.61      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.6/42.6 kB 12.2 MB/s eta 0:00:00
+#7 61.41 Collecting grpcio>=1.8.6
+#7 61.51   Downloading grpcio-1.62.3-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.6 MB)
+#7 62.51      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 5.5 MB/s eta 0:00:00
+#7 62.68 Collecting termcolor>=1.1.0
+#7 62.82   Downloading termcolor-2.3.0-py3-none-any.whl (6.9 kB)
+#7 62.95 Collecting astor>=0.6.0
+#7 63.04   Downloading astor-0.8.1-py2.py3-none-any.whl (27 kB)
+#7 63.06 Requirement already satisfied: wheel>=0.26 in /usr/local/lib/python3.7/site-packages (from tensorflow==1.14.0) (0.41.2)
+#7 63.18 Collecting tensorflow-estimator<1.15.0rc0,>=1.14.0rc0
+#7 63.29   Downloading tensorflow_estimator-1.14.0-py2.py3-none-any.whl (488 kB)
+#7 63.35      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 488.5/488.5 kB 8.8 MB/s eta 0:00:00
+#7 63.47 Collecting tensorboard<1.15.0,>=1.14.0
+#7 63.58   Downloading tensorboard-1.14.0-py3-none-any.whl (3.1 MB)
+#7 64.02      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 7.0 MB/s eta 0:00:00
+#7 65.15 Collecting wrapt>=1.11.1
+#7 65.30   Downloading wrapt-1.16.0-cp37-cp37m-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (77 kB)
+#7 65.30      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.5/77.5 kB 11.0 MB/s eta 0:00:00
+#7 65.40 Collecting google-pasta>=0.1.6
+#7 65.43   Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+#7 65.43      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.5/57.5 kB 22.6 MB/s eta 0:00:00
+#7 65.48 Collecting gast>=0.2.0
+#7 65.50   Downloading gast-0.7.0-py3-none-any.whl (22 kB)
+#7 65.59 Collecting six>=1.10.0
+#7 65.63   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#7 66.50 Collecting pillow>=6.2.0
+#7 66.52   Downloading Pillow-9.5.0-cp37-cp37m-manylinux_2_28_x86_64.whl (3.4 MB)
+#7 66.80      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 12.2 MB/s eta 0:00:00
+#7 67.27 Collecting fonttools>=4.22.0
+#7 67.33   Downloading fonttools-4.38.0-py3-none-any.whl (965 kB)
+#7 67.44      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 965.4/965.4 kB 8.9 MB/s eta 0:00:00
+#7 67.52 Collecting python-dateutil>=2.7
+#7 67.59   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#7 67.60      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 7.9 MB/s eta 0:00:00
+#7 67.86 Collecting kiwisolver>=1.0.1
+#7 67.90   Downloading kiwisolver-1.4.5-cp37-cp37m-manylinux_2_5_x86_64.manylinux1_x86_64.whl (1.1 MB)
+#7 68.00      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 11.9 MB/s eta 0:00:00
+#7 68.04 Collecting cycler>=0.10
+#7 68.07   Downloading cycler-0.11.0-py3-none-any.whl (6.4 kB)
+#7 68.13 Collecting packaging>=20.0
+#7 68.18   Downloading packaging-24.0-py3-none-any.whl (53 kB)
+#7 68.19      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.5/53.5 kB 4.5 MB/s eta 0:00:00
+#7 68.37 Collecting pyparsing>=2.2.1
+#7 68.39   Downloading pyparsing-3.1.4-py3-none-any.whl (104 kB)
+#7 68.40      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 104.1/104.1 kB 22.0 MB/s eta 0:00:00
+#7 68.46 Collecting exceptiongroup>=1.0.0rc8
+#7 68.48   Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+#7 68.51 Collecting iniconfig
+#7 68.54   Downloading iniconfig-2.0.0-py3-none-any.whl (5.9 kB)
+#7 68.59 Collecting pluggy<2.0,>=0.12
+#7 68.62   Downloading pluggy-1.2.0-py3-none-any.whl (17 kB)
+#7 68.74 Collecting importlib-metadata>=0.12
+#7 68.77   Downloading importlib_metadata-6.7.0-py3-none-any.whl (22 kB)
+#7 68.90 Collecting tomli>=1.0.0
+#7 68.95   Downloading tomli-2.0.1-py3-none-any.whl (12 kB)
+#7 69.06 Collecting typing-extensions>=4.6.0
+#7 69.11   Downloading typing_extensions-4.7.1-py3-none-any.whl (33 kB)
+#7 69.29 Collecting zipp>=0.5
+#7 69.33   Downloading zipp-3.15.0-py3-none-any.whl (6.8 kB)
+#7 69.47 Collecting tzdata
+#7 69.52   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#7 69.54      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 16.8 MB/s eta 0:00:00
+#7 69.58 Requirement already satisfied: setuptools>=41.0.0 in /usr/local/lib/python3.7/site-packages (from tensorboard<1.15.0,>=1.14.0->tensorflow==1.14.0) (57.5.0)
+#7 69.75 Collecting werkzeug>=0.11.15
+#7 69.78   Downloading Werkzeug-2.2.3-py3-none-any.whl (233 kB)
+#7 69.82      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 233.6/233.6 kB 7.6 MB/s eta 0:00:00
+#7 69.97 Collecting markdown>=2.6.8
+#7 70.02   Downloading Markdown-3.4.4-py3-none-any.whl (94 kB)
+#7 70.03      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.2/94.2 kB 9.0 MB/s eta 0:00:00
+#7 70.39 Collecting MarkupSafe>=2.1.1
+#7 70.45   Downloading MarkupSafe-2.1.5-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (25 kB)
+#7 70.90 Installing collected packages: tensorflow-estimator, nose, zipp, wrapt, tzdata, typing-extensions, tomli, termcolor, six, PyYAML, pyparsing, protobuf, pillow, packaging, numpy, MarkupSafe, iniconfig, grpcio, gast, fonttools, cycler, astor, absl-py, werkzeug, scipy, python-dateutil, kiwisolver, keras-preprocessing, importlib-metadata, h5py, google-pasta, exceptiongroup, pluggy, matplotlib, markdown, keras-applications, tensorboard, pytest, keras, tensorflow
+#7 92.63 Successfully installed MarkupSafe-2.1.5 PyYAML-6.0.1 absl-py-2.1.0 astor-0.8.1 cycler-0.11.0 exceptiongroup-1.3.2 fonttools-4.38.0 gast-0.7.0 google-pasta-0.2.0 grpcio-1.62.3 h5py-2.10.0 importlib-metadata-6.7.0 iniconfig-2.0.0 keras-2.2.4 keras-applications-1.0.8 keras-preprocessing-1.1.2 kiwisolver-1.4.5 markdown-3.4.4 matplotlib-3.5.3 nose-1.3.7 numpy-1.18.5 packaging-24.0 pillow-9.5.0 pluggy-1.2.0 protobuf-3.20.3 pyparsing-3.1.4 pytest-7.4.4 python-dateutil-3.0.0 scipy-1.7.3 six-1.17.0 tensorboard-1.14.0 tensorflow-1.14.0 tensorflow-estimator-1.14.0 termcolor-2.3.0 tomli-2.0.1 typing-extensions-4.7.1 tzdata-2026.6 werkzeug-2.2.3 wrapt-1.16.0 zipp-3.15.0
+#7 92.63 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#7 93.05 
+#7 93.05 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#7 93.05 [notice] To update, run: pip install --upgrade pip
+#7 DONE 94.1s
+
+#8 [4/5] COPY . /workspace/deeplift
+#8 DONE 0.8s
+
+#9 [5/5] RUN pip install --no-deps -e .
+#9 1.282 Obtaining file:///workspace/deeplift
+#9 1.283   Preparing metadata (setup.py): started
+#9 1.966   Preparing metadata (setup.py): finished with status 'done'
+#9 2.018 Installing collected packages: deeplift
+#9 2.022   Running setup.py develop for deeplift
+#9 2.681 Successfully installed deeplift-0.6.13.0
+#9 2.683 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 3.119 
+#9 3.119 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#9 3.119 [notice] To update, run: pip install --upgrade pip
+#9 DONE 3.3s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 34.5s done
+#10 exporting manifest sha256:be04bff52d0e3e2440613f6a32598fd76b04785c2ec0eadc80298d3b96235f11
+#10 exporting manifest sha256:be04bff52d0e3e2440613f6a32598fd76b04785c2ec0eadc80298d3b96235f11 done
+#10 exporting config sha256:463f88b76eaac308fc7cdf9b6f545441ac2556e3cd1858da598fd414079d40af done
+#10 exporting attestation manifest sha256:cd26beaa5c1bd4fa27bae07c2c8bcbcd9a8a306bff52b595d9951bcb1fca5b1a done
+#10 exporting manifest list sha256:47d46772dadc83a55232925a2ee264d05bb696d08da52f856b1e239693b42911 done
+#10 naming to docker.io/tml/deeplift:latest done
+#10 unpacking to docker.io/tml/deeplift:latest
+#10 unpacking to docker.io/tml/deeplift:latest 6.4s done
+#10 DONE 40.9s
